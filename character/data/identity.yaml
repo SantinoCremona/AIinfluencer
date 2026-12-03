@@ -5,10 +5,13 @@ approved_variant: A      # elegida 2026-12-03 (usuario delegó la elección; req
 working_variant: A       # variante que usan los prompts mientras no haya aprobación
 reference_images:
   - assets/character_references/approved/master_front.png
+  - assets/character_references/approved/master_three_quarter.png
+  - assets/character_references/approved/master_profile.png
+  - assets/character_references/approved/master_full_body.png
 higgsfield:
   master_job_id: 191e3ae6-8765-47c7-87ec-fc234c0eb699   # usar como image_references en generaciones
-  element_id: 6c99d118-7107-46e6-82b3-921dca224a01   # Element 'char_rulo' (usar <<<id>>> en prompts)
-  turnaround_jobs:   # candidatas, pendientes de aprobación
+  element_id: 6c99d118-7107-46e6-82b3-921dca224a01   # Element 'char_rulo' (usar <<<id>>> en prompts); contiene las 4 vistas aprobadas
+  turnaround_jobs:   # aprobadas por el usuario 2026-12-03
     three_quarter: 72d3a8a8-bd62-44ff-9330-1a1973f3bcf0
     profile: 26930fd2-69cb-495c-ae14-3061f4e7ce44
     full_body: 7dd44e65-fbbd-4eb0-ba8c-366b0a8e0147

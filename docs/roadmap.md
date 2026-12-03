@@ -14,7 +14,7 @@ Leyenda: ✅ hecho · 🟡 en curso · ⏳ bloqueado (motivo) · ⬜ pendiente
 - ✅ Nombre **Rulo** aprobado · ✅ variante A elegida · ✅ vestuario reorientado a surf/skate oversize
 - ✅ Modelos y costos verificados vía conector MCP
 - ✅ Maestra aprobada (toma 2, rulos chocolate) · ✅ Element `char_rulo` creado
-- ✅ Turnaround 3/4, perfil, cuerpo entero generado (6 créditos) → ⏳ tu aprobación
+- ✅ Turnaround 3/4, perfil, cuerpo entero aprobado y cargado en el Element (6 créditos)
 - ⏳ Créditos: plan free agotado (10/10 usados). Sin upgrade por decisión del usuario
 - ⬜ Expresiones (7) y outfits (13) de referencia
 - ⬜ Prueba aislada de lip-sync (decide si los formatos talking-head son viables)
@@ -47,6 +47,5 @@ Leyenda: ✅ hecho · 🟡 en curso · ⏳ bloqueado (motivo) · ⬜ pendiente
   `character/` + `content/` serían por personaje).
 
 ## Próximos pasos inmediatos
-1. Aprobar turnaround (3/4, perfil, cuerpo entero).
-2. Decidir créditos para producir V08 (≈42 créditos con Grok Lite; o prueba gratis de 3 días cancelando la renovación antes del cobro).
-3. Con créditos: escenas V08 → voz → edición → tu aprobación final.
+1. Decidir créditos para producir V08 (≈42 créditos con Grok Lite; o prueba gratis de 3 días cancelando la renovación antes del cobro).
+2. Con créditos: escenas V08 → voz → edición → tu aprobación final.

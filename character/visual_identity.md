@@ -1,7 +1,7 @@
 # Identidad visual
 
 > Estado: **imagen maestra aprobada (2026-12-03)** → `assets/character_references/approved/master_front.png`.
-> Element de Higgsfield `char_rulo` (id en `data/identity.yaml`). Turnaround 3/4, perfil y cuerpo entero: candidatas, pendientes de aprobación.
+> Element de Higgsfield `char_rulo` (id en `data/identity.yaml`). Turnaround 3/4, perfil y cuerpo entero **aprobado** (2026-12-03) y cargado en el Element.
 > El bloque de prompt que usa el Prompt Engine vive en `data/identity.yaml` (fuente de verdad para máquinas).
 
 ## Las 8 constantes (nunca cambian entre piezas)
