@@ -1,7 +1,7 @@
 project: creator_studio
 character:
-  name: Rulo                 # NOMBRE DE TRABAJO — no aprobado (character/naming.md)
-  name_status: provisional   # provisional | approved
+  name: Rulo                 # APROBADO por el usuario 2026-12-03
+  name_status: approved
 
 paths:
   db: database/studio.db
@@ -48,10 +48,14 @@ generation:
   provider: higgsfield
   # IDs DE MODELO NO VERIFICADOS desde este entorno (docs bloqueadas por red). Confirmarlos en cloud.higgsfield.ai
   # antes de la primera generación. El único ID visto en documentación oficial es el del ejemplo del SDK.
-  image_model: higgsfield-ai/soul/v2/standard      # visto en snippet de búsqueda de docs oficiales — VERIFICAR
-  image_model_fallback: bytedance/seedream/v4/text-to-image   # ejemplo del README oficial del SDK
-  video_model: null          # image-to-video — COMPLETAR tras verificar en la consola
-  lipsync_model: null        # COMPLETAR tras verificar si la API ofrece lip-sync
+  # VERIFICADO 2026-12-03 vía conector MCP de Higgsfield (models_explore + estimate_*_cost). Plan actual: free.
+  # Ruta principal: conector MCP operado por Claude. El SDK Python (studio/higgsfield.py) queda para la API directa.
+  image_model: nano_banana_pro        # foto-realista, acepta image_references (hasta 14). 2 créditos (1k). Disponible en plan free
+  image_model_premium: gpt_image_2_6  # default de Higgsfield para fotos; REQUIERE plan Basic+. 1 crédito medium-1k / 2 high-2k
+  keyframe_model: seedream_5_5        # edición/escenas manteniendo referencia. 1,5 créditos (2k 9:16)
+  video_model: grok_video_v15_lite    # start_image → video. 5 créditos por 5 s 720p (opción económica)
+  video_model_premium: seedance_2_5   # mejor continuidad/identidad. 35 créditos por 5 s 720p sin audio
+  lipsync_model: sync_so              # Sync Lipsync 3: input_video + input_audio (costo sin cotizar)
   image_args:
     aspect_ratio: "9:16"
     resolution: 2K

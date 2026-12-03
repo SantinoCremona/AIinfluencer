@@ -11,10 +11,12 @@ require_approval_above: 0.00       # toda generación paga requiere --approve
 # Costo unitario por operación. null = desconocido → el estimador lo muestra como "desconocido" y exige --approve.
 # Higgsfield cobra en créditos; cargá el valor de un crédito en USD según tu plan y los créditos por operación.
 unit_costs:
-  higgsfield_credit_usd: null
+  # Fuente: Higgsfield (widget de precios, 2026-12-03): recarga a 18 créditos por USD → 0,0556 USD/crédito.
+  # Plus: 1.000 créditos/mes. Recalcular si cambia el plan.
+  higgsfield_credit_usd: 0.0556
   credits:
-    image: null          # créditos por imagen del image_model
-    video_5s: null       # créditos por clip de 5 s del video_model
-    lipsync: null
+    image: 2             # nano_banana_pro 1k (verificado)
+    video_5s: 5          # grok_video_v15_lite 720p 5 s (verificado); seedance_2_5 = 35
+    lipsync: null        # sync_so sin cotizar
   voice_per_1k_chars_usd: null
   music_track_usd: 0.0    # música libre/licenciada ya pagada

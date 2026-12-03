@@ -33,6 +33,6 @@ Todas respetan las constantes de `visual_identity.md`. Cambian matiz de pelaje, 
 **C** descartable salvo que te guste mucho: contradice "pelaje beige/caramelo uniforme" y suma riesgo de continuidad.
 
 ## Decisión
-- [ ] Variante elegida: ___
+- [x] Variante elegida: **A — Caramelo clásico** (2026-12-03). El usuario delegó la elección; sus requisitos explícitos: afro, bulldog inglés, ropa surfer/skater oversize.
 - [ ] Imagen maestra aprobada: ___ (ruta en `assets/character_references/approved/`)
 - [ ] Fecha / quién aprobó: ___

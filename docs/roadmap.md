@@ -10,10 +10,11 @@ Leyenda: ✅ hecho · 🟡 en curso · ⏳ bloqueado (motivo) · ⬜ pendiente
 - ✅ 13 outfits canon y 13 locaciones
 - ✅ Estrategia (marca, audiencia, pilares, formatos, lanzamiento, crecimiento)
 
-## FASE 2 — Visual test  ⏳ (Higgsfield sin conexión)
-- ⬜ Verificar modelos/argumentos de la API · ⬜ cargar costos
-- ⬜ 12 retratos de prueba (`python -m studio variants` tiene los prompts)
-- ⬜ Aprobar referencia maestra → frontal, 3/4, perfil, cuerpo, rulos, sin gafas
+## FASE 2 — Visual test  🟡
+- ✅ Nombre **Rulo** aprobado · ✅ variante A elegida · ✅ vestuario reorientado a surf/skate oversize
+- ✅ Modelos y costos verificados vía conector MCP
+- ✅ 2 candidatas maestras generadas (4 créditos) → ⏳ tu aprobación (recomendada: toma 2)
+- ⬜ Guardar la maestra como Element de Higgsfield → turnaround: 3/4, perfil, cuerpo entero (≈6 créditos)
 - ⬜ Expresiones (7) y outfits (13) de referencia
 - ⬜ Prueba aislada de lip-sync (decide si los formatos talking-head son viables)
 

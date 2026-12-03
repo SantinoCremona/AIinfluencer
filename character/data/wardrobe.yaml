@@ -1,19 +1,29 @@
 # Outfits canon. Cada video referencia outfits por id. Sin logos de marcas reales (ni inventados que imiten marcas).
 # Un outfit que aparece en un video publicado queda "usado": continuity.md registra dónde.
-palette: [black, white, heather grey, beige, navy, olive green, burgundy, brown, faded vintage tones]
+palette:
+- black
+- white
+- heather grey
+- beige
+- navy
+- olive green
+- burgundy
+- brown
+- faded vintage tones
+- faded sky blue (surf)
 outfits:
   office_casual:
     context: trabajo
-    description: an oversized heather grey crewneck sweater over a white t-shirt collar, loose beige chino trousers, clean white leather low-top sneakers with no logos
+    description: an oversized heather grey heavyweight hoodie, loose beige carpenter pants, worn white canvas skate shoes with no logos
   office_overshirt:
     context: trabajo
-    description: an open olive green cotton overshirt over a plain white oversized t-shirt, relaxed dark navy jeans, retro suede sneakers in brown with no logos
+    description: an open oversized olive green corduroy overshirt over a plain white boxy oversized t-shirt, baggy dark navy skate jeans, brown suede skate shoes with no logos
   home_lazy:
     context: casa
     description: a faded oversized burgundy hoodie, grey cotton sweatpants, plain black slide sandals
   home_tee:
     context: casa
-    description: a washed-out vintage black oversized t-shirt with a cracked abstract wave graphic, navy mesh basketball shorts
+    description: a washed-out vintage black oversized t-shirt with a cracked abstract wave graphic and no text, navy baggy surf board shorts
   padel:
     context: padel
     description: a fitted plain white sports t-shirt, black athletic shorts, white and grey padel shoes with no logos, a black sweatband on one front leg
@@ -28,10 +38,11 @@ outfits:
     description: a plain light-blue and white vertically striped retro football shirt with no crest and no logos, grey sweatpants
   cafe_weekend:
     context: cafe
-    description: an oversized cream knit cardigan open over a plain brown t-shirt, baggy light-wash jeans, retro beige suede sneakers with no logos, a thin silver chain
+    description: an oversized faded cream t-shirt with a small abstract sun-and-wave graphic and no text, baggy light-wash skate jeans, beige suede skate shoes with no logos, a thin silver chain
   night_out:
     context: salida
-    description: an open black short-sleeve camp-collar shirt with a subtle tonal pattern over a black t-shirt, baggy black jeans, chunky black leather sneakers with no logos, a thin silver chain
+    description: an open oversized black short-sleeve camp-collar shirt with a subtle tonal palm-leaf pattern over a black boxy t-shirt, baggy black skate jeans, black suede skate shoes with no logos, a
+      thin silver chain
   skate_day:
     context: casual
     description: an oversized faded olive t-shirt, baggy cargo pants in beige, worn black canvas skate shoes with no logos, a black beanie pushed back above the curls
@@ -41,7 +52,16 @@ outfits:
   rainy_commute:
     context: trabajo
     description: a black nylon hooded windbreaker over a grey hoodie, loose dark jeans, black sneakers with no logos
+  signature:
+    context: referencia maestra / firma
+    description: an oversized faded washed-black vintage t-shirt with a cracked abstract wave graphic and no text, baggy beige carpenter pants, worn black canvas skate shoes with no logos, a thin silver
+      chain
+  beach_surf:
+    context: playa
+    description: an oversized open short-sleeve shirt in faded sky-blue with a subtle wave pattern over bare chest fur, loose navy surf board shorts, plain black slide sandals
 rules:
-  - nunca el mismo outfit en dos videos consecutivos publicados (salvo continuidad narrativa explícita)
-  - la gorra/beanie va siempre por detrás de los rulos: los rulos deben verse
-  - zapatillas nuevas (video de compra) se agregan acá como outfit nuevo y pasan a ser canon
+- nunca el mismo outfit en dos videos consecutivos publicados (salvo continuidad narrativa explícita)
+- la gorra/beanie va siempre por detrás de los rulos: los rulos deben verse
+- zapatillas nuevas (video de compra) se agregan acá como outfit nuevo y pasan a ser canon
+style: 'SURF/SKATE OVERSIZE es la base de todo (decisión del usuario 2026-12-03): siluetas boxy y baggy, zapatillas de skate, estética de playa y vintage lavado. Incluso trabajo y salidas se resuelven en
+  clave skater.'

@@ -1,8 +1,6 @@
 # Identidad del personaje
 
-> Estado: **BORRADOR v0.1 — requiere aprobación** (nombre y diseño visual no aprobados).
-> Nombre de trabajo: **Rulo** (recomendado, ver `naming.md`). Se usa como placeholder en todo el proyecto
-> y se cambia en un solo lugar: `config/settings.yaml → character.name`.
+> Estado: **v0.2** — Nombre **Rulo APROBADO** · variante visual **A** elegida · imagen maestra **pendiente de aprobación**.
 
 ## En una línea
 Un pibe de 24 años de Zona Norte que vive una vida normal — trabajo, facu, pádel, amigos, plata que no alcanza —

@@ -1,7 +1,7 @@
 # Fuente de verdad visual para el Prompt Engine (studio/prompts.py).
 # Cambiar algo acá cambia TODAS las generaciones futuras: requiere aprobación (ver character_rules.md).
-status: draft            # draft | approved
-approved_variant: null   # A | B | C  (null hasta aprobar)
+status: variant_approved # draft | variant_approved | approved (approved = imagen maestra aprobada)
+approved_variant: A      # elegida 2026-12-03 (usuario delegó la elección; requisitos: afro + bulldog inglés + ropa surf/skate oversize)
 working_variant: A       # variante que usan los prompts mientras no haya aprobación
 reference_images: []     # rutas en assets/character_references/approved/ una vez aprobadas
 

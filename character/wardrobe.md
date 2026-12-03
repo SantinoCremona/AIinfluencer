@@ -1,6 +1,7 @@
 # Vestuario
 
-Mezcla skater · surfer · streetwear · vintage · casual argentino. Ropa que un pibe de 24 de Zona Norte que sigue tendencias usaría de verdad.
+**Base: surfer/skater oversize** (decisión del usuario, 2026-12-03). Streetwear, vintage lavado y estética de playa como complementos.
+Ropa que un pibe de 24 de Zona Norte que surfea en vacaciones y anda en skate usaría de verdad. Incluso la oficina y las salidas se resuelven en clave skater.
 **Los outfits canon viven en `data/wardrobe.yaml`** (con su descripción lista para prompt). Este archivo explica el criterio.
 
 ## Paleta
@@ -8,7 +9,7 @@ Negro · blanco · gris melange · beige · azul marino · verde oliva · bordó
 Evitar: neón, estampados enormes, colores saturados que compitan con el caramelo del pelaje.
 
 ## Silueta
-Oversize arriba, baggy/relajado abajo. Calzado protagonista (es su debilidad).
+Oversize/boxy arriba, baggy abajo (carpenter, skate jeans, board shorts). Zapatillas de skate de lona o gamuza: protagonistas (son su debilidad). Outfit firma: remera negra lavada con gráfico de ola + carpenter beige + skate negras + cadena fina (`signature`).
 
 ## Reglas
 1. **Sin logos reales ni logos inventados que imiten marcas.** Los modelos deforman logos: todo liso o con gráficos abstractos.

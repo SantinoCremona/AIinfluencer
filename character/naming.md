@@ -1,6 +1,6 @@
 # Evaluación de nombre
 
-> Estado: **RECOMENDACIÓN — requiere tu decisión.** Nada se registra (handles, dominios) sin tu aprobación.
+> Estado: **APROBADO — Rulo** (decisión del usuario, 2026-12-03). Handles: pendiente verificar disponibilidad.
 > No pude verificar disponibilidad de handles desde este entorno (sin acceso a Instagram/TikTok). Verificalo antes de decidir.
 
 ## Criterios (peso)

@@ -3,7 +3,16 @@
 > Auditoría hecha el 2026-12-03 en el entorno de Claude Code en la nube (contenedor efímero) donde se construyó el proyecto.
 > Re-verificar en tu máquina / próximo entorno: `python -m studio budget` y `python -m unittest discover -s tests`.
 
-## Resumen de estado
+## ACTUALIZACIÓN 2026-12-03 (sesión 2)
+- **Higgsfield conectado como conector MCP** (lo opera Claude directamente: modelos, cotizaciones, generación, Elements, lip-sync).
+  Es la ruta principal. La API directa por SDK sigue implementada en `studio/higgsfield.py` para automatización futura.
+- Entorno cloud personal **"AIinfluencer"** creado con acceso a `d8j0ntlcm91z4.cloudfront.net` (CDN de resultados),
+  `api.higgsfield.ai` y `docs.higgsfield.ai`. Ya se pueden descargar resultados al proyecto.
+- Plan Higgsfield: **free, 10 créditos** (6 restantes tras la FASE 2). GPT Image 2.6 requiere plan Basic+.
+- Modelos y costos verificados → `config/settings.yaml` (generation) y `config/budget.yaml`.
+- GitHub conectado: push funcionando.
+
+## Resumen de estado (auditoría inicial)
 | Componente | Estado | Detalle |
 |---|---|---|
 | Python 3.13, PyYAML, Pillow, requests | ✅ Funcionando | Base del pipeline |
