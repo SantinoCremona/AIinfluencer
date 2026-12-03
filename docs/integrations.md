@@ -11,6 +11,9 @@
 - Plan Higgsfield: **free, 10 créditos** (0 restantes: 4 maestras + 6 turnaround). GPT Image 2.6 requiere plan Basic+.
 - Modelos y costos verificados → `config/settings.yaml` (generation) y `config/budget.yaml`.
 - GitHub conectado: push funcionando.
+- **Trial Ultra 3 días activado por el usuario (2026-12-03, vence 2026-12-06 21:11 UTC; renovación automática ACTIVA → cobra 99 USD si no se cancela).**
+  Verificado: Higgsfield **rechaza las generaciones ilimitadas desde Claude Code** ("disponibles en Claude chat, Claude Cowork, ChatGPT").
+  Flujo: producir desde Claude chat con `production/projects/<ID>/CLAUDE_CHAT_PACKAGE.md` → pegar job IDs acá → descarga, edición, QC.
 
 ## Resumen de estado (auditoría inicial)
 | Componente | Estado | Detalle |

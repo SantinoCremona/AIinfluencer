@@ -22,7 +22,7 @@ Leyenda: ✅ hecho · 🟡 en curso · ⏳ bloqueado (motivo) · ⬜ pendiente
 ## FASE 3 — Video MVP (V08)  🟡
 - ✅ Spec, guion, storyboard, prompts · ✅ guion aprobado (2026-12-03)
 - ✅ Pipeline de edición, subtítulos, QC, revisión — probado con animatic
-- ⏳ Generación de escenas · ⏳ voz · ⬜ música licenciada · ⬜ revisión final
+- 🟡 Generación de escenas: paquete listo para Claude chat (`CLAUDE_CHAT_PACKAGE.md`); el ilimitado no funciona desde Claude Code · ⏳ voz · ⬜ música licenciada · ⬜ revisión final
 
 ## FASE 4 — Content engine  🟡
 - ✅ 15 videos de lanzamiento especificados con paquetes completos
