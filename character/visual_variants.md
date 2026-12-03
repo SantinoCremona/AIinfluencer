@@ -34,5 +34,5 @@ Todas respetan las constantes de `visual_identity.md`. Cambian matiz de pelaje, 
 
 ## Decisión
 - [x] Variante elegida: **A — Caramelo clásico** (2026-12-03). El usuario delegó la elección; sus requisitos explícitos: afro, bulldog inglés, ropa surfer/skater oversize.
-- [ ] Imagen maestra aprobada: ___ (ruta en `assets/character_references/approved/`)
-- [ ] Fecha / quién aprobó: ___
+- [x] Imagen maestra aprobada: `assets/character_references/approved/master_front.png` (toma 2, job 191e3ae6…)
+- [x] Fecha / quién aprobó: 2026-12-03, usuario. Rulos marrón chocolate aprobados como rasgo canon.

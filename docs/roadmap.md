@@ -4,8 +4,8 @@ Leyenda: ✅ hecho · 🟡 en curso · ⏳ bloqueado (motivo) · ⬜ pendiente
 
 ## FASE 1 — Brand & Character  🟡
 - ✅ Biblia del personaje (identidad, personalidad, voz, visual, vestuario, lore, reglas, continuidad)
-- ✅ Evaluación de nombres → recomendación **Rulo** · ⏳ tu decisión
-- ✅ 3 variantes visuales → recomendación **A** · ⏳ tu decisión
+- ✅ Evaluación de nombres → **Rulo** aprobado
+- ✅ 3 variantes visuales → **A** elegida
 - ✅ Perfil de voz y texto de casting · ⏳ herramienta de voz
 - ✅ 13 outfits canon y 13 locaciones
 - ✅ Estrategia (marca, audiencia, pilares, formatos, lanzamiento, crecimiento)
@@ -13,13 +13,14 @@ Leyenda: ✅ hecho · 🟡 en curso · ⏳ bloqueado (motivo) · ⬜ pendiente
 ## FASE 2 — Visual test  🟡
 - ✅ Nombre **Rulo** aprobado · ✅ variante A elegida · ✅ vestuario reorientado a surf/skate oversize
 - ✅ Modelos y costos verificados vía conector MCP
-- ✅ 2 candidatas maestras generadas (4 créditos) → ⏳ tu aprobación (recomendada: toma 2)
-- ⬜ Guardar la maestra como Element de Higgsfield → turnaround: 3/4, perfil, cuerpo entero (≈6 créditos)
+- ✅ Maestra aprobada (toma 2, rulos chocolate) · ✅ Element `char_rulo` creado
+- ✅ Turnaround 3/4, perfil, cuerpo entero generado (6 créditos) → ⏳ tu aprobación
+- ⏳ Créditos: plan free agotado (10/10 usados). Sin upgrade por decisión del usuario
 - ⬜ Expresiones (7) y outfits (13) de referencia
 - ⬜ Prueba aislada de lip-sync (decide si los formatos talking-head son viables)
 
 ## FASE 3 — Video MVP (V08)  🟡
-- ✅ Spec, guion, storyboard, prompts · ⏳ aprobación del guion
+- ✅ Spec, guion, storyboard, prompts · ✅ guion aprobado (2026-12-03)
 - ✅ Pipeline de edición, subtítulos, QC, revisión — probado con animatic
 - ⏳ Generación de escenas · ⏳ voz · ⬜ música licenciada · ⬜ revisión final
 
@@ -46,6 +47,6 @@ Leyenda: ✅ hecho · 🟡 en curso · ⏳ bloqueado (motivo) · ⬜ pendiente
   `character/` + `content/` serían por personaje).
 
 ## Próximos pasos inmediatos
-1. Tus decisiones: nombre · variante visual · aprobar guion V08.
-2. Conexión Higgsfield (credenciales + red) y costos.
-3. FASE 2 con presupuesto acotado (12 retratos).
+1. Aprobar turnaround (3/4, perfil, cuerpo entero).
+2. Decidir créditos para producir V08 (≈42 créditos con Grok Lite; o prueba gratis de 3 días cancelando la renovación antes del cobro).
+3. Con créditos: escenas V08 → voz → edición → tu aprobación final.

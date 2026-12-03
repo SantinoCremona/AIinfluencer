@@ -1,9 +1,17 @@
 # Fuente de verdad visual para el Prompt Engine (studio/prompts.py).
 # Cambiar algo acá cambia TODAS las generaciones futuras: requiere aprobación (ver character_rules.md).
-status: variant_approved # draft | variant_approved | approved (approved = imagen maestra aprobada)
+status: approved          # imagen maestra aprobada por el usuario 2026-12-03 (toma 2)
 approved_variant: A      # elegida 2026-12-03 (usuario delegó la elección; requisitos: afro + bulldog inglés + ropa surf/skate oversize)
 working_variant: A       # variante que usan los prompts mientras no haya aprobación
-reference_images: []     # rutas en assets/character_references/approved/ una vez aprobadas
+reference_images:
+  - assets/character_references/approved/master_front.png
+higgsfield:
+  master_job_id: 191e3ae6-8765-47c7-87ec-fc234c0eb699   # usar como image_references en generaciones
+  element_id: 6c99d118-7107-46e6-82b3-921dca224a01   # Element 'char_rulo' (usar <<<id>>> en prompts)
+  turnaround_jobs:   # candidatas, pendientes de aprobación
+    three_quarter: 72d3a8a8-bd62-44ff-9330-1a1973f3bcf0
+    profile: 26930fd2-69cb-495c-ae14-3061f4e7ce44
+    full_body: 7dd44e65-fbbd-4eb0-ba8c-366b0a8e0147
 
 core: >-
   a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs,
@@ -12,7 +20,7 @@ core: >-
 
 curls: >-
   a dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears,
-  about 4 cm tall, the curls are one shade darker than his fur and blend seamlessly into the skin with no wig edge
+  about 4 cm tall, the curls are a rich dark chocolate brown, clearly darker than his caramel fur, and grow naturally from the scalp with no wig edge
 
 humanized: >-
   he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers

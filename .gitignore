@@ -12,5 +12,7 @@ production/approved/
 assets/**/*.mp4
 assets/**/*.wav
 assets/**/*.mp3
+assets/character_references/approved/*.png
 assets/character_references/candidates/*
+!assets/character_references/candidates/CANDIDATES.md
 !assets/character_references/candidates/.gitkeep

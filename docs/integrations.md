@@ -8,7 +8,7 @@
   Es la ruta principal. La API directa por SDK sigue implementada en `studio/higgsfield.py` para automatización futura.
 - Entorno cloud personal **"AIinfluencer"** creado con acceso a `d8j0ntlcm91z4.cloudfront.net` (CDN de resultados),
   `api.higgsfield.ai` y `docs.higgsfield.ai`. Ya se pueden descargar resultados al proyecto.
-- Plan Higgsfield: **free, 10 créditos** (6 restantes tras la FASE 2). GPT Image 2.6 requiere plan Basic+.
+- Plan Higgsfield: **free, 10 créditos** (0 restantes: 4 maestras + 6 turnaround). GPT Image 2.6 requiere plan Basic+.
 - Modelos y costos verificados → `config/settings.yaml` (generation) y `config/budget.yaml`.
 - GitHub conectado: push funcionando.
 

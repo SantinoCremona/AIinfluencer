@@ -1,7 +1,7 @@
 # CLAUDE.md — instrucciones permanentes del proyecto
 
 Proyecto: **Creator Studio** — fábrica de contenido de un influencer virtual: bulldog inglés con rulos afro y gafas negras,
-personalidad de pibe argentino de 24 años de Zona Norte. Nombre: **Rulo** (aprobado). Variante visual A elegida; imagen maestra pendiente de aprobación. Estilo de ropa: surfer/skater oversize.
+personalidad de pibe argentino de 24 años de Zona Norte. Nombre: **Rulo** (aprobado). Variante visual A; imagen maestra **aprobada** (rulos marrón chocolate), Element Higgsfield `char_rulo`. Estilo de ropa: surfer/skater oversize.
 
 ## Rol de Claude
 Socio técnico + director creativo. Ejecutar, no sólo recomendar. Decisiones no críticas: tomarlas y documentarlas.

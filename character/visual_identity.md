@@ -1,14 +1,14 @@
 # Identidad visual
 
-> Estado: **especificación escrita; ninguna imagen generada ni aprobada.**
-> La referencia maestra se elige en FASE 2 entre las candidatas de `visual_variants.md`.
+> Estado: **imagen maestra aprobada (2026-12-03)** → `assets/character_references/approved/master_front.png`.
+> Element de Higgsfield `char_rulo` (id en `data/identity.yaml`). Turnaround 3/4, perfil y cuerpo entero: candidatas, pendientes de aprobación.
 > El bloque de prompt que usa el Prompt Engine vive en `data/identity.yaml` (fuente de verdad para máquinas).
 
 ## Las 8 constantes (nunca cambian entre piezas)
 1. **Raza:** bulldog inglés adulto joven, realista.
 2. **Estructura facial:** hocico chato, papada, arrugas profundas en frente y hocico, labios caídos ("jowls"), ojos oscuros expresivos separados.
 3. **Pelaje:** beige/caramelo uniforme, máscara de hocico ligeramente más oscura. Sin manchas blancas grandes (salvo variante C).
-4. **Rulos:** afro corto denso de rulos pequeños y apretados, mismo color que el pelaje (un tono más oscuro), **solo en la parte superior de la cabeza**, entre las orejas, ~4–5 cm de alto. Crecen del pelaje: sin borde de peluca, sin línea de implante.
+4. **Rulos:** afro corto denso de rulos pequeños y apretados, **marrón chocolate oscuro** (contrasta con el pelaje caramelo — aprobado 2026-12-03), **solo en la parte superior de la cabeza**, entre las orejas, ~4–5 cm de alto. Crecen del pelaje: sin borde de peluca, sin línea de implante.
 5. **Proporciones:** cuerpo ancho y bajo, pecho amplio, patas cortas y robustas. Erguido en dos patas cuando el plano lo exige, pero con anatomía de bulldog (patas de perro, no manos humanas).
 6. **Gafas:** negras, rectangulares levemente envolventes, montura mate gruesa, lentes negros opacos. Escaladas a la cabeza del bulldog.
 7. **Edad visual:** adulto joven (no cachorro, no viejo: sin canas en el hocico).
