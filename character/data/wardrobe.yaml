@@ -1,0 +1,47 @@
+# Outfits canon. Cada video referencia outfits por id. Sin logos de marcas reales (ni inventados que imiten marcas).
+# Un outfit que aparece en un video publicado queda "usado": continuity.md registra dónde.
+palette: [black, white, heather grey, beige, navy, olive green, burgundy, brown, faded vintage tones]
+outfits:
+  office_casual:
+    context: trabajo
+    description: an oversized heather grey crewneck sweater over a white t-shirt collar, loose beige chino trousers, clean white leather low-top sneakers with no logos
+  office_overshirt:
+    context: trabajo
+    description: an open olive green cotton overshirt over a plain white oversized t-shirt, relaxed dark navy jeans, retro suede sneakers in brown with no logos
+  home_lazy:
+    context: casa
+    description: a faded oversized burgundy hoodie, grey cotton sweatpants, plain black slide sandals
+  home_tee:
+    context: casa
+    description: a washed-out vintage black oversized t-shirt with a cracked abstract wave graphic, navy mesh basketball shorts
+  padel:
+    context: padel
+    description: a fitted plain white sports t-shirt, black athletic shorts, white and grey padel shoes with no logos, a black sweatband on one front leg
+  rugby:
+    context: rugby
+    description: a navy and burgundy hooped cotton rugby jersey with no logos, black rugby shorts, black boots with no logos
+  gym:
+    context: gimnasio
+    description: an oversized faded grey sleeveless gym t-shirt, black training shorts, black training shoes with no logos
+  football_watch:
+    context: futbol_tv
+    description: a plain light-blue and white vertically striped retro football shirt with no crest and no logos, grey sweatpants
+  cafe_weekend:
+    context: cafe
+    description: an oversized cream knit cardigan open over a plain brown t-shirt, baggy light-wash jeans, retro beige suede sneakers with no logos, a thin silver chain
+  night_out:
+    context: salida
+    description: an open black short-sleeve camp-collar shirt with a subtle tonal pattern over a black t-shirt, baggy black jeans, chunky black leather sneakers with no logos, a thin silver chain
+  skate_day:
+    context: casual
+    description: an oversized faded olive t-shirt, baggy cargo pants in beige, worn black canvas skate shoes with no logos, a black beanie pushed back above the curls
+  asado:
+    context: juntada
+    description: an oversized vintage navy t-shirt, loose khaki cargo shorts, plain black slide sandals
+  rainy_commute:
+    context: trabajo
+    description: a black nylon hooded windbreaker over a grey hoodie, loose dark jeans, black sneakers with no logos
+rules:
+  - nunca el mismo outfit en dos videos consecutivos publicados (salvo continuidad narrativa explícita)
+  - la gorra/beanie va siempre por detrás de los rulos: los rulos deben verse
+  - zapatillas nuevas (video de compra) se agregan acá como outfit nuevo y pasan a ser canon

@@ -1,0 +1,283 @@
+"""CLI de Creator Studio.  Uso: python -m studio <comando> [...]   (python -m studio -h para ver todo)"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+from . import (analytics, budget, config, db, editing, higgsfield, ideation, prompts, qc, review, specs,
+               workflow)
+
+
+def _spec(vid: str) -> dict:
+    return specs.load(vid.upper())[0]
+
+
+def cmd_sync(_a) -> None:
+    db.init()
+    bad = 0
+    for spec, path in specs.load_all():
+        errs = specs.validate(spec)
+        if errs:
+            bad += 1
+            print(f"✗ {spec.get('id')}: " + " | ".join(errs))
+        db.upsert_video(spec, str(path.relative_to(config.ROOT)), ideation.score(spec.get("scores", {})))
+    print(f"Sincronizados {len(specs.spec_files())} specs ({bad} con errores) → {config.path('db').relative_to(config.ROOT)}")
+
+
+def cmd_list(a) -> None:
+    db.init()
+    q = "SELECT * FROM videos" + (" WHERE status=?" if a.status else "") + " ORDER BY score DESC"
+    with db.connect() as c:
+        rows = c.execute(q, (a.status,) if a.status else ()).fetchall()
+    print(f"{'ID':4} {'score':>5}  {'estado':18} {'pilar':12} {'formato':14} título")
+    for r in rows:
+        print(f"{r['id']:4} {r['score']:5.1f}  {r['status']:18} {r['pillar']:12} {r['format']:14} {r['title']}")
+
+
+def cmd_plan_week(a) -> None:
+    week = ideation.plan_week([s for s, _ in specs.load_all()], n=a.n)
+    days = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+    for d, s in zip(days, week):
+        print(f"{d:10} {s['id']}  {ideation.score(s['scores']):5.1f}  {s['pillar']:12} {s['title']}")
+
+
+def cmd_variants(_a) -> None:
+    for k, p in prompts.variant_prompts().items():
+        print(f"\n=== Variante {k} ===\n{p}\n--- negativo ---\n{config.identity()['negative']}")
+
+
+def cmd_prompts(a) -> None:
+    ids = [s["id"] for s, _ in specs.load_all()] if a.video_id == "all" else [a.video_id.upper()]
+    db.init()
+    for vid in ids:
+        spec = _spec(vid)
+        errs = specs.validate(spec)
+        if errs:
+            print(f"✗ {vid}: " + " | ".join(errs))
+            continue
+        out = prompts.write_package(spec)
+        pdir = editing.project_dir(spec)
+        (pdir / "storyboard").mkdir(exist_ok=True)
+        (pdir / "storyboard" / "storyboard.md").write_text(prompts.storyboard_table(spec) + "\n", encoding="utf-8")
+        (pdir / "script.md").write_text(f"# {spec['title']}\n\n" + prompts.full_script(spec), encoding="utf-8")
+        _version_spec(spec, pdir)
+        if db.get_video(vid):
+            workflow.advance_path(vid, ["selected", "script_pending"], note="paquete de prompts generado")
+        print(f"✓ {vid} → {out.relative_to(config.ROOT)}")
+
+
+def _version_spec(spec: dict, pdir: Path) -> None:
+    """Guarda copia versionada del spec en el proyecto (nunca sobreescribe versiones anteriores)."""
+    src = specs.load(spec["id"])[1].read_text(encoding="utf-8")
+    vdir = pdir / "spec_versions"
+    vdir.mkdir(exist_ok=True)
+    existing = sorted(vdir.glob("spec_v*.yaml"), key=lambda p: int(p.stem.split("_v")[1]))
+    if existing and existing[-1].read_text(encoding="utf-8") == src:
+        return
+    (vdir / f"spec_v{len(existing) + 1}.yaml").write_text(src, encoding="utf-8")
+
+
+def cmd_approve_script(a) -> None:
+    print(workflow.advance(a.video_id.upper(), "script_approved", "human", a.note))
+
+
+def cmd_generate(a) -> None:
+    spec = _spec(a.video_id)
+    pdir = editing.project_dir(spec)
+    scenes = a.scenes.split(",") if a.scenes else None
+    kinds = ("image",) if a.images_only else ("image", "video")
+    p = higgsfield.plan(spec, scenes, kinds)
+    print(higgsfield.format_plan(p))
+    if not a.approve:
+        higgsfield.generate(spec, pdir, scenes, approve=False, kinds=kinds)
+        print("\nDRY-RUN: nada se envió ni se gastó. Para ejecutar: agregar --approve (después de revisar el plan).")
+        return
+    row = db.get_video(spec["id"])
+    if row and row["status"] not in ("script_approved", "storyboard", "generation_pending", "generating", "needs_regen"):
+        sys.exit(f"Bloqueado: {spec['id']} está en '{row['status']}'. Aprobá el guion primero (approve-script).")
+    workflow.advance_path(spec["id"], ["storyboard", "generation_pending", "generating"])
+    try:
+        res = higgsfield.generate(spec, pdir, scenes, approve=True, kinds=kinds)
+    except higgsfield.GenerationBlocked as e:
+        sys.exit(f"BLOQUEADO: {e}")
+    workflow.advance_path(spec["id"], ["generated"])
+    print(json.dumps(res["outputs"], indent=2))
+
+
+def cmd_edit(a) -> None:
+    spec = _spec(a.video_id)
+    res = editing.assemble(spec, voice_provider=a.voice, music=Path(a.music) if a.music else None)
+    rel = lambda p: p.relative_to(config.ROOT)  # noqa: E731
+    kind = "ANIMATIC (sin material generado)" if res["edl"]["animatic"] else "corte con material generado"
+    print(f"✓ Export: {rel(res['export'])}  [{kind}, {res['edl']['duration']:.1f}s]")
+    print(f"  Portada: {rel(res['cover'])}\n  Subtítulos: {rel(res['subtitles'])}")
+    if res["edl"]["placeholder_audio"]:
+        print("  ⚠ Voz placeholder (silencio con timing estimado). Falta la voz real aprobada.")
+    if not res["edl"]["animatic"] and db.get_video(spec["id"]):
+        workflow.advance_path(spec["id"], ["qc", "editing"])
+    if a.qc:
+        _run_qc(spec, res["export"], res["edl"])
+
+
+def _run_qc(spec: dict, export: Path, edl: dict | None) -> bool:
+    results = qc.technical(spec, export, edl)
+    md = qc.report_md(spec, export, results)
+    pdir = editing.project_dir(spec)
+    (pdir / "qc").mkdir(exist_ok=True)
+    out = pdir / "qc" / f"{export.stem}_qc.md"
+    out.write_text(md, encoding="utf-8")
+    for r in results:
+        print(f"  {'✓' if r['ok'] else ('✗' if r['level'] == 'error' else '!')} {r['check']}: {r['detail']}")
+    rv = review.write_review(spec, pdir, export, md)
+    print(f"  QC → {out.relative_to(config.ROOT)}\n  Revisión → {rv.relative_to(config.ROOT)}")
+    ok = qc.passed(results)
+    if ok and edl and not edl.get("animatic") and not edl.get("placeholder_audio") and db.get_video(spec["id"]):
+        workflow.advance_path(spec["id"], ["qc", "editing", "ready_for_review"])
+    return ok
+
+
+def cmd_qc(a) -> None:
+    spec = _spec(a.video_id)
+    pdir = editing.project_dir(spec)
+    export = Path(a.file) if a.file else review.latest_export(pdir, spec["id"])
+    if not export:
+        sys.exit("No hay exports. Corré `edit` primero.")
+    v = export.stem.split("_v")[-1]
+    edl_p = pdir / "edit" / f"edl_v{v}.json"
+    _run_qc(spec, export, json.loads(edl_p.read_text()) if edl_p.exists() else None)
+
+
+def _decide(a, decision: str) -> None:
+    spec = _spec(a.video_id)
+    export = review.latest_export(editing.project_dir(spec), spec["id"])
+    regen = a.regen.split(",") if getattr(a, "regen", None) else None
+    print(review.decide(spec["id"], decision, a.note, export, regen))
+
+
+def cmd_publish_prep(a) -> None:
+    spec = _spec(a.video_id)
+    try:
+        for p in review.prepare_publication(spec, editing.project_dir(spec), a.when):
+            print(f"✓ {p.relative_to(config.ROOT)}")
+    except PermissionError as e:
+        sys.exit(str(e))
+    print("Paquetes listos para publicación MANUAL. Ninguna API de plataforma está conectada.")
+
+
+def cmd_published(a) -> None:
+    vid = a.video_id.upper()
+    with db.connect() as c:
+        c.execute("UPDATE publications SET status='published', published_at=?, url=? WHERE video_id=? AND platform=?",
+                  (db.now(), a.url, vid, a.platform))
+    status = db.get_video(vid)["status"]
+    if status == "approved":
+        workflow.advance(vid, "scheduled", "human", "publicado manualmente")
+        status = "scheduled"
+    if status == "scheduled":
+        workflow.advance(vid, "published", "human", f"{a.platform}: {a.url}")
+    print(f"Registrado {vid} en {a.platform}. Actualizá character/continuity.md con los hechos que quedaron canon.")
+
+
+def cmd_advance(a) -> None:
+    print(workflow.advance(a.video_id.upper(), a.status, a.by, a.note))
+
+
+def cmd_metrics_import(a) -> None:
+    db.init()
+    print(f"Importadas {analytics.import_csv(Path(a.csv))} filas.")
+
+
+def cmd_report(_a) -> None:
+    db.init()
+    p = analytics.write_report()
+    print(p.read_text(encoding="utf-8"))
+    print(f"→ {p.relative_to(config.ROOT)}")
+
+
+def cmd_budget(_a) -> None:
+    db.init()
+    print(budget.report())
+
+
+def cmd_continuity_check(a) -> None:
+    spec = _spec(a.video_id)
+    cont = (config.ROOT / "character/continuity.md").read_text(encoding="utf-8")
+    keys = {spec.get("running_joke") or "", *(s["outfit"] for s in spec["scenes"]), *(s["location"] for s in spec["scenes"])}
+    hits = [ln for ln in cont.splitlines() if ln.startswith("|") and any(k and k in ln for k in keys)]
+    print(f"Hechos/registros relacionados con {spec['id']} ({', '.join(sorted(k for k in keys if k))}):")
+    print("\n".join(hits) or "  (ninguno registrado)")
+
+
+def cmd_rename_check(_a) -> None:
+    name = config.character_name()
+    pat = re.compile(rf"\b{re.escape(name)}\b|{re.escape(name.lower())}opina")
+    for f in sorted([*config.ROOT.glob("content/videos/*.yaml"), *config.ROOT.glob("strategy/*.md"),
+                     *config.ROOT.glob("character/*.md")]):
+        for i, ln in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            if pat.search(ln):
+                print(f"{f.relative_to(config.ROOT)}:{i}: {ln.strip()[:110]}")
+
+
+def cmd_status(a) -> None:
+    vid = a.video_id.upper()
+    row = db.get_video(vid)
+    if not row:
+        sys.exit("No existe. Corré sync.")
+    print(f"{vid} — {row['title']} — estado: {row['status']} ({config.workflow()['states'][row['status']]})")
+    with db.connect() as c:
+        for h in c.execute("SELECT * FROM status_history WHERE video_id=? ORDER BY id", (vid,)):
+            print(f"  {h['at']}  {h['from_status'] or '∅'} → {h['to_status']}  [{h['actor']}] {h['note'] or ''}")
+        g = c.execute("SELECT status, COUNT(*) n FROM generations WHERE video_id=? GROUP BY status", (vid,)).fetchall()
+    if g:
+        print("  generaciones: " + ", ".join(f"{r['status']}={r['n']}" for r in g))
+
+
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(prog="studio", description="Creator Studio — pipeline del influencer virtual")
+    sp = ap.add_subparsers(dest="cmd", required=True)
+
+    def add(name, fn, help_):
+        p = sp.add_parser(name, help=help_)
+        p.set_defaults(fn=fn)
+        return p
+
+    add("sync", cmd_sync, "valida specs e importa/actualiza la base")
+    add("list", cmd_list, "lista videos por score").add_argument("--status")
+    add("plan-week", cmd_plan_week, "propone la semana con reglas de mezcla").add_argument("-n", type=int, default=5)
+    add("variants", cmd_variants, "imprime prompts de las 3 variantes visuales")
+    add("prompts", cmd_prompts, "genera paquete de producción (prompts, guion, storyboard)").add_argument("video_id")
+    p = add("approve-script", cmd_approve_script, "HUMANO: aprueba el guion")
+    p.add_argument("video_id"); p.add_argument("--note")
+    p = add("generate", cmd_generate, "plan de generación Higgsfield (dry-run por defecto)")
+    p.add_argument("video_id"); p.add_argument("--scenes"); p.add_argument("--approve", action="store_true")
+    p.add_argument("--images-only", action="store_true")
+    p = add("edit", cmd_edit, "monta el video (animatic si no hay material generado)")
+    p.add_argument("video_id"); p.add_argument("--voice", choices=["placeholder", "manual", "elevenlabs"])
+    p.add_argument("--music"); p.add_argument("--qc", action="store_true")
+    p = add("qc", cmd_qc, "control de calidad + paquete de revisión")
+    p.add_argument("video_id"); p.add_argument("--file")
+    for name, dec in (("approve", "approved"), ("reject", "rejected"), ("changes", "changes_requested")):
+        p = add(name, lambda a, d=dec: _decide(a, d), f"HUMANO: {dec}")
+        p.add_argument("video_id"); p.add_argument("--note"); p.add_argument("--regen")
+    p = add("publish-prep", cmd_publish_prep, "prepara paquetes de publicación (sólo aprobados)")
+    p.add_argument("video_id"); p.add_argument("--when")
+    p = add("published", cmd_published, "HUMANO: registra una publicación hecha a mano")
+    p.add_argument("video_id"); p.add_argument("--platform", required=True); p.add_argument("--url", required=True)
+    p = add("advance", cmd_advance, "mueve de estado manualmente")
+    p.add_argument("video_id"); p.add_argument("status"); p.add_argument("--by", default="system"); p.add_argument("--note")
+    add("metrics-import", cmd_metrics_import, "importa métricas desde CSV").add_argument("csv")
+    add("report", cmd_report, "reporte de performance + candidatos a aprendizaje")
+    add("budget", cmd_budget, "gasto vs topes")
+    add("status", cmd_status, "historial de un video").add_argument("video_id")
+    add("continuity-check", cmd_continuity_check, "lista hechos de continuidad relacionados").add_argument("video_id")
+    add("rename-check", cmd_rename_check, "lista textos con el nombre de trabajo")
+
+    a = ap.parse_args(argv)
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()

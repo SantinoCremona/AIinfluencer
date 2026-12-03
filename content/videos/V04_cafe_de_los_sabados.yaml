@@ -1,0 +1,72 @@
+id: V04
+slug: cafe_de_los_sabados
+title: Mi café de los sábados
+pillar: lifestyle
+format: un_dia
+launch_role: lifestyle
+objective: Mostrar su lado ritual/estético; video "lindo" que suma gusto y calma a la cuenta.
+idea: 'El único ritual que sostiene en su vida: el café del sábado. Lo describe como algo sagrado; es lo único que no abandonó.'
+hook: Esto es lo único que no abandoné nunca.
+duration_target: 18
+difficulty: baja
+priority: 3
+running_joke: hobbies_de_3_semanas
+mood_arc: solemne-irónico → disfrute → remate
+acting: Movimientos lentos, disfrute real. Cinematografía un poco más cuidada (excepción estética).
+voice_direction: Casi susurrado, como documental de naturaleza parodiado muy sutilmente. Sin exagerar.
+continuity_requirements: [outfit cafe_weekend, misma mañana soleada]
+scenes:
+  - id: S1
+    duration: 4
+    location: street_zona_norte
+    outfit: cafe_weekend
+    shot: rear_handheld
+    camera_move: slow tracking from behind under the trees
+    action: walking toward a small café door
+    expression: not visible
+    lipsync: false
+    vo: "Esto es lo único que no abandoné nunca."
+    emphasis: [nunca]
+  - id: S2
+    duration: 4
+    location: cafe_specialty
+    outfit: cafe_weekend
+    shot: detail
+    camera_move: static macro
+    action: a barista pours latte art into a ceramic cup on the counter, steam rising
+    expression: not visible
+    lipsync: false
+    vo: "Ni el gimnasio, ni la guitarra, ni la cerámica."
+    emphasis: [cerámica]
+  - id: S3
+    duration: 5
+    location: cafe_specialty
+    outfit: cafe_weekend
+    shot: tripod
+    camera_move: slow push-in
+    action: sitting by the window, holding the cup close to his muzzle, looking out the window
+    expression: serene, content
+    lipsync: false
+    vo: "Sábado, diez de la mañana, mesa de la ventana. [pausa] Es mi terapia."
+    emphasis: [terapia]
+  - id: S4
+    duration: 5
+    location: cafe_specialty
+    outfit: cafe_weekend
+    shot: selfie
+    camera_move: static selfie
+    action: looks into camera holding the cup
+    expression: deadpan
+    lipsync: false
+    vo: "Sale cuatro mil pesos. [pausa] La terapia también es cara."
+    emphasis: [cara]
+music: {mood: warm jazz lo-fi}
+caption: Terapia de los sábados. Sin obra social.
+cta: null
+hashtags:
+  instagram: [cafe, cafedeespecialidad, sabado, ritual, buenosaires, lifestyle]
+  tiktok: [cafe, sabado, lifestyle]
+  youtube: [cafe, shorts]
+cover: {scene: S3, text: Mi terapia, description: en la ventana con la taza}
+notes: El precio del café debe verificarse al momento de producir (no inventar precios desactualizados) o reemplazarse por "un montón".
+scores: {hook: 7, relatability: 7, retention: 6, comments: 5, shares: 5, originality: 6, character_fit: 9, ease: 8, virality: 5, followers: 7}

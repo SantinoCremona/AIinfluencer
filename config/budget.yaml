@@ -1,0 +1,20 @@
+# Presupuesto y límites. El código BLOQUEA cualquier generación paga que supere estos topes
+# o que no tenga aprobación explícita (--approve). Precios: NO inventados. Completar con datos reales de tu plan.
+currency: USD
+limits:
+  per_video: 15.00
+  per_week: 60.00
+  per_month: 200.00
+  max_generations_per_scene: 3     # tras 3 intentos fallidos: revisar el prompt, no seguir tirando créditos
+require_approval_above: 0.00       # toda generación paga requiere --approve
+
+# Costo unitario por operación. null = desconocido → el estimador lo muestra como "desconocido" y exige --approve.
+# Higgsfield cobra en créditos; cargá el valor de un crédito en USD según tu plan y los créditos por operación.
+unit_costs:
+  higgsfield_credit_usd: null
+  credits:
+    image: null          # créditos por imagen del image_model
+    video_5s: null       # créditos por clip de 5 s del video_model
+    lipsync: null
+  voice_per_1k_chars_usd: null
+  music_track_usd: 0.0    # música libre/licenciada ya pagada

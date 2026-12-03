@@ -1,0 +1,7 @@
+| Escena | Dur | Plano | Movimiento | Locación | Outfit | Acción | Expresión | Lip-sync | SFX |
+|---|---|---|---|---|---|---|---|---|---|
+| S1 | 3s | Selfie (cámara frontal) | static selfie, slight sway | Living / cocina integrada | home_lazy | sitting relaxed on the sofa, holding a mate gourd against his chest | proud, relaxed, organizer energy | no | — |
+| S2 | 4s | Fijo (trípode) | static | Su cuarto (departamento alquilado, Zona Norte) | home_lazy | standing in front of the clothes-covered chair holding up two t-shirts, comparing them slowly, a phone vibrates on the bed | calm concentration, zero rush | no | phone_vibrate |
+| S3 | 4s | Plano detalle | static macro | Su cuarto (departamento alquilado, Zona Norte) | home_lazy | his paw slowly sets a thin silver chain on the bed next to two folded t-shirts, the phone keeps vibrating | not visible | no | phone_vibrate |
+| S4 | 5s | Cámara trasera en mano | tracking shot following him from behind as he walks calmly toward a house gate at dusk, smoke rising from a backyard | Calle arbolada Zona Norte | asado | walking unhurried with a bag of ice under one arm | calm, unbothered | no | — |
+| S5 | 5s | Selfie (cámara frontal) | static selfie at a backyard gate, warm string lights behind, friends blurred in the background | Calle arbolada Zona Norte | asado | stops at the gate, faces camera | completely dignified, deadpan | no | — |

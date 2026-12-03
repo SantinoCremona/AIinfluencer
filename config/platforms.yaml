@@ -1,0 +1,37 @@
+# Estado de publicación por plataforma. NADA está conectado. Requisitos basados en documentación oficial conocida
+# a la fecha de escritura — re-verificar en la doc oficial al momento de conectar (cambian seguido).
+auto_publish: false        # REGLA: ninguna publicación sin aprobación humana
+platforms:
+  instagram:
+    status: not_connected
+    method: Instagram Graph API — Content Publishing (media_type=REELS)
+    requirements:
+      - Cuenta profesional (Business o Creator)
+      - App de Meta con permiso instagram_content_publish (requiere App Review para uso en producción)
+      - Video accesible por URL pública al momento de publicar (la API descarga desde URL)
+      - Límite de publicaciones vía API por 24 h (verificar valor vigente)
+    specs: {aspect: "9:16", max_duration_s: 90, container: mp4, vcodec: h264, acodec: aac}
+    caption_max_chars: 2200
+    hashtags_max: 30
+    ai_label: Etiqueta "Creado con IA" de Meta para contenido realista generado con IA
+  tiktok:
+    status: not_connected
+    method: TikTok Content Posting API (Direct Post o Upload a borradores)
+    requirements:
+      - App registrada en TikTok for Developers con scope video.publish / video.upload
+      - Direct Post requiere auditoría de la app; sin auditoría las publicaciones quedan privadas
+      - Alternativa segura inicial: modo Upload (queda en borradores y se publica a mano desde la app)
+    specs: {aspect: "9:16", container: mp4, vcodec: h264}
+    ai_label: Etiqueta de contenido generado por IA (obligatoria para contenido realista generado con IA)
+  youtube:
+    status: not_connected
+    method: YouTube Data API v3 — videos.insert (Shorts = vertical y <= 3 min)
+    requirements:
+      - Proyecto de Google Cloud + OAuth del canal
+      - Cuota diaria por proyecto; una subida consume una porción grande (verificar costo vigente)
+      - Proyectos no verificados pueden quedar con subidas forzadas a privado hasta pasar la auditoría
+    specs: {aspect: "9:16", container: mp4}
+    ai_label: Declaración de contenido alterado o sintético en YouTube Studio / API
+recommended_start: >-
+  Semanas 1-4: publicación MANUAL asistida (el sistema prepara video + caption + hashtags + horario y vos subís).
+  Cero riesgo de cuenta, cero App Review. Conectar APIs cuando el ritmo semanal esté estable.

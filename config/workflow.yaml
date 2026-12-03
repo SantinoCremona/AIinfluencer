@@ -1,0 +1,45 @@
+# Máquina de estados del pipeline. studio/workflow.py valida cada transición.
+states:
+  idea: Idea
+  selected: Seleccionada
+  script_pending: Guion pendiente
+  script_approved: Guion aprobado
+  storyboard: Storyboard
+  generation_pending: Generación pendiente
+  generating: Generando
+  generated: Generado
+  qc: Control de calidad
+  needs_regen: Requiere regeneración
+  editing: Edición
+  ready_for_review: Listo para revisión
+  approved: Aprobado
+  scheduled: Programado
+  published: Publicado
+  analyzed: Analizado
+  archived: Archivado
+
+transitions:
+  idea: [selected, archived]
+  selected: [script_pending, archived]
+  script_pending: [script_approved, archived]
+  script_approved: [storyboard, script_pending]
+  storyboard: [generation_pending, script_pending]
+  generation_pending: [generating, storyboard]
+  generating: [generated, needs_regen]
+  generated: [qc]
+  qc: [editing, needs_regen]
+  needs_regen: [generating, storyboard]
+  editing: [ready_for_review, qc]
+  ready_for_review: [approved, editing, needs_regen, script_pending]
+  approved: [scheduled, editing]
+  scheduled: [published, approved]
+  published: [analyzed]
+  analyzed: [archived]
+  archived: [idea]
+
+# Transiciones que SOLO puede hacer un humano (requieren --by human y quedan auditadas)
+human_only:
+  - script_pending->script_approved
+  - ready_for_review->approved
+  - approved->scheduled
+  - scheduled->published

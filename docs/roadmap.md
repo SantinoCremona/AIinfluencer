@@ -1,0 +1,50 @@
+# Roadmap
+
+Leyenda: ✅ hecho · 🟡 en curso · ⏳ bloqueado (motivo) · ⬜ pendiente
+
+## FASE 1 — Brand & Character  🟡
+- ✅ Biblia del personaje (identidad, personalidad, voz, visual, vestuario, lore, reglas, continuidad)
+- ✅ Evaluación de nombres → recomendación **Rulo** · ⏳ tu decisión
+- ✅ 3 variantes visuales → recomendación **A** · ⏳ tu decisión
+- ✅ Perfil de voz y texto de casting · ⏳ herramienta de voz
+- ✅ 13 outfits canon y 13 locaciones
+- ✅ Estrategia (marca, audiencia, pilares, formatos, lanzamiento, crecimiento)
+
+## FASE 2 — Visual test  ⏳ (Higgsfield sin conexión)
+- ⬜ Verificar modelos/argumentos de la API · ⬜ cargar costos
+- ⬜ 12 retratos de prueba (`python -m studio variants` tiene los prompts)
+- ⬜ Aprobar referencia maestra → frontal, 3/4, perfil, cuerpo, rulos, sin gafas
+- ⬜ Expresiones (7) y outfits (13) de referencia
+- ⬜ Prueba aislada de lip-sync (decide si los formatos talking-head son viables)
+
+## FASE 3 — Video MVP (V08)  🟡
+- ✅ Spec, guion, storyboard, prompts · ⏳ aprobación del guion
+- ✅ Pipeline de edición, subtítulos, QC, revisión — probado con animatic
+- ⏳ Generación de escenas · ⏳ voz · ⬜ música licenciada · ⬜ revisión final
+
+## FASE 4 — Content engine  🟡
+- ✅ 15 videos de lanzamiento especificados con paquetes completos
+- ✅ Score de ideas y planificador semanal con reglas de mezcla
+- ⬜ Comando de ideación semanal (Claude genera 15 ideas → specs borrador) · ⬜ `content/ideas/trends.md` con fuentes
+
+## FASE 5 — Automation  ⬜
+- ✅ Estados y auditoría · ⬜ dashboard (HTML estático generado desde la DB → luego app si hace falta)
+- ⬜ Tareas programadas: plan semanal los domingos, recordatorio de carga de métricas a las 48 h / 7 días
+
+## FASE 6 — Publishing  🟡
+- ✅ Publicación manual asistida (paquetes por plataforma) · ⬜ APIs oficiales tras 4 semanas estables
+
+## FASE 7 — Analytics  🟡
+- ✅ Esquema de métricas, import CSV, reporte por grupos con muestra mínima · ⬜ APIs de insights
+
+## FASE 8 — Feedback loop  ⬜
+- ✅ `analytics/LEARNINGS.md` y plantilla de experimentos · ⬜ conectar pesos del score con aprendizajes validados
+
+## FASE 9 — Scale  ⬜
+- Más frecuencia, secundarios, monetización, segundo personaje (la arquitectura ya separa personaje de pipeline:
+  `character/` + `content/` serían por personaje).
+
+## Próximos pasos inmediatos
+1. Tus decisiones: nombre · variante visual · aprobar guion V08.
+2. Conexión Higgsfield (credenciales + red) y costos.
+3. FASE 2 con presupuesto acotado (12 retratos).

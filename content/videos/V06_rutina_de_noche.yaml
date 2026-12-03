@@ -1,0 +1,71 @@
+id: V06
+slug: rutina_de_noche
+title: La rutina de noche que vi en internet
+pillar: lifestyle
+format: vida_adulta
+launch_role: lifestyle
+objective: Parodia sutil de las "night routines" aspiracionales, desde un pibe normal.
+idea: Intenta la rutina de noche de los videos (té, leer, sin pantallas, journaling). Cada paso se degrada.
+hook: Vi una rutina de noche en internet y la quise hacer.
+duration_target: 17
+difficulty: baja
+priority: 3
+running_joke: cansancio_selectivo
+mood_arc: buena intención → degradación → rendición total
+acting: Muy serio intentando cada paso. Fails visuales sutiles.
+voice_direction: Narración tipo tutorial que se desinfla.
+continuity_requirements: [outfit home_tee toda la noche]
+scenes:
+  - id: S1
+    duration: 4
+    location: rulo_living
+    outfit: home_tee
+    shot: tripod
+    camera_move: static
+    action: placing a cup of tea on the coffee table, a candle lit, very tidy
+    expression: serene, committed
+    lipsync: false
+    vo: "Vi una rutina de noche en internet. Paso uno: té."
+    emphasis: [rutina]
+  - id: S2
+    duration: 4
+    location: rulo_living
+    outfit: home_tee
+    shot: tripod
+    camera_move: static
+    action: holding an open book, looking at it for a second, then glancing at a phone on the table
+    expression: trying hard to focus
+    lipsync: false
+    vo: "Paso dos: leer, sin pantallas. [pausa] Leí una página."
+    emphasis: [una página]
+  - id: S3
+    duration: 4
+    location: rulo_living
+    outfit: home_tee
+    shot: detail
+    camera_move: static
+    action: a notebook open on the table with a pen, completely blank page, his paw rests next to it
+    expression: not visible
+    lipsync: false
+    vo: "Paso tres: escribir cómo me siento. [pausa] Con sueño."
+    emphasis: [sueño]
+  - id: S4
+    duration: 5
+    location: rulo_bedroom
+    outfit: home_tee
+    shot: tripod
+    camera_move: slow push-in
+    action: in bed in the dark, phone light on face, the cup of tea forgotten on the nightstand
+    expression: wide awake, absorbed
+    lipsync: false
+    vo: "[más bajo] Paso cuatro: no lo dice el video, pero es este. [pausa] Y el té ya está frío."
+    emphasis: [frío]
+music: {mood: soft piano then lo-fi}
+caption: El té ya está frío. Como mis ganas de cambiar.
+cta: null
+hashtags:
+  instagram: [rutinadenoche, nightroutine, vidaadulta, humorargentino]
+  tiktok: [nightroutine, rutina, humorargentino]
+  youtube: [nightroutine, humor, shorts]
+cover: {scene: S1, text: Mi rutina de noche, description: té y vela, todo prolijo}
+scores: {hook: 7, relatability: 8, retention: 7, comments: 5, shares: 7, originality: 6, character_fit: 8, ease: 8, virality: 6, followers: 6}

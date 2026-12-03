@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.pyc
+database/*.db
+# Media pesada: no va a git (usar almacenamiento aparte cuando haya material real)
+production/projects/*/generated/
+production/projects/*/audio/
+production/projects/*/edit/
+production/projects/*/exports/
+production/projects/*/storyboard/*.png
+production/approved/
+assets/**/*.mp4
+assets/**/*.wav
+assets/**/*.mp3
+assets/character_references/candidates/*
+!assets/character_references/candidates/.gitkeep

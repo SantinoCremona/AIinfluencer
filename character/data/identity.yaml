@@ -1,0 +1,39 @@
+# Fuente de verdad visual para el Prompt Engine (studio/prompts.py).
+# Cambiar algo acá cambia TODAS las generaciones futuras: requiere aprobación (ver character_rules.md).
+status: draft            # draft | approved
+approved_variant: null   # A | B | C  (null hasta aprobar)
+working_variant: A       # variante que usan los prompts mientras no haya aprobación
+reference_images: []     # rutas en assets/character_references/approved/ una vez aprobadas
+
+core: >-
+  a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs,
+  classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle,
+  dark expressive eyes, realistic short fur texture, a naturally serious resting face
+
+curls: >-
+  a dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears,
+  about 4 cm tall, the curls are one shade darker than his fur and blend seamlessly into the skin with no wig edge
+
+humanized: >-
+  he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers
+
+variants:
+  A:
+    fur: uniform warm caramel fawn fur with a slightly darker brown muzzle mask
+    glasses: black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head
+  B:
+    fur: reddish copper fawn fur with a pronounced black muzzle mask
+    curls_override: a fuller short afro of defined curls about 5 to 6 cm tall
+    glasses: glossy black oval retro 90s sunglasses, opaque black lenses, sized to fit a bulldog head
+  C:
+    fur: light beige fur with a soft white chest bib and a grey-brown muzzle mask
+    glasses: black wraparound sport skater sunglasses, opaque black lenses, sized to fit a bulldog head
+
+style: >-
+  photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection,
+  lifestyle social media content, true-to-life colors, no filters
+
+negative: >-
+  human hands, human fingers, human arms, human skin, human face, cartoon, 3D render, CGI look, plastic fur, anime, illustration,
+  video game, wig, hair extension, visible wig edge, puppy, old dog, grey muzzle, deformed glasses, extra limbs, extra eyes,
+  distorted logos, brand logos, readable text, watermark, oversaturated, heavy filter, exaggerated expression

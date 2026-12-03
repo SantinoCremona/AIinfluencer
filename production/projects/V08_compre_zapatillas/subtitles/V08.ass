@@ -1,0 +1,30 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Inter ExtraBold,74,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,0,2,80,80,620,1
+Style: Top,Inter ExtraBold,59,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,5,0,8,80,80,260,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:02.12,Sub,,0,0,0,,No {\c&H004EC1F2}debería{\c&H00FFFFFF} haber comprado esto.
+Dialogue: 0,0:00:03.20,0:00:04.54,Sub,,0,0,0,,Bueno, cuestión...
+Dialogue: 0,0:00:04.54,0:00:05.82,Sub,,0,0,0,,el lunes armé una
+Dialogue: 0,0:00:05.82,0:00:07.23,Sub,,0,0,0,,{\c&H004EC1F2}planilla{\c&H00FFFFFF} de ahorro.
+Dialogue: 0,0:00:07.23,0:00:08.65,Sub,,0,0,0,,Con {\c&H004EC1F2}colores{\c&H00FFFFFF} y todo.
+Dialogue: 0,0:00:09.20,0:00:10.90,Sub,,0,0,0,,El martes vi estas.
+Dialogue: 0,0:00:10.90,0:00:12.34,Sub,,0,0,0,,{\c&H004EC1F2}Solo{\c&H00FFFFFF} {\c&H004EC1F2}miro,{\c&H00FFFFFF} dije.
+Dialogue: 0,0:00:14.20,0:00:15.09,Sub,,0,0,0,,Y bueno...
+Dialogue: 0,0:00:15.09,0:00:16.38,Sub,,0,0,0,,son {\c&H004EC1F2}increíbles.{\c&H00FFFFFF}
+Dialogue: 0,0:00:16.38,0:00:17.60,Sub,,0,0,0,,Mirá lo que es
+Dialogue: 0,0:00:17.60,0:00:18.65,Sub,,0,0,0,,esto, {\c&H004EC1F2}amigo.{\c&H00FFFFFF}
+Dialogue: 0,0:00:19.20,0:00:20.48,Sub,,0,0,0,,La planilla...
+Dialogue: 0,0:00:20.48,0:00:21.85,Sub,,0,0,0,,{\c&H004EC1F2}no{\c&H00FFFFFF} {\c&H004EC1F2}la{\c&H00FFFFFF} {\c&H004EC1F2}abrí{\c&H00FFFFFF} más.
+Dialogue: 0,0:00:24.20,0:00:25.47,Sub,,0,0,0,,Igual, la verdad...
+Dialogue: 0,0:00:25.47,0:00:27.05,Sub,,0,0,0,,ahorrar en zapatillas es
+Dialogue: 0,0:00:27.05,0:00:28.45,Sub,,0,0,0,,ahorrar en {\c&H004EC1F2}felicidad.{\c&H00FFFFFF}

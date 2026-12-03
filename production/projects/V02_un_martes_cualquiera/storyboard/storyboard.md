@@ -1,0 +1,9 @@
+| Escena | Dur | Plano | Movimiento | Locación | Outfit | Acción | Expresión | Lip-sync | SFX |
+|---|---|---|---|---|---|---|---|---|---|
+| S1 | 3s | Fijo (trípode) | static | Su cuarto (departamento alquilado, Zona Norte) | home_lazy | lying face down on the bed under the grey sheets, an alarm light glows on the nightstand | face half buried in the pillow, sunglasses slightly crooked, refusing to wake up | no | alarm_soft |
+| S2 | 3s | Tablero del auto | static from the dashboard | Auto en tránsito (Panamericana) | office_overshirt | sitting behind the steering wheel in stopped highway traffic, slowly turns his head toward the camera | deadpan, resigned | no | traffic_ambience |
+| S3 | 4s | Sobre el hombro | slight handheld | Oficina (open space, CABA) | office_overshirt | sitting at a white desk in front of a laptop (screen not readable), a coffee cup next to it, he nods slowly as if on a call | professional-ish, fake attention | no | — |
+| S4 | 3s | Plano detalle | static | Oficina (open space, CABA) | office_overshirt | his paw pushes a plastic container of milanesa with salad toward the camera on the desk | not visible | no | — |
+| S5 | 4s | Cámara trasera en mano | handheld from behind the glass wall | Cancha de pádel techada | padel | hits a padel ball with a racket held firmly against his paw, ball flying, net in foreground | competitive focus | no | padel_hit |
+| S6 | 4s | Fijo (trípode) | static | Living / cocina integrada | home_lazy | collapses face down onto the grey sofa | exhausted | no | — |
+| S7 | 5s | Fijo (trípode) | very slow push-in | Su cuarto (departamento alquilado, Zona Norte) | home_lazy | lying in bed in the dark, face lit only by the phone screen, wide awake, a digital clock on the nightstand shows a soft red glow | wide awake, eyes fixed on the screen | no | — |

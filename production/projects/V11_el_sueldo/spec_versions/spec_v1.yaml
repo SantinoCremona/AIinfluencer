@@ -1,0 +1,73 @@
+id: V11
+slug: el_sueldo
+title: "El sueldo: día 1 vs día 12"
+pillar: humor
+format: el_sueldo
+launch_role: humor
+objective: Humor de plata, máximo relatable en Argentina. Alto potencial de share.
+idea: 'Día 1 de cobrar: se siente millonario (café caro, planes). Día 12: hace cuentas, come arroz, mira la app del banco con miedo.'
+hook: Día uno de cobrar.
+duration_target: 17
+difficulty: baja
+priority: 2
+running_joke: el_saldo
+mood_arc: euforia → realidad → resignación
+acting: 'Día 1: gafas puestas, postura de magnate. Día 12: misma cocina, olla de arroz, mirada perdida.'
+voice_direction: Día 1 sobrado y lento como millonario. Día 12 resignado, rápido, susurrado.
+continuity_requirements: [día 1 night_out, día 12 home_lazy — corte de tiempo explícito con texto en pantalla]
+scenes:
+  - id: S1
+    duration: 4
+    location: cafe_specialty
+    outfit: night_out
+    shot: tripod
+    camera_move: slow push-in
+    action: sitting back in a chair holding a fancy coffee cup like a wine glass, leaning back
+    expression: smug millionaire
+    lipsync: false
+    vo: "[lento, sobrado] Día uno de cobrar. Yo invito."
+    emphasis: [Yo invito]
+    on_screen_text: "DÍA 1"
+  - id: S2
+    duration: 4
+    location: sneaker_store
+    outfit: night_out
+    shot: rear_handheld
+    camera_move: handheld following
+    action: casually picking up a sneaker from the floating shelf and looking at it
+    expression: relaxed, untouchable
+    lipsync: false
+    vo: "¿Esto? Sí, por qué no."
+    emphasis: [por qué no]
+  - id: S3
+    duration: 4
+    location: rulo_living
+    outfit: home_lazy
+    shot: tripod
+    camera_move: static
+    action: standing at the small kitchen stove stirring a pot of plain white rice
+    expression: empty stare
+    lipsync: false
+    vo: "[rápido, bajo] Día doce. Arroz. Arroz con arroz."
+    emphasis: [Arroz]
+    on_screen_text: "DÍA 12"
+  - id: S4
+    duration: 5
+    location: rulo_living
+    outfit: home_lazy
+    shot: over_shoulder
+    camera_move: slow push-in over his shoulder to the phone (screen blurred)
+    action: holds his phone, slowly lowers it
+    expression: quiet dread
+    lipsync: false
+    vo: "Abro la app del banco con un ojo cerrado. [pausa] Como las películas de terror."
+    emphasis: [terror]
+music: {mood: luxurious lounge then sad lo-fi}
+caption: Del día 1 al día 12 pasa una vida entera.
+cta: ¿En qué día del mes están ustedes?
+hashtags:
+  instagram: [sueldo, plata, findemes, vidaadulta, humorargentino, argentina]
+  tiktok: [sueldo, findemes, humorargentino]
+  youtube: [sueldo, humor, shorts]
+cover: {scene: S1, text: "Día 1 vs día 12", description: pose de millonario con el café}
+scores: {hook: 8, relatability: 10, retention: 7, comments: 9, shares: 9, originality: 5, character_fit: 9, ease: 8, virality: 8, followers: 7}

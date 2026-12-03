@@ -1,0 +1,75 @@
+id: V03
+slug: mis_amigos_me_obligaron
+title: Mis amigos me dijeron que haga contenido
+pillar: lifestyle
+format: confesiones
+launch_role: presentacion_indirecta
+objective: Explicar por qué existe la cuenta sin "presentarse"; humanizar el inicio con torpeza simpática.
+idea: >-
+  Los amigos le dicen que "tiene que hacer contenido". Lo intenta: foto del café (se enfría), toma de paisaje
+  (pasa un colectivo), selfie (se ríe). Concluye que va a mostrar lo que hace y listo.
+hook: Mis amigos dicen que tengo que hacer contenido.
+duration_target: 19
+difficulty: media
+priority: 2
+running_joke: hobbies_de_3_semanas
+mood_arc: escepticismo → intento torpe → aceptación canchera
+acting: Intentos de "creador" muy serios que fallan; él no se ríe, el fail es visual.
+voice_direction: Escéptico, irónico. Última línea con una sonrisa en la voz.
+continuity_requirements:
+  - outfit cafe_weekend en todas las escenas (mismo sábado)
+scenes:
+  - id: S1
+    duration: 4
+    location: cafe_specialty
+    outfit: cafe_weekend
+    shot: selfie
+    camera_move: static selfie
+    action: sitting at a wooden table by the window, a cortado in front of him
+    expression: skeptical deadpan
+    lipsync: false
+    vo: "Mis amigos dicen que tengo que hacer contenido. [pausa] Que tengo cara de contenido."
+    emphasis: [contenido]
+  - id: S2
+    duration: 5
+    location: cafe_specialty
+    outfit: cafe_weekend
+    shot: over_shoulder
+    camera_move: handheld from behind his shoulder
+    action: carefully arranging a cup, a croissant and a small plant on the table for a flat lay photo, adjusting the cup again and again
+    expression: intense concentration
+    lipsync: false
+    vo: "Primer intento: foto del café. Me quedó divina. [pausa] El café, helado."
+    emphasis: [helado]
+  - id: S3
+    duration: 5
+    location: street_zona_norte
+    outfit: cafe_weekend
+    shot: pov
+    camera_move: POV phone framing a beautiful jacaranda tree, then a big city bus passes and blocks the whole frame
+    action: trying to film the tree, a bus passes right in front
+    expression: not visible
+    lipsync: false
+    vo: "Segundo intento: paisaje. [pausa] El 60 tenía otros planes."
+    emphasis: ["60"]
+    sfx: bus_pass
+  - id: S4
+    duration: 5
+    location: street_zona_norte
+    outfit: cafe_weekend
+    shot: selfie
+    camera_move: selfie while walking slowly under the trees
+    action: walking, looking at the camera
+    expression: relaxed, accepting, slight smirk
+    lipsync: false
+    vo: "Así que nada. Les voy a mostrar lo que hago. [pausa] Si les gusta, bien. Si no, también."
+    emphasis: [lo que hago]
+music: {mood: soft acoustic guitar loop}
+caption: Primer intento de contenido. Segundo intento de paisaje. Tercer café.
+cta: ¿Qué quieren ver? Escucho propuestas (razonables).
+hashtags:
+  instagram: [contenido, sabado, cafe, buenosaires, humorargentino, zonanorte]
+  tiktok: [contenido, cafe, humorargentino]
+  youtube: [humor, shorts]
+cover: {scene: S1, text: Tengo cara de contenido, description: selfie seria en el café}
+scores: {hook: 7, relatability: 7, retention: 7, comments: 8, shares: 6, originality: 7, character_fit: 9, ease: 6, virality: 6, followers: 8}

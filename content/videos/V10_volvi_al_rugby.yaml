@@ -1,0 +1,82 @@
+id: V10
+slug: volvi_al_rugby
+title: Volví al rugby después de dos años
+pillar: deportes
+format: antes_despues
+launch_role: deportes
+objective: Abrir el arco narrativo "la vuelta al rugby" (contenido serializable).
+idea: Vuelve al club, el entrenador lo pone a correr, el cuerpo no responde. Pero hay algo del club que lo engancha.
+hook: Volví al rugby después de dos años.
+duration_target: 21
+difficulty: alta
+priority: 3
+running_joke: gimnasio
+mood_arc: nostalgia → sufrimiento → orgullo tierno
+acting: 'Llega con postura de crack; termina tirado en el pasto. Último plano: mira la cancha con cariño.'
+voice_direction: Primera mitad sobrador, mitad sin aire (respiración), final sincero y bajo (rareza que suma).
+continuity_requirements: [outfit rugby, misma tarde que pasa a atardecer]
+scenes:
+  - id: S1
+    duration: 4
+    location: rugby_field
+    outfit: rugby
+    shot: rear_handheld
+    camera_move: tracking from behind as he walks onto the field
+    action: walking onto the field toward the H posts, ball under his arm
+    expression: confident stride
+    lipsync: false
+    vo: "Volví al rugby después de dos años. Como si nada."
+    emphasis: [dos años]
+  - id: S2
+    duration: 4
+    location: rugby_field
+    outfit: rugby
+    shot: tripod
+    camera_move: static wide
+    action: running sprints between cones with other players far behind out of focus
+    expression: struggling
+    lipsync: false
+    vo: "Primer ejercicio. Pique. [respira] Segundo pique..."
+    emphasis: [Pique]
+  - id: S3
+    duration: 4
+    location: rugby_field
+    outfit: rugby
+    shot: tripod
+    camera_move: top-down static
+    action: lying flat on his back on the grass, chest heaving
+    expression: exhausted, eyes closed
+    lipsync: false
+    vo: "[sin aire] Como si nada no. Como si algo. Como si todo."
+    emphasis: [todo]
+  - id: S4
+    duration: 5
+    location: rugby_field
+    outfit: rugby
+    shot: rear_handheld
+    camera_move: slow handheld
+    action: sitting on the small grandstand at sunset, muddy, looking at the empty field
+    expression: tender nostalgia
+    lipsync: false
+    vo: "[sincero] Pero no sé... este club tiene algo."
+    emphasis: [algo]
+  - id: S5
+    duration: 4
+    location: rugby_field
+    outfit: rugby
+    shot: selfie
+    camera_move: static selfie at sunset
+    action: looks into camera, mud on his face fur
+    expression: tired but happy
+    lipsync: false
+    vo: "El jueves vuelvo. [pausa] Si me puedo levantar."
+    emphasis: [jueves]
+music: {mood: warm indie rock, builds softly}
+caption: Dos años sin jugar. El cuerpo se acordó de los dos años.
+cta: ¿Vuelvo el jueves? Sean honestos.
+hashtags:
+  instagram: [rugby, rugbyargentino, club, deporte, vuelta, humorargentino]
+  tiktok: [rugby, rugbyargentina, deporte]
+  youtube: [rugby, shorts]
+cover: {scene: S3, text: Volví al rugby, description: tirado en el pasto, desde arriba}
+scores: {hook: 7, relatability: 7, retention: 7, comments: 7, shares: 6, originality: 7, character_fit: 9, ease: 4, virality: 6, followers: 8}

@@ -1,0 +1,73 @@
+project: creator_studio
+character:
+  name: Rulo                 # NOMBRE DE TRABAJO — no aprobado (character/naming.md)
+  name_status: provisional   # provisional | approved
+
+paths:
+  db: database/studio.db
+  videos_specs: content/videos
+  prompts_out: content/prompts
+  projects: production/projects
+  music_library: assets/music
+  sfx_library: assets/sound_effects
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  vcodec: libx264
+  crf: 18
+  preset: medium
+  pixel_format: yuv420p
+  max_duration_s: 60
+  target_duration_s: [15, 40]
+  ken_burns_zoom: 1.04        # zoom sutil máximo sobre stills/clips (1.0 = sin zoom)
+  crossfade_s: 0.0            # 0 = cortes secos (default nativo de Reels)
+
+audio:
+  sample_rate: 48000
+  target_lufs: -14            # referencia habitual para redes; ajustar con datos
+  true_peak_db: -1.5
+  music_gain_db: -20          # música por debajo de la voz
+  ducking: true               # comprime la música cuando hay voz (sidechain)
+
+subtitles:
+  font: Inter ExtraBold
+  fonts_dir: /usr/share/fonts/opentype/inter
+  font_size: 74
+  primary_color: "#FFFFFF"
+  highlight_color: "#F2C14E"  # amarillo cálido de marca para palabras destacadas
+  outline_color: "#000000"
+  outline: 5
+  shadow: 0
+  margin_v: 620               # px desde abajo: zona media-baja, fuera de UI de Reels y lejos de la cara
+  max_words_per_chunk: 4
+  uppercase: false
+
+generation:
+  provider: higgsfield
+  # IDs DE MODELO NO VERIFICADOS desde este entorno (docs bloqueadas por red). Confirmarlos en cloud.higgsfield.ai
+  # antes de la primera generación. El único ID visto en documentación oficial es el del ejemplo del SDK.
+  image_model: higgsfield-ai/soul/v2/standard      # visto en snippet de búsqueda de docs oficiales — VERIFICAR
+  image_model_fallback: bytedance/seedream/v4/text-to-image   # ejemplo del README oficial del SDK
+  video_model: null          # image-to-video — COMPLETAR tras verificar en la consola
+  lipsync_model: null        # COMPLETAR tras verificar si la API ofrece lip-sync
+  image_args:
+    aspect_ratio: "9:16"
+    resolution: 2K
+  reference_image_arg: null  # nombre del argumento de imagen de referencia del image_model — VERIFICAR
+  reference_is_list: false
+  video_image_arg: image_url # nombre del argumento de imagen inicial del video_model — VERIFICAR
+  video_args:
+    duration: 5
+  takes_per_scene: 1         # empezar con 1; regenerar solo lo que falle QC
+
+voice:
+  provider: placeholder      # placeholder | elevenlabs | manual
+  elevenlabs:
+    voice_id: null           # se completa al aprobar la voz
+    model_id: eleven_multilingual_v2
+    stability: 0.45
+    similarity_boost: 0.8
+    style: 0.35
+  placeholder_wps: 2.6       # palabras/segundo para estimar timing sin voz real (rioplatense conversacional)

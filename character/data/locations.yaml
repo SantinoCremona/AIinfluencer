@@ -1,0 +1,54 @@
+# Locaciones recurrentes. Nunca negocios reales identificables sin colaboración/visita real.
+locations:
+  rulo_bedroom:
+    name: Su cuarto (departamento alquilado, Zona Norte)
+    description: a small lived-in rental bedroom in Buenos Aires, unmade bed with grey linen sheets, a wooden chair covered in clothes, sneaker boxes stacked against the wall, a window with white blinds, warm practical lamp
+    light_default: soft morning daylight through white blinds
+  rulo_living:
+    name: Living / cocina integrada
+    description: a compact modern apartment living room with an open small kitchen, a worn grey fabric sofa, a TV on a low wooden stand, a mate gourd on the counter, a plant by the balcony door
+    light_default: warm evening lamp light mixed with TV glow
+  rulo_balcony:
+    name: Balcón
+    description: a narrow apartment balcony with a metal railing, a small plant, view of low-rise Buenos Aires suburb buildings and trees
+    light_default: golden hour
+  office_openspace:
+    name: Oficina (open space, CABA)
+    description: a bright modern open-plan office in Buenos Aires, white desks, laptops, glass meeting room in the background, coworkers out of focus seen from behind
+    light_default: cool overhead office light with window daylight
+  office_meeting:
+    name: Sala de reuniones
+    description: a small glass-walled meeting room with a long white table, a wall screen showing a blurry abstract slide, chairs, water glasses
+    light_default: flat cool fluorescent light
+  street_zona_norte:
+    name: Calle arbolada Zona Norte
+    description: a tree-lined residential sidewalk in Buenos Aires northern suburbs, low houses with gates, tipas and jacaranda trees, parked cars, uneven tiles
+    light_default: dappled afternoon sunlight
+  cafe_specialty:
+    name: Café de especialidad (genérico, sin marca)
+    description: a small specialty coffee shop with light wood tables, a big window, exposed brick, ceramic cups, a pastry counter out of focus, no visible brand names
+    light_default: soft natural window light
+  padel_court:
+    name: Cancha de pádel techada
+    description: an indoor padel court with blue artificial turf, glass walls and black metal fencing, bright LED lights, players out of focus on the next court
+    light_default: bright even LED sports lighting
+  rugby_field:
+    name: Cancha del club
+    description: a suburban rugby club field with worn green grass, white H posts, a small grandstand and trees, a clubhouse in the background
+    light_default: late afternoon sun
+  gym_floor:
+    name: Gimnasio de barrio
+    description: a neighborhood gym with black rubber floors, racks of dumbbells, mirrors, a few machines, people out of focus
+    light_default: overhead fluorescent light
+  bodegon:
+    name: Bodegón porteño (genérico)
+    description: a traditional Buenos Aires bodegon with checkered tablecloths, wood paneling, old photos on the walls, a big plate of milanesa with fries, a soda siphon
+    light_default: warm tungsten light
+  car_traffic:
+    name: Auto en tránsito (Panamericana)
+    description: inside a small car stuck in heavy highway traffic, dashboard, rows of cars ahead through the windshield, overcast sky
+    light_default: flat overcast daylight
+  sneaker_store:
+    name: Local de zapatillas (genérico)
+    description: a minimalist sneaker store with a wall of unbranded sneakers on floating shelves, wooden bench, mirror on the floor
+    light_default: clean bright retail lighting

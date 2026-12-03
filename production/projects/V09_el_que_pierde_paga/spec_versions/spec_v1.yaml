@@ -1,0 +1,83 @@
+id: V09
+slug: el_que_pierde_paga
+title: El que pierde paga
+pillar: deportes
+format: antes_despues
+launch_role: deportes
+objective: Mostrar su competitividad y su lado calentón con autoironía. Pilar deporte.
+idea: 'Antes del partido de pádel, se tiene una fe ciega ("hoy pagan ellos"). Después: pagó él. La culpa es de la pala.'
+hook: Hoy pagan ellos.
+duration_target: 20
+difficulty: media
+priority: 2
+running_joke: padel_culpar_a_la_pala
+mood_arc: manija → partido → derrota → negación digna
+acting: 'Antes: rebota en el lugar, confiado. Después: sentado, toalla al cuello, mirando la pala con desconfianza.'
+voice_direction: Manija contenida al principio; después indignación baja y lenta (su forma de enojarse).
+continuity_requirements:
+  - outfit padel todo el video; después del partido, la remera con manchas de sudor visibles
+  - misma cancha, misma noche
+scenes:
+  - id: S1
+    duration: 4
+    location: padel_court
+    outfit: padel
+    shot: selfie
+    camera_move: selfie, slight bounce
+    action: standing on the court before the match holding the padel racket against his chest
+    expression: very confident, pumped
+    lipsync: false
+    vo: "[manija] Hoy pagan ellos. Hoy pagan ellos, amigo."
+    emphasis: [pagan ellos]
+  - id: S2
+    duration: 3
+    location: padel_court
+    outfit: padel
+    shot: rear_handheld
+    camera_move: handheld from outside the glass
+    action: diving to reach a ball near the glass wall and missing it
+    expression: strained effort
+    lipsync: false
+    vo: null
+    sfx: padel_hit
+  - id: S3
+    duration: 3
+    location: padel_court
+    outfit: padel
+    shot: tripod
+    camera_move: static wide
+    action: standing still at the net looking at the ball rolling away
+    expression: frozen disbelief
+    lipsync: false
+    vo: "[pausa]"
+  - id: S4
+    duration: 6
+    location: padel_court
+    outfit: padel
+    shot: tripod
+    camera_move: slow push-in
+    action: sitting on the bench next to the court with a towel around his neck, holding the racket up and inspecting it with suspicion
+    expression: low simmering indignation
+    lipsync: false
+    vo: "[lento, más bajo] Pagué yo. [pausa] Igual, miren esta pala. ¿Ven algo raro? Yo sí."
+    emphasis: [Pagué yo, pala]
+  - id: S5
+    duration: 4
+    location: padel_court
+    outfit: padel
+    shot: selfie
+    camera_move: static selfie
+    action: looking into camera, the racket next to his face
+    expression: deadpan
+    lipsync: false
+    vo: "El miércoles que viene, pala nueva. [pausa] Y pagan ellos."
+    emphasis: [pala nueva]
+music: {mood: energetic drums then silence then mellow}
+caption: El problema nunca fui yo. Fue la pala. Siempre la pala.
+cta: ¿A quién le echan la culpa cuando pierden?
+hashtags:
+  instagram: [padel, padelargentina, amigos, deporte, humorargentino]
+  tiktok: [padel, padellovers, humorargentino]
+  youtube: [padel, shorts]
+cover: {scene: S4, text: Pagué yo, description: banco, toalla, mira la pala con desconfianza}
+scores: {hook: 8, relatability: 8, retention: 8, comments: 8, shares: 8, originality: 7, character_fit: 10, ease: 6, virality: 7, followers: 7}
