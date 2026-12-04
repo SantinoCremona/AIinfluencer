@@ -1,0 +1,85 @@
+id: V00
+slug: presentacion
+title: Vamos a ver qué onda esto de las redes
+pillar: humor
+secondary_pillar: lifestyle
+format: confesiones
+launch_role: presentacion
+objective: >-
+  Primer Reel de la cuenta. Presentación informal y directa a cámara: quién es, por qué empieza a subir contenido
+  (quiere hacerse conocido para dejar de laburar) y el tono de la cuenta. Que se sienta historia de Instagram, no publicidad.
+idea: >-
+  A la noche, después del laburo, Rulo se graba desde el sillón con la cámara frontal, mate al lado.
+  Dice que va a probar con las redes a ver si pega y deja de laburar, porque madrugar lo tiene podrido. Remate: renunciar todavía no puede.
+hook: Bueno... vamos a ver qué onda esto de las redes.
+duration_target: 27
+difficulty: media
+priority: 0
+running_joke: quiero_dejar_de_laburar
+mood_arc: canchero curioso → queja honesta → entusiasmo tibio → remate seco
+acting: >-
+  Mirada directa a la cámara frontal todo el tiempo, como quien graba una historia. Sentado relajado en el sillón,
+  levemente recostado. Gestos chicos: inclina la cabeza, se acomoda, mira un segundo para el costado cuando piensa ("así que nada...").
+  Cara seria natural; media sonrisa sólo en "ojalá salga bien". Que parezca que improvisa, no que lee.
+voice_direction: >-
+  Audio de WhatsApp a los pibes, rioplatense marcado sin caricatura. S1 arranca medio dubitativo ("bueno...") y se entusiasma con
+  "dejo de laburar". S2 queja honesta con suspiro en "podrido", después "así que nada" bajando. S3 pide que lo sigan con
+  media sonrisa y el remate "todavía no puedo" seco, más bajo, con risa nasal corta.
+continuity_requirements:
+  - Una sola toma continua dividida en 3 segmentos (jump cuts naturales de selfie); mismo encuadre aproximado y misma luz
+  - Outfit signature en todo el video; gafas puestas siempre
+  - Mate (calabaza con bombilla, sin marca) visible en S1 sobre la mesita/brazo del sillón
+  - Primer contenido publicado: a partir de acá rige continuity.md (laburo de oficina, quiere dejarlo, madrugar lo mata)
+props:
+  mate: a traditional Argentine mate gourd with a metal bombilla straw, no logos, no text
+scenes:
+  - id: S1
+    duration: 10
+    location: rulo_living
+    outfit: signature
+    shot: selfie
+    camera_move: handheld front-camera selfie at arm's length, slight natural sway, slightly below eye level
+    action: sitting relaxed on the worn grey sofa talking to the front camera, the mate gourd on the small side table next to him, small head tilts
+    expression: relaxed, curious, slightly skeptical, warms up at the end
+    lipsync: true
+    vo: "Bueno... vamos a ver qué onda esto de las redes. [pausa] La idea es ver si me pego, empiezo a hacer unos mangos y dejo de laburar."
+    emphasis: ["redes", "dejo de laburar"]
+    sfx: null
+  - id: S2
+    duration: 11
+    location: rulo_living
+    outfit: signature
+    shot: selfie
+    camera_move: same selfie framing, a touch closer (jump cut), slight sway
+    action: still on the sofa talking to the camera, leans back a little on the sigh, glances to the side for a second on "así que nada"
+    expression: honest tired complaint, then shrugging calm
+    lipsync: true
+    vo: "Porque, sinceramente, levantarme temprano todos los días ya me tiene bastante podrido. [suspiro] Así que nada... voy a ir mostrando un poco de mi vida, a ver qué pasa."
+    emphasis: ["podrido", "mi vida"]
+    sfx: null
+  - id: S3
+    duration: 7
+    location: rulo_living
+    outfit: signature
+    shot: selfie
+    camera_move: back to the first framing (jump cut), slight sway
+    action: talking to the camera, small nod on "síganme", a tiny smirk on "ojalá salga bien", dry deadpan on the last line
+    expression: half smile, then dry deadpan
+    lipsync: true
+    vo: "Síganme, acompáñenme en esta aventura. [pausa] Ojalá salga bien... porque renunciar, todavía no puedo. [risa nasal]"
+    emphasis: ["Síganme", "todavía no puedo"]
+    sfx: null
+music:
+  mood: lo-fi muy sutil, sólo si no compite con la voz (licencia requerida, ver assets/music/README.md)
+caption: >-
+  Arranco con esto de las redes. Si pega, renuncio. Si no pega... mañana a las 7 estoy en la oficina igual.
+cta: Seguime y vemos hasta dónde llega esto 👇
+hashtags:
+  instagram: [presentacion, humorargentino, buenosaires, vidaadulta, laburo, mate, contenidoargentino, reels]
+  tiktok: [humorargentino, vidaadulta, laburo, buenosaires]
+  youtube: [humor, argentina, shorts]
+cover:
+  scene: S1
+  text: Vamos a ver qué onda esto de las redes
+  description: selfie en el sillón, mate al lado, mirada a cámara con gafas
+scores: {hook: 7, relatability: 9, retention: 7, comments: 8, shares: 7, originality: 7, character_fit: 10, ease: 6, virality: 6, followers: 9}
