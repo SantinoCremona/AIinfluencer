@@ -68,7 +68,8 @@ def scene_prompts(spec: dict, idx: int) -> dict:
     extra = ""
     if scene.get("outfit_extra"):
         extra = f", and {spec['props'][scene['outfit_extra']]}"
-    light = scene.get("lighting") or loc["light_default"]
+    lt = scene.get("lighting")   # texto libre o un modo de la locación ("night" → light_night)
+    light = loc.get(f"light_{lt}", lt) if lt else loc["light_default"]
     char_visible = "not visible" not in str(scene.get("expression", "")).lower()
 
     subject = (f"{character_block()}. He is wearing {outfit}{extra}." if char_visible else

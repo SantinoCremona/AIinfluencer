@@ -79,6 +79,7 @@ scenes:
   - id: S6
     duration: 4
     location: rulo_living
+    lighting: night
     outfit: home_lazy
     shot: tripod
     camera_move: static

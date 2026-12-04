@@ -1,6 +1,6 @@
 # V00 — Receta de producción (hecha por el usuario en el chat de Higgsfield, 2026-12-04)
 
-Estado: **video final entregado por el usuario** · QC técnico ✓ (`qc/V00_final_usuario_v1_qc.md`) · **no publicado**.
+Estado: **APROBADO por el usuario (2026-12-04, "sí, v0 queda así")** · QC técnico ✓ · **no publicado**.
 Archivo: `exports/V00_final_usuario_v1.mp4` (24,7 s, 1080×1920, 30 fps, −14,5 LUFS). Media fuera de git.
 
 ## Guion final (tal cual se dice)
@@ -29,7 +29,8 @@ Costo equivalente con créditos (cotización CLI 2026-12-04): 3 clips 720p (8+8+
 Con el trial se hizo en ilimitado desde el chat.
 
 ## Pendientes antes de publicar
-- [ ] Tu aprobación final registrada: `python -m studio approve V00` (no se publica nada sin eso).
-- [ ] Living de día (ventanal, biblioteca, plantas): no coincide con `rulo_living` en `locations.yaml` (living con tele, luz de noche).
-      Si se publica, conviene actualizar la locación para que la continuidad sea esta. **Requiere tu OK.**
+- [x] Aprobación final registrada en el workflow (2026-12-04).
+- [x] Locación `rulo_living` actualizada al living de día de V00 (OK del usuario 2026-12-04); escenas de noche usan `lighting: night`.
+- [ ] Publicación manual: `python -m studio publish-prep V00` arma los paquetes; publicar lo hace el usuario a mano.
+- [ ] Después de publicar: `python -m studio published V00 --platform instagram --url ...` y cargar hechos en `character/continuity.md`.
 - [ ] Música: el corte no tiene música (ok para el tono de historia).

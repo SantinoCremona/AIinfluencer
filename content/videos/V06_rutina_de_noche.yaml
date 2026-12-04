@@ -19,6 +19,7 @@ scenes:
   - id: S1
     duration: 4
     location: rulo_living
+    lighting: night
     outfit: home_tee
     shot: tripod
     camera_move: static
@@ -30,6 +31,7 @@ scenes:
   - id: S2
     duration: 4
     location: rulo_living
+    lighting: night
     outfit: home_tee
     shot: tripod
     camera_move: static
@@ -41,6 +43,7 @@ scenes:
   - id: S3
     duration: 4
     location: rulo_living
+    lighting: night
     outfit: home_tee
     shot: detail
     camera_move: static

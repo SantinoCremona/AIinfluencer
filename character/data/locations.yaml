@@ -5,9 +5,18 @@ locations:
     description: a small lived-in rental bedroom in Buenos Aires, unmade bed with grey linen sheets, a wooden chair covered in clothes, sneaker boxes stacked against the wall, a window with white blinds, warm practical lamp
     light_default: soft morning daylight through white blinds
   rulo_living:
-    name: Living / cocina integrada
-    description: a compact modern apartment living room with an open small kitchen, a worn grey fabric sofa, a TV on a low wooden stand, a mate gourd on the counter, a plant by the balcony door
-    light_default: warm evening lamp light mixed with TV glow
+    # Actualizado 2026-12-04 con OK del usuario: living de día de V00 (keyframe 885bb1a3). Antes:
+    # "a compact modern apartment living room with an open small kitchen, a worn grey fabric sofa, a TV on a low wooden
+    #  stand, a mate gourd on the counter, a plant by the balcony door" · luz "warm evening lamp light mixed with TV glow"
+    name: Living / cocina integrada (de día, ventanal)
+    description: >-
+      a bright lived-in Buenos Aires apartment living room with a worn grey fabric sofa with a crumpled grey throw blanket,
+      a large white-framed window and balcony door behind the sofa, tall wooden bookshelves packed with books on the right,
+      lots of green plants (a monstera, trailing pothos, small potted plants on the window sill), warm wooden floor,
+      a mate gourd on the small side table; off frame a small open kitchen and a TV on a low wooden stand
+    light_default: soft bright natural daylight from the large window, slightly overexposed window, natural colors
+    light_night: warm evening lamp light, dark window, soft glow from the TV   # usar con `lighting: night` en la escena
+    keyframe: 885bb1a3-09d5-492f-8c4f-1eb41ccfade0   # referencia aprobada de la locación (selfie de V00)
   rulo_balcony:
     name: Balcón
     description: a narrow apartment balcony with a metal railing, a small plant, view of low-rise Buenos Aires suburb buildings and trees
