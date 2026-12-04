@@ -41,8 +41,8 @@ subtitles:
   outline: 5
   shadow: 0
   margin_v: 620               # px desde abajo: zona media-baja, fuera de UI de Reels y lejos de la cara
-  max_words_per_chunk: 4
-  uppercase: false
+  max_words_per_chunk: 3      # línea aprobada V00 (2026-12-04): bloques de 2–3 palabras
+  uppercase: true             # línea aprobada V00: MAYÚSCULAS, palabra clave en amarillo
 
 generation:
   provider: higgsfield
@@ -62,9 +62,10 @@ generation:
   cli:
     image: {model: nano_banana_pro, resolution: 2k, aspect_ratio: "9:16"}        # 2 créditos
     video: {model: seedance_2_5, mode: omni_reference, resolution: 720p, aspect_ratio: "9:16", generate_audio: false}  # 70 créditos / 10 s
-    talking: {model: wan2_7, resolution: 1080p, aspect_ratio: "9:16"}            # lip-sync con audio: 35 créditos / 14 s
+    talking: {line: character/data/voice_line.yaml}   # línea aprobada V00: seedance_2_5 + voz de la escena (56 créditos / 8 s)
+    talking_budget: {model: wan2_7, resolution: 1080p, aspect_ratio: "9:16"}     # alternativa barata (25 créditos / 10 s), calidad sin probar
     talking_premium: {model: intone, resolution: 720p, aspect_ratio: "9:16"}     # personaje + audio: 210 créditos / 28 s (1080p: 480)
-    tts: {model: elevenlabs_v4}                                                  # ~1,6 créditos el guion completo
+    tts: {line: character/data/voice_line.yaml}       # seed_audio con el timbre aprobado (≈0.4 créditos por frase); antes elevenlabs_v4
     stt: {model: speech2text}                                                    # 0,05 créditos / 28 s (timing de subtítulos)
     use_element_token: true      # antepone <<<element_id>>> (char_rulo) a los prompts del personaje
   image_args:
@@ -85,4 +86,4 @@ voice:
     stability: 0.45
     similarity_boost: 0.8
     style: 0.35
-  placeholder_wps: 2.6       # palabras/segundo para estimar timing sin voz real (rioplatense conversacional)
+  placeholder_wps: 3.1       # palabras/segundo: calibrado con la voz aprobada de V00 (71 palabras / 22.7 s hablados; antes 2.6)

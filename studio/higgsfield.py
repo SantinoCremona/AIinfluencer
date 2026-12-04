@@ -19,7 +19,7 @@ import json
 import os
 from pathlib import Path
 
-from . import budget, config, db, prompts
+from . import budget, config, db, prompts, specs
 
 VIDEO_EXT = (".mp4", ".mov", ".webm")
 IMAGE_EXT = (".png", ".jpg", ".jpeg", ".webp")
@@ -220,6 +220,74 @@ def _cfg(kind: str) -> dict:
     return dict(config.settings()["generation"]["cli"][kind])
 
 
+def voice_line() -> dict:
+    """Línea aprobada de voz + lip-sync (character/data/voice_line.yaml)."""
+    import yaml  # noqa: PLC0415
+    return yaml.safe_load((config.ROOT / "character/data/voice_line.yaml").read_text(encoding="utf-8"))
+
+
+def lipsync_prompt(spec: dict, s: dict) -> str:
+    """Prompt de lip-sync con la plantilla que usó el usuario en V00."""
+    ln = voice_line()["lipsync"]
+    text = specs.clean_vo(s.get("vo") or "")
+    first = (text.split() or [""])[0].strip(",.¡¿").lower()
+    hint = f", starting immediately with the word '{text.split()[0].strip(',.')}'" if first in ln["start_hint_words"] else ""
+    props = spec.get("props") or {}
+    keep_extra = "microphone, " if "lav_mic" in props else ""
+    props_sentence = ("The small black lavalier microphone clipped to his t-shirt collar stays visible the whole time. "
+                      if "lav_mic" in props else "")
+    return " ".join(ln["prompt_template"].format(
+        action_sentence=f"The bulldog {s['action'].rstrip('.')}." if s.get("action") else "",
+        gestures=s.get("expression") or "small natural head nods",
+        start_hint=hint, text=text, props_sentence=props_sentence, keep_extra=keep_extra).split())
+
+
+def voice_prompt(text: str, goodbye: bool | None = None) -> str:
+    v = voice_line()["voice"]
+    goodbye = text.rstrip(". ").lower().endswith("chau") if goodbye is None else goodbye
+    return " ".join(v["prompt_template"].format(text=text, closing=v["closing_with_goodbye"] if goodbye else "").split())
+
+
+def voice_step(spec: dict) -> dict:
+    """UN paso de voz para el guion completo (como V00): continuidad de tono; después se corta por escena."""
+    v = voice_line()["voice"]
+    text = ""
+    for s in spec["scenes"]:
+        t = specs.clean_vo(s.get("vo") or "").strip()
+        if t:
+            text = f"{text} {t[0].lower() + t[1:] if text.endswith(',') else t}".strip()
+    return {"scene": "ALL", "kind": "voice", "model": v["model"],
+            "params": {**v["params"], "prompt": voice_prompt(text), "audio_references": [v["timbre_reference"]]}}
+
+
+def split_voice(master: Path, spec: dict, out_dir: Path, take: int) -> list[Path]:
+    """Corta la toma completa por escena: frontera = silencio más cercano a la proporción de palabras."""
+    import re as _re  # noqa: PLC0415
+    import subprocess  # noqa: PLC0415
+    scenes = [s for s in spec["scenes"] if s.get("vo")]
+    total = _audio_seconds(master)
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(master), "-af", "silencedetect=n=-35dB:d=0.15",
+                          "-f", "null", "-"], capture_output=True, text=True).stderr
+    starts = [float(x) for x in _re.findall(r"silence_start: ([\d.]+)", log)]
+    ends = [float(x) for x in _re.findall(r"silence_end: ([\d.]+)", log)]
+    mids = [(a + b) / 2 for a, b in zip(starts, ends)]
+    words = [len(specs.clean_vo(s["vo"]).split()) for s in scenes]
+    cuts, acc = [0.0], 0
+    for w in words[:-1]:
+        acc += w
+        target = total * acc / sum(words)
+        cuts.append(min(mids, key=lambda m: abs(m - target)) if mids else target)
+    cuts.append(total)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    outs = []
+    for s, a, b in zip(scenes, cuts, cuts[1:]):
+        o = out_dir / f"{s['id']}_take{take}.wav"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(master), "-ss", f"{a:.3f}", "-to", f"{b:.3f}",
+                        str(o)], check=True)
+        outs.append(o)
+    return outs
+
+
 def scene_steps(spec: dict, idx: int, project_dir: Path, kinds=("image", "video")) -> list[dict]:
     """Pasos de generación de una escena, con params listos para el CLI (keyframe se resuelve en ejecución)."""
     import math  # noqa: PLC0415
@@ -228,24 +296,33 @@ def scene_steps(spec: dict, idx: int, project_dir: Path, kinds=("image", "video"
     refs = reference_job_ids()
     char = "not visible" not in str(s.get("expression", "")).lower()
     steps = []
-    if "image" in kinds:
+    reuse = s.get("keyframe") or spec.get("keyframe")     # job id de un keyframe ya aprobado: no se regenera
+    if "image" in kinds and not reuse:
         c = _cfg("image")
         steps.append({"scene": s["id"], "kind": "image", "model": c.pop("model"),
                       "params": {**c, "prompt": (element_token() if char else "") + pr["image"],
                                  "image_references": refs[:2] if char else refs[:1]}})
     if "video" in kinds:
         audio = voice_file(project_dir, s["id"]) if s.get("lipsync") else None
-        if s.get("lipsync"):
-            c = _cfg("talking")
+        if s.get("lipsync") and "line" in _cfg("talking"):
+            ln = voice_line()["lipsync"]
+            secs = _audio_seconds(audio) if audio else float(s["duration"])
+            dur = max(4, min(15, math.ceil(secs + ln.get("duration_padding_s", 1))))
+            steps.append({"scene": s["id"], "kind": "talking", "model": ln["model"], "audio": audio,
+                          "params": {**ln["params"], "prompt": lipsync_prompt(spec, s), "duration": dur,
+                                     "start_image": reuse or "@keyframe", "image_references": list(ln["image_references"]),
+                                     "audio_references": str(audio) if audio else None}})
+        elif s.get("lipsync"):
+            c = _cfg("talking_budget") if "line" in _cfg("talking") else _cfg("talking")
             dur = math.ceil(_audio_seconds(audio) + 0.3) if audio else int(s["duration"])
             steps.append({"scene": s["id"], "kind": "talking", "model": c.pop("model"), "audio": audio,
                           "params": {**c, "prompt": pr["motion"], "duration": max(2, min(15, dur)),
-                                     "start_image": "@keyframe", "audio_references": str(audio) if audio else None}})
+                                     "start_image": reuse or "@keyframe", "audio_references": str(audio) if audio else None}})
         else:
             c = _cfg("video")
             steps.append({"scene": s["id"], "kind": "video", "model": c.pop("model"),
                           "params": {**c, "prompt": (element_token() if char else "") + pr["motion"],
-                                     "duration": max(4, int(s["duration"])), "start_image": "@keyframe"}})
+                                     "duration": max(4, int(s["duration"])), "start_image": reuse or "@keyframe"}})
     return steps
 
 
@@ -254,7 +331,17 @@ def plan_cli(spec: dict, project_dir: Path, scene_ids=None, kinds=("image", "vid
     rate = config.budget()["unit_costs"]["higgsfield_credit_usd"]
     stand_in = (reference_job_ids() or [None])[0]   # para cotizar antes de tener el keyframe real
     rows, missing_voice, total = [], [], 0.0
+    if "voice" in kinds:
+        st = voice_step(spec)
+        try:
+            credits = hfcli.cost(st["model"], st["params"])
+        except hfcli.CLIError as e:
+            credits, st["error"] = None, str(e).splitlines()[0]
+        rows.append({**st, "credits": credits})
+        total += credits or 0
     for i, s in enumerate(spec["scenes"]):
+        if kinds == ("voice",):
+            break
         if scene_ids and s["id"] not in scene_ids:
             continue
         for st in scene_steps(spec, i, project_dir, kinds):
@@ -280,7 +367,9 @@ def format_plan_cli(p: dict) -> str:
              f"  Referencias : {', '.join(reference_job_ids())} {'+ Element char_rulo' if element_token() else ''}"]
     for r in p["steps"]:
         c = "sin cotizar" if r["credits"] is None else f"{r['credits']:g} cr"
-        extra = f" · {r['params'].get('duration')} s" if r["kind"] != "image" else ""
+        extra = f" · {r['params'].get('duration')} s" if r["params"].get("duration") else ""
+        if r.get("reuse"):
+            extra = " · reusa keyframe"
         lines.append(f"  {r['scene']:3} {r['kind']:8} {r['model']:16}{extra:8} {c}" + (f"  ⚠ {r['error']}" if r.get("error") else ""))
     lines.append(f"  TOTAL       : {p['credits']:g} créditos ≈ {p['usd']:.2f} USD · saldo actual: {p['balance']}")
     if p["missing_voice"]:
@@ -295,11 +384,13 @@ def format_plan_cli(p: dict) -> str:
 def generate_cli(spec: dict, project_dir: Path, scene_ids=None, kinds=("image", "video")) -> dict:
     """GASTA CRÉDITOS. Llamar sólo con OK explícito del usuario (cmd_generate --approve)."""
     from . import hfcli  # noqa: PLC0415
+    if "voice" in kinds and len(kinds) > 1:
+        raise GenerationBlocked("La voz va sola (--voice-only): primero se escucha y se aprueba, después el video")
     p = plan_cli(spec, project_dir, scene_ids, kinds)
     hard = [x for x in p["budget_issues"] if not x.startswith("costo unitario desconocido")]
     if hard:
         raise GenerationBlocked("Bloqueado por presupuesto: " + " | ".join(hard))
-    if p["missing_voice"] and "video" in kinds:
+    if p["missing_voice"] and "video" in kinds and "voice" not in kinds:
         raise GenerationBlocked(f"Falta la voz de {', '.join(p['missing_voice'])}: generar/aprobar la voz antes del lip-sync")
     if p["balance"] is not None and p["credits"] > float(p["balance"]):
         raise GenerationBlocked(f"Saldo insuficiente: el plan cuesta {p['credits']:g} créditos y hay {p['balance']}")
@@ -314,6 +405,25 @@ def generate_cli(spec: dict, project_dir: Path, scene_ids=None, kinds=("image", 
         if tries >= max_tries:
             raise GenerationBlocked(f"{sid}/{r['kind']}: {tries} intentos (máx {max_tries}). Revisar el prompt.")
         params = dict(r["params"])
+        if r["kind"] == "voice":
+            gid = db.log_generation(video_id=spec["id"], scene_id="ALL", kind="voice", provider="higgsfield-cli",
+                                    model=r["model"], prompt=params.get("prompt"), arguments_json=params,
+                                    status="submitted", est_cost_usd=round((r["credits"] or 0) * rate, 4))
+            try:
+                res = hfcli.create(r["model"], params)
+                cand = project_dir / "audio" / "voice" / "candidates"
+                take = len(list(cand.glob("master_take*.wav"))) + 1 if cand.exists() else 1
+                master = hfcli.download(res["result_url"], cand / f"master_take{take}.wav")
+                parts = split_voice(master, spec, cand, take)
+                db.update_generation(gid, status="completed", output_url=res["result_url"], output_path=str(master),
+                                     actual_cost_usd=round((r["credits"] or 0) * rate, 4))
+            except Exception as e:  # noqa: BLE001
+                db.update_generation(gid, status="failed", error=str(e)[:500])
+                raise
+            outputs["voice"] = {"job_id": res["id"], "master": str(master), "take": take,
+                                "scenes": [str(x) for x in parts],
+                                "next": f"escuchar y aprobar: python -m studio approve-voice {spec['id']} --take {take}"}
+            continue
         if params.get("start_image") == "@keyframe":
             if sid not in keyframes:
                 raise GenerationBlocked(f"{sid}: falta keyframe (generar con kinds image+video)")

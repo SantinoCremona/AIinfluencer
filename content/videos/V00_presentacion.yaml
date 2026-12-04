@@ -9,78 +9,74 @@ objective: >-
   Primer Reel de la cuenta. Presentación informal y directa a cámara: quién es, por qué empieza a subir contenido
   (quiere hacerse conocido para dejar de laburar) y el tono de la cuenta. Que se sienta historia de Instagram, no publicidad.
 idea: >-
-  A la noche, después del laburo, Rulo se graba desde el sillón con la cámara frontal, mate al lado.
-  Dice que va a probar con las redes a ver si pega y deja de laburar, porque madrugar lo tiene podrido. Remate: renunciar todavía no puede.
-hook: Bueno... vamos a ver qué onda esto de las redes.
-duration_target: 28
+  De día, Rulo se graba desde el sillón con la cámara frontal (micrófono corbatero, mate al lado).
+  Dice que va a probar con las redes a ver si pega y deja de laburar, porque madrugar lo tiene hinchado. Remate: renunciar todavía no puede. Chau.
+hook: Bueno, vamos a ver qué onda esto de las redes.
+duration_target: 25
 difficulty: media
 priority: 0
+keyframe: 885bb1a3-09d5-492f-8c4f-1eb41ccfade0   # keyframe aprobado de V00 (selfie sillón, micrófono): todas las escenas arrancan de acá
 running_joke: quiero_dejar_de_laburar
-mood_arc: canchero curioso → queja honesta → entusiasmo tibio → remate seco
+mood_arc: canchero relajado → queja honesta → entusiasmo tibio → remate seco → "chau" canchero
 acting: >-
-  Mirada directa a la cámara frontal todo el tiempo, como quien graba una historia. Sentado relajado en el sillón,
-  levemente recostado. Gestos chicos: inclina la cabeza, se acomoda, mira un segundo para el costado cuando piensa ("así que nada...").
-  Cara seria natural; media sonrisa sólo en "ojalá salga bien". Que parezca que improvisa, no que lee.
+  Mirada directa a la cámara frontal todo el tiempo, como quien graba una historia. Sentado en el sillón, encuadre de selfie
+  a la altura del pecho. Gestos chicos: cabeceos, media sonrisa breve, sacudida de cabeza cansada en "hinchado los huevos",
+  inclinación invitadora en "síganme", media sonrisa resignada en "renunciar todavía no puedo", "chau" con cabeceo seguro.
+  Que parezca que improvisa, no que lee.
 voice_direction: >-
-  Audio de WhatsApp a los pibes, rioplatense marcado sin caricatura. S1 arranca medio dubitativo ("bueno...") y se entusiasma con
-  "dejo de laburar". S2 queja honesta con suspiro en "podrido", después "así que nada" bajando. S3 pide que lo sigan con
-  media sonrisa y el remate "todavía no puedo" seco, más bajo, con risa nasal corta.
+  Línea de voz aprobada (ver character/voice.md → "Línea aprobada de voz y lip-sync"): timbre de la referencia ebb82822,
+  de corrido, fluido, como charlando con un amigo, sin pausas largas; cierre con entonación descendente y "chau" corto y canchero.
 continuity_requirements:
-  - Una sola toma continua dividida en 4 segmentos (jump cuts naturales de selfie); mismo encuadre aproximado y misma luz
-  - Outfit signature en todo el video; gafas puestas siempre
-  - Mate (calabaza con bombilla, sin marca) visible en S1 sobre la mesita/brazo del sillón
-  - Primer contenido publicado: a partir de acá rige continuity.md (laburo de oficina, quiere dejarlo, madrugar lo mata)
+  - Una sola sesión de selfie en 3 clips (jump cuts naturales); mismo keyframe de arranque (885bb1a3) en los 3
+  - Outfit signature (remera negra con la ola, cadenita) + micrófono corbatero negro visible todo el tiempo; gafas puestas siempre
+  - Mate visible en el borde derecho del cuadro
+  - Living de día (ventanal, biblioteca, plantas) — difiere de la descripción de rulo_living en locations.yaml (a confirmar)
+  - Primer contenido publicado: a partir de acá rige continuity.md (laburo, quiere dejarlo, madrugar lo mata)
 props:
   mate: a traditional Argentine mate gourd with a metal bombilla straw, no logos, no text
+  lav_mic: a small black lavalier microphone clipped to his t-shirt collar
 scenes:
   - id: S1
-    duration: 10
-    location: rulo_living
-    outfit: signature
-    shot: selfie
-    camera_move: handheld front-camera selfie at arm's length, slight natural sway, slightly below eye level
-    action: sitting relaxed on the worn grey sofa talking to the front camera, the mate gourd on the small side table next to him, small head tilts
-    expression: relaxed, curious, slightly skeptical, warms up at the end
-    lipsync: true
-    vo: "Bueno... vamos a ver qué onda esto de las redes. [pausa] La idea es ver si me pego, empiezo a hacer unos mangos y dejo de laburar."
-    emphasis: ["redes", "dejo de laburar"]
-    sfx: null
-  - id: S2
-    duration: 6
-    location: rulo_living
-    outfit: signature
-    shot: selfie
-    camera_move: same selfie framing, a touch closer (jump cut), slight sway
-    action: still on the sofa talking to the camera, leans back a little on the sigh
-    expression: honest tired complaint
-    lipsync: true
-    vo: "Porque, sinceramente, levantarme temprano todos los días ya me tiene bastante podrido. [suspiro]"
-    emphasis: ["podrido"]
-    sfx: null
-  - id: S3
     duration: 8
     location: rulo_living
     outfit: signature
     shot: selfie
-    camera_move: back to the first framing (jump cut), slight sway
-    action: glances to the side for a second on "así que nada", then back to the camera, small nod on "síganme"
-    expression: shrugging calm, then a hint of a smile
+    camera_move: vertical front-camera selfie with slight natural handheld sway
+    action: sits on the sofa and talks directly to the camera, fluently and casually
+    expression: relaxed cool, small natural head nods, a brief half-smile
     lipsync: true
-    vo: "Así que nada... voy a ir mostrando un poco de mi vida, a ver qué pasa. Síganme, acompáñenme en esta aventura."
-    emphasis: ["mi vida", "Síganme"]
+    vo: "Bueno, vamos a ver qué onda esto de las redes. La idea es ver si me pego, empezar a ganar guita y poder dejar de laburar."
+    emphasis: ["redes", "guita", "laburar"]
     sfx: null
-  - id: S4
-    duration: 4
+    produced: {job_id: 04b8f870-2c2c-4661-a375-6398c057c46b, audio_ref: 07cf7005-1019-4539-b35d-8fd4bb1afa65, used: "0.35–7.75 s"}
+  - id: S2
+    duration: 8
     location: rulo_living
     outfit: signature
     shot: selfie
-    camera_move: slightly closer framing (jump cut), slight sway
-    action: tiny smirk on "ojalá salga bien", dry deadpan on the last line
-    expression: half smile, then dry deadpan
+    camera_move: vertical front-camera selfie with slight natural handheld sway
+    action: sits on the sofa and talks directly to the camera, a tired exasperated head shake on 'hinchado los huevos'
+    expression: dry deadpan, honest tired complaint
     lipsync: true
-    vo: "Ojalá salga bien... porque renunciar, todavía no puedo. [risa nasal]"
-    emphasis: ["todavía no puedo"]
+    vo: "Porque, sinceramente, levantarme temprano todos los días ya me tiene bastante hinchado los huevos. Así que nada,"
+    emphasis: ["huevos"]
     sfx: null
+    produced: {job_id: 4f47d3c1-9c9c-43be-87fd-7430be75bbee, audio_ref: 1df4d59c-6476-41db-ba3c-7c872c01a57b, used: "completo"}
+  - id: S3
+    duration: 10
+    location: rulo_living
+    outfit: signature
+    shot: selfie
+    camera_move: vertical front-camera selfie with slight natural handheld sway
+    action: >-
+      sits on the sofa and talks to the camera, a small inviting head tilt on 'síganme', a dry resigned half-smile on
+      'renunciar todavía no puedo', then a short cool 'Chau' with a quick confident chin-up nod, then stays still with mouth closed
+    expression: calm, inviting, then dry resigned half-smile
+    lipsync: true
+    vo: "Voy a ir mostrando un poco de mi vida, a ver qué pasa. Síganme y acompáñenme en esta aventura. Ojalá salga bien, porque renunciar todavía no puedo. Chau."
+    emphasis: ["aventura", "renunciar", "chau"]
+    sfx: null
+    produced: {job_id: db822699-f0d1-459c-91d8-295f85d6fe49, audio_ref: d1835864-975c-407f-a0e5-c4f1bfeb637c, used: "0–9.2 s"}
 music:
   mood: lo-fi muy sutil, sólo si no compite con la voz (licencia requerida, ver assets/music/README.md)
 caption: >-

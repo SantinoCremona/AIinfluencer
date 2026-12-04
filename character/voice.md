@@ -87,3 +87,29 @@ Antes de publicar una respuesta: `python -m studio voice-check --text "..."`.
 ## Notas de dirección en guiones
 Los guiones marcan entre corchetes: `[pausa]`, `[suspiro]`, `[risa nasal]`, `[más bajo]`, `[lento]`, `[rápido]`, `[manija]`.
 El Voice Engine traduce esas marcas a la sintaxis de la herramienta (o las elimina si no las soporta).
+
+## Línea aprobada de voz y lip-sync (V00, 2026-12-04)
+Referencia: el Reel V00 que produjo el usuario ("para que sigas una línea con el lipsync y voz").
+Fuente de verdad para el código: `character/data/voice_line.yaml`. Video: `production/projects/V00_presentacion/exports/V00_final_usuario_v1.mp4`.
+
+**Voz**
+- Modelo `seed_audio` con el **timbre de referencia `ebb82822…`** (audio del usuario en Higgsfield), `speech_rate 8`, 48 kHz.
+- Dirección: "de corrido, fluido y natural, como charlando con un amigo, sin pausas largas ni cortes entre frases";
+  cierre con entonación descendente; si termina en "chau": corto, canchero y seguro.
+- Se genera **el guion completo en una sola toma** (tono parejo) y después se corta por escena.
+- Ritmo real medido: **3,1 palabras/s** (más rápido que el estimado anterior de 2,6). Un guion de 25 s ≈ 75 palabras.
+- Vocabulario confirmado por el usuario en V00: "guita", "laburar", "hinchado los huevos", "así que nada", "chau".
+  Puteada suave aceptada como remate puntual, no como muletilla.
+
+**Lip-sync**
+- Modelo `seedance_2_5`, `omni_reference`, 720p 9:16, `generate_audio: true`.
+- `start_image` = keyframe de la escena · `image_references` = master aprobado `191e3ae6…` · `audio_references` = voz de la escena (`@Audio1`).
+- Prompt: selfie vertical con vaivén de mano, "speaking the exact words of the reference audio @Audio1 … same timing and pace",
+  boca/belfos en sync sílaba por sílaba, **un gesto por frase clave** (sacudida de cabeza, inclinación, media sonrisa), "as if improvising",
+  texto exacto entre comillas, boca cerrada al terminar, y "keep … identical to the first frame". Si la frase arranca con
+  conector ("Porque…"), aclarar "starting immediately with the word 'Porque'" (si no, se lo come).
+- Duración del clip = voz + ~1 s (8–10 s por escena); el sobrante se recorta en edición.
+
+**Edición**
+- Un clip por escena, jump cut directo, ~0,5 s quieto al final.
+- Subtítulos en MAYÚSCULAS, 2–3 palabras, palabra clave en amarillo, zona media-baja.

@@ -210,23 +210,44 @@ class TestHiggsfieldCLI(unittest.TestCase):
         self.assertEqual(ids[0], "191e3ae6-8765-47c7-87ec-fc234c0eb699")
         self.assertEqual(len(ids), 4)
 
-    def test_plan_cli_quotes_without_spending(self):
+    def _plan(self, vid, kinds=("image", "video")):
         from studio import hfcli
-        spec, _ = specs.load("V00")
+        spec, _ = specs.load(vid)
         with tempfile.TemporaryDirectory() as d, \
                 mock.patch.object(hfcli, "cost", return_value=5.0) as cost, \
                 mock.patch.object(hfcli, "create") as create, \
                 mock.patch.object(hfcli, "status", return_value={"credits": 0.0}), \
                 mock.patch.object(higgsfield.budget, "check_limits", return_value=[]):
-            p = higgsfield.plan_cli(spec, Path(d))
+            p = higgsfield.plan_cli(spec, Path(d), kinds=kinds)
+            with self.assertRaises(higgsfield.GenerationBlocked):   # sin voz / sin saldo: no crea nada
+                higgsfield.generate_cli(spec, Path(d), kinds=kinds)
             self.assertFalse(create.called)
-            self.assertEqual(cost.call_count, 2 * len(spec["scenes"]))
-            self.assertEqual(p["missing_voice"], [s["id"] for s in spec["scenes"] if s.get("lipsync")])
-            talking = [r for r in p["steps"] if r["kind"] == "talking"]
-            self.assertTrue(all(r["params"]["start_image"] == "@keyframe" for r in talking))
-            img = next(r for r in p["steps"] if r["kind"] == "image")
-            self.assertIn("<<<6c99d118", img["params"]["prompt"])
-            # sin voz o sin saldo: generate_cli se niega antes de crear nada
-            with self.assertRaises(higgsfield.GenerationBlocked):
-                higgsfield.generate_cli(spec, Path(d))
-            self.assertFalse(create.called)
+            return spec, p, cost
+
+    def test_plan_cli_quotes_without_spending(self):
+        spec, p, cost = self._plan("V13")   # escenas con y sin lip-sync, sin keyframe previo
+        lip = [s for s in spec["scenes"] if s.get("lipsync")]
+        self.assertEqual(p["missing_voice"], [s["id"] for s in lip])
+        img = next(r for r in p["steps"] if r["kind"] == "image")
+        self.assertIn("<<<6c99d118", img["params"]["prompt"])
+        talking = [r for r in p["steps"] if r["kind"] == "talking"]
+        self.assertTrue(talking and all(r["model"] == "seedance_2_5" for r in talking))   # línea aprobada V00
+        self.assertTrue(all(r["params"]["generate_audio"] and r["params"]["mode"] == "omni_reference" for r in talking))
+
+    def test_v00_reuses_approved_keyframe(self):
+        spec, p, cost = self._plan("V00")
+        self.assertFalse([r for r in p["steps"] if r["kind"] == "image"])
+        self.assertTrue(all(r["params"]["start_image"] == "885bb1a3-09d5-492f-8c4f-1eb41ccfade0" for r in p["steps"]))
+
+    def test_voice_line(self):
+        spec, p, _ = self._plan("V00", kinds=("voice",))
+        self.assertEqual([r["kind"] for r in p["steps"]], ["voice"])
+        prm = p["steps"][0]["params"]
+        self.assertEqual(prm["audio_references"], ["ebb82822-5c88-4d93-b97b-be4aceeb2702"])
+        self.assertIn("'chau' corto", prm["prompt"])
+        self.assertIn("Así que nada, voy a ir", prm["prompt"])
+        lp = higgsfield.lipsync_prompt(spec, spec["scenes"][1])
+        self.assertIn("starting immediately with the word 'Porque'", lp)
+        self.assertIn("lavalier microphone", lp)
+        with self.assertRaises(higgsfield.GenerationBlocked):      # voz y video nunca juntos
+            higgsfield.generate_cli(spec, Path("."), kinds=("voice", "video"))

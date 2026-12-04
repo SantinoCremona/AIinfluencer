@@ -88,7 +88,7 @@ def cmd_generate(a) -> None:
     spec = _spec(a.video_id)
     pdir = editing.project_dir(spec)
     scenes = a.scenes.split(",") if a.scenes else None
-    kinds = ("image",) if a.images_only else ("image", "video")
+    kinds = ("voice",) if a.voice_only else ("image",) if a.images_only else ("image", "video")
     use_cli = (a.backend or config.settings()["generation"].get("backend", "sdk")) == "cli"
     if use_cli:
         p = higgsfield.plan_cli(spec, pdir, scenes, kinds)
@@ -149,7 +149,7 @@ def _run_qc(spec: dict, export: Path, edl: dict | None) -> bool:
 def cmd_qc(a) -> None:
     spec = _spec(a.video_id)
     pdir = editing.project_dir(spec)
-    export = Path(a.file) if a.file else review.latest_export(pdir, spec["id"])
+    export = Path(a.file).resolve() if a.file else review.latest_export(pdir, spec["id"])
     if not export:
         sys.exit("No hay exports. Corré `edit` primero.")
     v = export.stem.split("_v")[-1]
@@ -228,6 +228,27 @@ def cmd_rename_check(_a) -> None:
                 print(f"{f.relative_to(config.ROOT)}:{i}: {ln.strip()[:110]}")
 
 
+def cmd_approve_voice(a) -> None:
+    """HUMANO: aprueba una toma de voz → audio/voice/Sx.wav (la anterior se guarda, nunca se pisa)."""
+    import shutil
+    spec = _spec(a.video_id)
+    vdir = editing.project_dir(spec) / "audio" / "voice"
+    cand = vdir / "candidates"
+    parts = sorted(cand.glob(f"S*_take{a.take}.wav"))
+    if a.scenes:
+        parts = [x for x in parts if x.name.split("_")[0] in a.scenes.split(",")]
+    if not parts:
+        sys.exit(f"No hay toma {a.take} en {cand.relative_to(config.ROOT)}")
+    for src in parts:
+        dst = vdir / f"{src.name.split('_')[0]}.wav"
+        if dst.exists():
+            n = len(list(cand.glob(f"{dst.stem}_replaced*.wav"))) + 1
+            shutil.move(dst, cand / f"{dst.stem}_replaced{n}.wav")
+        shutil.copy2(src, dst)
+        print(f"✓ {dst.relative_to(config.ROOT)} ← {src.name}")
+    print("Voz aprobada. Siguiente: python -m studio generate", spec["id"], "(plan de lip-sync)")
+
+
 def cmd_hf_status(a) -> None:
     from . import hfcli
     st = hfcli.status()
@@ -286,6 +307,7 @@ def main(argv=None) -> None:
     p = add("generate", cmd_generate, "plan de generación Higgsfield (dry-run por defecto)")
     p.add_argument("video_id"); p.add_argument("--scenes"); p.add_argument("--approve", action="store_true")
     p.add_argument("--images-only", action="store_true")
+    p.add_argument("--voice-only", action="store_true", help="sólo la voz (línea aprobada), para escuchar y aprobar")
     p.add_argument("--backend", choices=["cli", "sdk"], help="por defecto: generation.backend en settings.yaml")
     p = add("edit", cmd_edit, "monta el video (animatic si no hay material generado)")
     p.add_argument("video_id"); p.add_argument("--voice", choices=["placeholder", "manual", "elevenlabs"])
@@ -307,6 +329,8 @@ def main(argv=None) -> None:
     add("status", cmd_status, "historial de un video").add_argument("video_id")
     add("continuity-check", cmd_continuity_check, "lista hechos de continuidad relacionados").add_argument("video_id")
     add("rename-check", cmd_rename_check, "lista textos con el nombre de trabajo")
+    p = add("approve-voice", cmd_approve_voice, "HUMANO: aprueba una toma de voz generada (por escena)")
+    p.add_argument("video_id"); p.add_argument("--take", type=int, required=True); p.add_argument("--scenes")
     add("hf-status", cmd_hf_status, "estado del CLI de Higgsfield: login, workspace, créditos (no gasta)")
     p = add("voice-check", cmd_voice_check, "chequea que guiones/respuestas suenen rioplatenses (voice.yaml)")
     p.add_argument("video_id", nargs="?", default="all"); p.add_argument("--text", help="chequear un texto suelto (ej. respuesta a un comentario)")

@@ -1,0 +1,48 @@
+# Línea aprobada de VOZ + LIP-SYNC de Rulo — fuente de verdad para studio/higgsfield.py (backend CLI).
+# Origen: Reel V00 producido por el usuario en el chat de Higgsfield (2026-12-04) y entregado con la indicación
+# "este es el video que ya generé, para que sigas una línea con el lipsync y voz". Explicación humana: character/voice.md.
+# Cambiar esto cambia cómo suenan y se mueven TODOS los videos: requiere aprobación del usuario.
+
+approved: "2026-12-04"
+reference_video: production/projects/V00_presentacion/exports/V00_final_usuario_v1.mp4   # (no versionado en git)
+
+voice:
+  model: seed_audio
+  # Timbre aprobado: audio subido por el usuario a Higgsfield (audio_input). Se usa por ID, no hace falta el archivo.
+  timbre_reference: ebb82822-5c88-4d93-b97b-be4aceeb2702
+  params: {speech_rate: 8, sample_rate: 48000, format: wav}   # speech_rate 12 salió apurado (15.7 s); 8 ≈ ritmo de V00
+  # Se genera el guion COMPLETO de una (continuidad de tono) y después se corta por escena.
+  prompt_template: >-
+    Usá solamente el timbre de voz, el acento rioplatense y el tono de @Audio 1 (no repitas su texto).
+    Hablá de corrido, fluido y natural, como charlando con un amigo, sin pausas largas ni cortes entre frases.
+    La última frase cierra con entonación descendente de final{closing}.
+    Leer una sola vez, sin repetir nada, exactamente este texto: "{text}"
+  closing_with_goodbye: ", y después un 'chau' corto, canchero y seguro, como despedida"
+  measured_wps: 3.1          # palabras/s reales en V00 (config/settings.yaml → voice.placeholder_wps)
+  v00_master_job: 540d45d7-84be-408f-8f15-4ee020f80ddd   # toma completa más probable (25.0 s, speech_rate 8)
+
+lipsync:
+  model: seedance_2_5
+  params: {mode: omni_reference, resolution: 720p, aspect_ratio: "9:16", generate_audio: true}
+  # start_image = keyframe de la escena · image_references = [master aprobado] · audio_references = [voz de la escena]
+  image_references: [191e3ae6-8765-47c7-87ec-fc234c0eb699]
+  duration_padding_s: 1      # duración del clip = voz + ~1 s (V00: 8, 8 y 10 s); el sobrante se corta en edición
+  prompt_template: >-
+    Vertical front-camera selfie video with slight natural handheld sway. {action_sentence}
+    He speaks fluently and casually, saying the exact words of the reference audio @Audio1,
+    using that audio as his voice with the same timing and pace. His mouth, lips and jaw move in precise sync with
+    every syllable, realistic bulldog jowls and jaw anatomy, {gestures}, as if improvising.
+    He says exactly{start_hint}: "{text}" After he finishes speaking he stays quiet with mouth closed.
+    {props_sentence}Keep the face, afro curls, sunglasses, outfit, {keep_extra}framing and room identical to the first frame,
+    canine paws, no human hands, no text, no logos, no music, no morphing.
+  # Aprendido en V00: si la frase arranca con un conector ("Porque"), decirlo explícito evita que se coma la primera palabra.
+  start_hint_words: [porque, pero, y, así, entonces]
+
+edit:
+  subtitles: "MAYÚSCULAS, bloques de 2–3 palabras, palabra clave en amarillo (config/settings.yaml → subtitles)"
+  cuts: "un clip por escena, jump cut directo; cola de ~0.5 s quieto al final"
+  v00_cut:
+    - {scene: S1, job: 04b8f870-2c2c-4661-a375-6398c057c46b, in: 0.35, out: 7.75}
+    - {scene: S2, job: 4f47d3c1-9c9c-43be-87fd-7430be75bbee, in: 0.0, out: 8.0}
+    - {scene: S3, job: db822699-f0d1-459c-91d8-295f85d6fe49, in: 0.0, out: 9.23}
+  v00_keyframe: 885bb1a3-09d5-492f-8c4f-1eb41ccfade0

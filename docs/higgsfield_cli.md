@@ -43,11 +43,14 @@ La sesión se guarda en `~/.config/higgsfield/` (fuera del repo, nunca se commit
 `api.higgsfield.ai`, `docs.higgsfield.ai`, `d8j0ntlcm91z4.cloudfront.net` (descarga de resultados).
 Si aparece `403` del proxy al conectar, falta un host: no es un problema de la cuenta.
 
-## Cómo produce el pipeline (por escena)
+## Cómo produce el pipeline (línea aprobada V00 → `character/data/voice_line.yaml`)
 ```
-keyframe  : nano_banana_pro 2k 9:16  + <<<Element char_rulo>>> en el prompt + image_references (master + 3/4)
-lip-sync  : wan2_7 1080p 9:16  start_image = keyframe, audio_references = audio/voice/Sx.wav (voz aprobada)
-sin lipsync: seedance_2_5 omni_reference 720p  start_image = keyframe
+1. voz      : seed_audio, timbre de referencia ebb82822, guion COMPLETO en una toma → se corta por escena
+              → audio/voice/candidates/  →  HUMANO escucha y aprueba (approve-voice) → audio/voice/Sx.wav
+2. keyframe : nano_banana_pro 2k 9:16 + Element + refs aprobadas  (o se reusa uno aprobado: `keyframe:` en el spec)
+3. lip-sync : seedance_2_5 omni_reference 720p, generate_audio, start_image = keyframe,
+              image_references = master, audio_references = Sx.wav, prompt con la plantilla de V00
+   sin lipsync: seedance_2_5 omni_reference sin audio
 ```
 Los prompts salen de `studio/prompts.py` (identity.yaml + escena). Las referencias aprobadas se leen de
 `character/data/identity.yaml → higgsfield` (sólo lectura; no se tocan).
@@ -55,6 +58,9 @@ Los prompts salen de `studio/prompts.py` (identity.yaml + escena). Las referenci
 ```bash
 python -m studio hf-status                 # login, workspace, créditos (gratis)
 python -m studio generate V00              # PLAN con cotización real (gratis, no envía nada)
+python -m studio generate V08 --voice-only             # plan de la voz (gratis)
+python -m studio generate V08 --voice-only --approve   # genera la voz (≈5 créditos) → candidates/
+python -m studio approve-voice V08 --take 1            # HUMANO: después de escucharla
 python -m studio generate V00 --images-only --approve   # sólo keyframes (GASTA créditos)
 python -m studio generate V00 --approve    # keyframes + videos (GASTA créditos)
 ```
@@ -72,8 +78,9 @@ Resultados: `production/projects/<ID>/generated/{images,video}/Sx_takeN.*` + fil
 | speech2text 28 s | 0.05 |
 | elevenlabs_v4 guion completo | ≈1.6 |
 
-Primer Reel (V00, 4 escenas, 28 s): **78 créditos** keyframes + lip-sync, ≈ 4.3 USD a 0.0556 USD/crédito
-(valor de `config/budget.yaml`), sin contar voz ni reintentos.
+Un Reel de ~25 s con la línea aprobada (3 clips Seedance 720p de 8–10 s + voz): **≈190–210 créditos** (≈11 USD a 0.0556 USD/crédito,
+valor de `config/budget.yaml`). La alternativa barata `talking_budget` (wan2_7) ronda 70–80 créditos, calidad sin probar.
+V00 ya está producido por el usuario: ver `production/projects/V00_presentacion/RECETA.md`.
 
 ## Voz
 El lip-sync necesita la voz aprobada en `production/projects/<ID>/audio/voice/S1.wav`, `S2.wav`…

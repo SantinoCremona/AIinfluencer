@@ -49,6 +49,8 @@ Leyenda: ✅ hecho · 🟡 en curso · ⏳ bloqueado (motivo) · ⬜ pendiente
   `character/` + `content/` serían por personaje).
 
 ## Próximos pasos inmediatos
+- **V00 (primer Reel) PRODUCIDO por el usuario** (2026-12-04): QC técnico ✓, receta en `production/projects/V00_presentacion/RECETA.md`;
+  su voz + lip-sync quedan como línea aprobada (`character/data/voice_line.yaml`). ⏳ tu `approve V00` · ⏳ decidir locación living de día · no publicado.
 0. Higgsfield desde Claude Code: cargar créditos (≈80–110 para V00 con reintentos) o generar en el chat; en cada contenedor nuevo `bash scripts/hf_login.sh`. Voz de V00: grabación propia o TTS a aprobar.
 1. Re-aprobar el guion de V08 (locuciones nuevas).
 2. Decidir créditos para producir V08 (≈42 créditos con Grok Lite; o prueba gratis de 3 días cancelando la renovación antes del cobro).
