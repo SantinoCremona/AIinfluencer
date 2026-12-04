@@ -193,3 +193,40 @@ class TestLingo(unittest.TestCase):
         for s in all_specs:
             self.assertEqual(self.lingo.check(s), [], s["id"])
         self.assertEqual(self.lingo.batch_check(all_specs), [])
+
+
+class TestHiggsfieldCLI(unittest.TestCase):
+    """Backend CLI: sin red ni gasto (hfcli mockeado)."""
+
+    def test_to_flags(self):
+        from studio import hfcli
+        f = hfcli.to_flags({"aspect_ratio": "9:16", "image_references": ["a", "b"], "character_images": ["c"],
+                            "generate_audio": False, "start_image": "k", "skip": None})
+        self.assertEqual(f, ["--aspect_ratio", "9:16", "--image-references", "a", "--image-references", "b",
+                             "--character_images", '["c"]', "--generate_audio", "false", "--start-image", "k"])
+
+    def test_references_are_approved_ids(self):
+        ids = higgsfield.reference_job_ids()
+        self.assertEqual(ids[0], "191e3ae6-8765-47c7-87ec-fc234c0eb699")
+        self.assertEqual(len(ids), 4)
+
+    def test_plan_cli_quotes_without_spending(self):
+        from studio import hfcli
+        spec, _ = specs.load("V00")
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.object(hfcli, "cost", return_value=5.0) as cost, \
+                mock.patch.object(hfcli, "create") as create, \
+                mock.patch.object(hfcli, "status", return_value={"credits": 0.0}), \
+                mock.patch.object(higgsfield.budget, "check_limits", return_value=[]):
+            p = higgsfield.plan_cli(spec, Path(d))
+            self.assertFalse(create.called)
+            self.assertEqual(cost.call_count, 2 * len(spec["scenes"]))
+            self.assertEqual(p["missing_voice"], [s["id"] for s in spec["scenes"] if s.get("lipsync")])
+            talking = [r for r in p["steps"] if r["kind"] == "talking"]
+            self.assertTrue(all(r["params"]["start_image"] == "@keyframe" for r in talking))
+            img = next(r for r in p["steps"] if r["kind"] == "image")
+            self.assertIn("<<<6c99d118", img["params"]["prompt"])
+            # sin voz o sin saldo: generate_cli se niega antes de crear nada
+            with self.assertRaises(higgsfield.GenerationBlocked):
+                higgsfield.generate_cli(spec, Path(d))
+            self.assertFalse(create.called)

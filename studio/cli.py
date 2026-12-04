@@ -89,10 +89,16 @@ def cmd_generate(a) -> None:
     pdir = editing.project_dir(spec)
     scenes = a.scenes.split(",") if a.scenes else None
     kinds = ("image",) if a.images_only else ("image", "video")
-    p = higgsfield.plan(spec, scenes, kinds)
-    print(higgsfield.format_plan(p))
+    use_cli = (a.backend or config.settings()["generation"].get("backend", "sdk")) == "cli"
+    if use_cli:
+        p = higgsfield.plan_cli(spec, pdir, scenes, kinds)
+        print(higgsfield.format_plan_cli(p))
+    else:
+        p = higgsfield.plan(spec, scenes, kinds)
+        print(higgsfield.format_plan(p))
     if not a.approve:
-        higgsfield.generate(spec, pdir, scenes, approve=False, kinds=kinds)
+        if not use_cli:
+            higgsfield.generate(spec, pdir, scenes, approve=False, kinds=kinds)
         print("\nDRY-RUN: nada se envió ni se gastó. Para ejecutar: agregar --approve (después de revisar el plan).")
         return
     row = db.get_video(spec["id"])
@@ -100,7 +106,8 @@ def cmd_generate(a) -> None:
         sys.exit(f"Bloqueado: {spec['id']} está en '{row['status']}'. Aprobá el guion primero (approve-script).")
     workflow.advance_path(spec["id"], ["storyboard", "generation_pending", "generating"])
     try:
-        res = higgsfield.generate(spec, pdir, scenes, approve=True, kinds=kinds)
+        res = (higgsfield.generate_cli(spec, pdir, scenes, kinds) if use_cli
+               else higgsfield.generate(spec, pdir, scenes, approve=True, kinds=kinds))
     except higgsfield.GenerationBlocked as e:
         sys.exit(f"BLOQUEADO: {e}")
     workflow.advance_path(spec["id"], ["generated"])
@@ -221,6 +228,20 @@ def cmd_rename_check(_a) -> None:
                 print(f"{f.relative_to(config.ROOT)}:{i}: {ln.strip()[:110]}")
 
 
+def cmd_hf_status(a) -> None:
+    from . import hfcli
+    st = hfcli.status()
+    ok = lambda b: "✓" if b else "✗"  # noqa: E731
+    print(f"{ok(st['cli'])} CLI higgsfield instalado")
+    print(f"{ok(st['authenticated'])} sesión iniciada" + (f"  ({st['error']})" if st["error"] else ""))
+    print(f"  workspace: {st['workspace'] or '—'}")
+    print(f"  plan: {st['plan'] or '—'} · créditos: {st['credits'] if st['credits'] is not None else '—'}")
+    print(f"  backend configurado: {config.settings()['generation'].get('backend', 'sdk')}")
+    print(f"  referencias aprobadas: {', '.join(higgsfield.reference_job_ids())}")
+    if not st["authenticated"]:
+        print("→ Login: bash scripts/hf_login.sh  (ver docs/higgsfield_cli.md)")
+
+
 def cmd_voice_check(a) -> None:
     if a.text:
         res = lingo.check_text(a.text, "texto")
@@ -265,6 +286,7 @@ def main(argv=None) -> None:
     p = add("generate", cmd_generate, "plan de generación Higgsfield (dry-run por defecto)")
     p.add_argument("video_id"); p.add_argument("--scenes"); p.add_argument("--approve", action="store_true")
     p.add_argument("--images-only", action="store_true")
+    p.add_argument("--backend", choices=["cli", "sdk"], help="por defecto: generation.backend en settings.yaml")
     p = add("edit", cmd_edit, "monta el video (animatic si no hay material generado)")
     p.add_argument("video_id"); p.add_argument("--voice", choices=["placeholder", "manual", "elevenlabs"])
     p.add_argument("--music"); p.add_argument("--qc", action="store_true")
@@ -285,6 +307,7 @@ def main(argv=None) -> None:
     add("status", cmd_status, "historial de un video").add_argument("video_id")
     add("continuity-check", cmd_continuity_check, "lista hechos de continuidad relacionados").add_argument("video_id")
     add("rename-check", cmd_rename_check, "lista textos con el nombre de trabajo")
+    add("hf-status", cmd_hf_status, "estado del CLI de Higgsfield: login, workspace, créditos (no gasta)")
     p = add("voice-check", cmd_voice_check, "chequea que guiones/respuestas suenen rioplatenses (voice.yaml)")
     p.add_argument("video_id", nargs="?", default="all"); p.add_argument("--text", help="chequear un texto suelto (ej. respuesta a un comentario)")
 

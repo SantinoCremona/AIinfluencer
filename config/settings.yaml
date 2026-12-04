@@ -56,6 +56,17 @@ generation:
   video_model: grok_video_v15_lite    # start_image → video. 5 créditos por 5 s 720p (opción económica)
   video_model_premium: seedance_2_5   # mejor continuidad/identidad. 35 créditos por 5 s 720p sin audio
   lipsync_model: sync_so              # Sync Lipsync 3: input_video + input_audio (costo sin cotizar)
+  # Backend de ejecución (2026-12-04): CLI oficial de Higgsfield desde Claude Code (studio/hfcli.py).
+  # Costos cotizados con `higgsfield generate cost` el 2026-12-04 (no gastan créditos).
+  backend: cli
+  cli:
+    image: {model: nano_banana_pro, resolution: 2k, aspect_ratio: "9:16"}        # 2 créditos
+    video: {model: seedance_2_5, mode: omni_reference, resolution: 720p, aspect_ratio: "9:16", generate_audio: false}  # 70 créditos / 10 s
+    talking: {model: wan2_7, resolution: 1080p, aspect_ratio: "9:16"}            # lip-sync con audio: 35 créditos / 14 s
+    talking_premium: {model: intone, resolution: 720p, aspect_ratio: "9:16"}     # personaje + audio: 210 créditos / 28 s (1080p: 480)
+    tts: {model: elevenlabs_v4}                                                  # ~1,6 créditos el guion completo
+    stt: {model: speech2text}                                                    # 0,05 créditos / 28 s (timing de subtítulos)
+    use_element_token: true      # antepone <<<element_id>>> (char_rulo) a los prompts del personaje
   image_args:
     aspect_ratio: "9:16"
     resolution: 2K

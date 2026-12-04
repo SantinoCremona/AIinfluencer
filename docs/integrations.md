@@ -3,6 +3,15 @@
 > Auditoría hecha el 2026-12-03 en el entorno de Claude Code en la nube (contenedor efímero) donde se construyó el proyecto.
 > Re-verificar en tu máquina / próximo entorno: `python -m studio budget` y `python -m unittest discover -s tests`.
 
+## ACTUALIZACIÓN 2026-12-04 — CLI oficial de Higgsfield (backend por defecto)
+Detalle completo: **`docs/higgsfield_cli.md`**.
+- ✅ `@higgsfield/cli` v1.2.2 instalado, login OAuth hecho, workspace "Private" (ultra) seleccionado.
+- ✅ Cotizaciones reales gratis (`python -m studio generate <ID>`), uploads, referencias aprobadas por job id.
+- ✅ Skills oficiales en `.claude/skills/` (CLAUDE.md manda sobre la skill en cuanto a cotizar antes de gastar).
+- ✅ Hosts agregados al entorno: clerk / fnf-api-gw / fnf / upload / higgsfield.ai.
+- 🟡 Generación real (`--approve`) implementada pero **no probada**: saldo 0 créditos; el ilimitado del trial no aplica a Claude Code.
+- ⚠ La sesión del CLI se pierde con cada contenedor nuevo → `bash scripts/hf_login.sh`.
+
 ## ACTUALIZACIÓN 2026-12-03 (sesión 2)
 - **Higgsfield conectado como conector MCP** (lo opera Claude directamente: modelos, cotizaciones, generación, Elements, lip-sync).
   Es la ruta principal. La API directa por SDK sigue implementada en `studio/higgsfield.py` para automatización futura.

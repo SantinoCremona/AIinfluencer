@@ -180,3 +180,160 @@ def generate(spec: dict, project_dir: Path, scene_ids: list[str] | None = None, 
         else:
             outputs[s["id"]] = str(img_path)
     return {"plan": p, "executed": True, "outputs": outputs}
+
+
+# ───────────────────────── Backend CLI oficial (2026-12-04) ─────────────────────────
+# Flujo por escena: keyframe (imagen con referencias aprobadas de Rulo) → video.
+#   - escena con lipsync y voz en audio/voice/<Sx>.wav → modelo "talking" (audio_references = la voz).
+#   - escena sin lipsync → modelo "video" (start_image = keyframe).
+# Plan = cotizaciones reales con `higgsfield generate cost` (gratis). Ejecutar = approve=True (gasta créditos).
+
+def reference_job_ids() -> list[str]:
+    """Job IDs de las referencias APROBADAS (identity.yaml, sólo lectura): frontal + turnaround."""
+    hf = config.identity().get("higgsfield", {}) or {}
+    ids = [hf.get("master_job_id")] + list((hf.get("turnaround_jobs") or {}).values())
+    return [i for i in ids if i]
+
+
+def element_token() -> str:
+    hf = config.identity().get("higgsfield", {}) or {}
+    use = config.settings()["generation"].get("cli", {}).get("use_element_token", True)
+    return f"<<<{hf['element_id']}>>> " if use and hf.get("element_id") else ""
+
+
+def voice_file(project_dir: Path, scene_id: str) -> Path | None:
+    for ext in (".wav", ".mp3", ".m4a"):
+        p = project_dir / "audio" / "voice" / f"{scene_id}{ext}"
+        if p.exists():
+            return p
+    return None
+
+
+def _audio_seconds(p: Path) -> float:
+    import subprocess  # noqa: PLC0415
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)],
+                         capture_output=True, text=True).stdout.strip()
+    return float(out or 0)
+
+
+def _cfg(kind: str) -> dict:
+    return dict(config.settings()["generation"]["cli"][kind])
+
+
+def scene_steps(spec: dict, idx: int, project_dir: Path, kinds=("image", "video")) -> list[dict]:
+    """Pasos de generación de una escena, con params listos para el CLI (keyframe se resuelve en ejecución)."""
+    import math  # noqa: PLC0415
+    s = spec["scenes"][idx]
+    pr = prompts.scene_prompts(spec, idx)
+    refs = reference_job_ids()
+    char = "not visible" not in str(s.get("expression", "")).lower()
+    steps = []
+    if "image" in kinds:
+        c = _cfg("image")
+        steps.append({"scene": s["id"], "kind": "image", "model": c.pop("model"),
+                      "params": {**c, "prompt": (element_token() if char else "") + pr["image"],
+                                 "image_references": refs[:2] if char else refs[:1]}})
+    if "video" in kinds:
+        audio = voice_file(project_dir, s["id"]) if s.get("lipsync") else None
+        if s.get("lipsync"):
+            c = _cfg("talking")
+            dur = math.ceil(_audio_seconds(audio) + 0.3) if audio else int(s["duration"])
+            steps.append({"scene": s["id"], "kind": "talking", "model": c.pop("model"), "audio": audio,
+                          "params": {**c, "prompt": pr["motion"], "duration": max(2, min(15, dur)),
+                                     "start_image": "@keyframe", "audio_references": str(audio) if audio else None}})
+        else:
+            c = _cfg("video")
+            steps.append({"scene": s["id"], "kind": "video", "model": c.pop("model"),
+                          "params": {**c, "prompt": (element_token() if char else "") + pr["motion"],
+                                     "duration": max(4, int(s["duration"])), "start_image": "@keyframe"}})
+    return steps
+
+
+def plan_cli(spec: dict, project_dir: Path, scene_ids=None, kinds=("image", "video")) -> dict:
+    from . import hfcli  # noqa: PLC0415
+    rate = config.budget()["unit_costs"]["higgsfield_credit_usd"]
+    stand_in = (reference_job_ids() or [None])[0]   # para cotizar antes de tener el keyframe real
+    rows, missing_voice, total = [], [], 0.0
+    for i, s in enumerate(spec["scenes"]):
+        if scene_ids and s["id"] not in scene_ids:
+            continue
+        for st in scene_steps(spec, i, project_dir, kinds):
+            q = {k: (stand_in if v == "@keyframe" else v) for k, v in st["params"].items()}
+            if st["kind"] == "talking" and not st.get("audio"):
+                missing_voice.append(s["id"])
+                q["audio_references"] = None
+            try:
+                credits = hfcli.cost(st["model"], q)   # wan2_7: mismo precio con o sin audio (verificado)
+            except hfcli.CLIError as e:
+                credits, st["error"] = None, str(e).splitlines()[0]
+            rows.append({**st, "credits": credits})
+            total += credits or 0
+    usd = round(total * rate, 2)
+    st = hfcli.status()
+    return {"video_id": spec["id"], "steps": rows, "credits": round(total, 2), "usd": usd,
+            "balance": st.get("credits"), "missing_voice": missing_voice,
+            "budget_issues": budget.check_limits(spec["id"], usd)}
+
+
+def format_plan_cli(p: dict) -> str:
+    lines = [f"PLAN DE GENERACIÓN (CLI Higgsfield) — {p['video_id']}",
+             f"  Referencias : {', '.join(reference_job_ids())} {'+ Element char_rulo' if element_token() else ''}"]
+    for r in p["steps"]:
+        c = "sin cotizar" if r["credits"] is None else f"{r['credits']:g} cr"
+        extra = f" · {r['params'].get('duration')} s" if r["kind"] != "image" else ""
+        lines.append(f"  {r['scene']:3} {r['kind']:8} {r['model']:16}{extra:8} {c}" + (f"  ⚠ {r['error']}" if r.get("error") else ""))
+    lines.append(f"  TOTAL       : {p['credits']:g} créditos ≈ {p['usd']:.2f} USD · saldo actual: {p['balance']}")
+    if p["missing_voice"]:
+        lines.append(f"  ⚠ Falta la voz aprobada de {', '.join(p['missing_voice'])} (audio/voice/Sx.wav): sin voz no hay lip-sync")
+    if p["balance"] is not None and p["credits"] > float(p["balance"]):
+        lines.append("  ⚠ Saldo insuficiente para ejecutar este plan")
+    if p["budget_issues"]:
+        lines.append("  ⚠ Presupuesto: " + " | ".join(p["budget_issues"]))
+    return "\n".join(lines)
+
+
+def generate_cli(spec: dict, project_dir: Path, scene_ids=None, kinds=("image", "video")) -> dict:
+    """GASTA CRÉDITOS. Llamar sólo con OK explícito del usuario (cmd_generate --approve)."""
+    from . import hfcli  # noqa: PLC0415
+    p = plan_cli(spec, project_dir, scene_ids, kinds)
+    hard = [x for x in p["budget_issues"] if not x.startswith("costo unitario desconocido")]
+    if hard:
+        raise GenerationBlocked("Bloqueado por presupuesto: " + " | ".join(hard))
+    if p["missing_voice"] and "video" in kinds:
+        raise GenerationBlocked(f"Falta la voz de {', '.join(p['missing_voice'])}: generar/aprobar la voz antes del lip-sync")
+    if p["balance"] is not None and p["credits"] > float(p["balance"]):
+        raise GenerationBlocked(f"Saldo insuficiente: el plan cuesta {p['credits']:g} créditos y hay {p['balance']}")
+    rate = config.budget()["unit_costs"]["higgsfield_credit_usd"]
+    max_tries = config.budget()["limits"]["max_generations_per_scene"]
+    outputs, keyframes = {}, {}
+    for r in p["steps"]:
+        sid = r["scene"]
+        with db.connect() as c:
+            tries = c.execute("SELECT COUNT(*) FROM generations WHERE video_id=? AND scene_id=? AND kind=? "
+                              "AND status IN ('submitted','completed')", (spec["id"], sid, r["kind"])).fetchone()[0]
+        if tries >= max_tries:
+            raise GenerationBlocked(f"{sid}/{r['kind']}: {tries} intentos (máx {max_tries}). Revisar el prompt.")
+        params = dict(r["params"])
+        if params.get("start_image") == "@keyframe":
+            if sid not in keyframes:
+                raise GenerationBlocked(f"{sid}: falta keyframe (generar con kinds image+video)")
+            params["start_image"] = keyframes[sid]
+        gid = db.log_generation(video_id=spec["id"], scene_id=sid, kind=r["kind"], provider="higgsfield-cli",
+                                model=r["model"], prompt=params.get("prompt"), arguments_json=params, status="submitted",
+                                est_cost_usd=round((r["credits"] or 0) * rate, 4))
+        try:
+            res = hfcli.create(r["model"], params)
+            if not res["result_url"]:
+                raise RuntimeError(f"Job sin resultado: {str(res['raw'])[:300]}")
+            folder, ext = ("images", ".png") if r["kind"] == "image" else ("video", ".mp4")
+            out = hfcli.download(res["result_url"], project_dir / "generated" / folder /
+                                 f"{sid}_take{_next_take(project_dir / 'generated' / folder, sid)}{ext}")
+            db.update_generation(gid, status="completed", output_url=res["result_url"], output_path=str(out),
+                                 actual_cost_usd=round((r["credits"] or 0) * rate, 4))
+        except Exception as e:  # noqa: BLE001
+            db.update_generation(gid, status="failed", error=str(e)[:500])
+            raise
+        if r["kind"] == "image":
+            keyframes[sid] = res["id"]
+        outputs.setdefault(sid, {})[r["kind"]] = {"job_id": res["id"], "path": str(out)}
+    return {"plan": p, "executed": True, "outputs": outputs}

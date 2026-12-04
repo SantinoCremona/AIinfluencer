@@ -23,6 +23,7 @@ Leyenda: ✅ hecho · 🟡 en curso · ⏳ bloqueado (motivo) · ⬜ pendiente
 ## FASE 3 — Video MVP (V08)  🟡
 - ✅ Spec, guion, storyboard, prompts · 🟡 locuciones reescritas en rioplatense (spec_v2) → ⏳ re-aprobación del guion
 - ✅ Pipeline de edición, subtítulos, QC, revisión — probado con animatic
+- ✅ Backend CLI Higgsfield integrado (`generate` cotiza real; `--approve` genera keyframe → lip-sync wan2_7). Primer Reel V00: plan 78 créditos · ⏳ créditos (saldo 0) · ⏳ voz aprobada
 - 🟡 Generación de escenas: paquete listo para Claude chat (`CLAUDE_CHAT_PACKAGE.md`); el ilimitado no funciona desde Claude Code · ⏳ voz · ⬜ música licenciada · ⬜ revisión final
 
 ## FASE 4 — Content engine  🟡
@@ -48,6 +49,7 @@ Leyenda: ✅ hecho · 🟡 en curso · ⏳ bloqueado (motivo) · ⬜ pendiente
   `character/` + `content/` serían por personaje).
 
 ## Próximos pasos inmediatos
+0. Higgsfield desde Claude Code: cargar créditos (≈80–110 para V00 con reintentos) o generar en el chat; en cada contenedor nuevo `bash scripts/hf_login.sh`. Voz de V00: grabación propia o TTS a aprobar.
 1. Re-aprobar el guion de V08 (locuciones nuevas).
 2. Decidir créditos para producir V08 (≈42 créditos con Grok Lite; o prueba gratis de 3 días cancelando la renovación antes del cobro).
 3. Con créditos: escenas V08 → voz → edición → tu aprobación final.
