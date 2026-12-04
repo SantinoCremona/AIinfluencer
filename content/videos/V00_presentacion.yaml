@@ -12,7 +12,7 @@ idea: >-
   A la noche, después del laburo, Rulo se graba desde el sillón con la cámara frontal, mate al lado.
   Dice que va a probar con las redes a ver si pega y deja de laburar, porque madrugar lo tiene podrido. Remate: renunciar todavía no puede.
 hook: Bueno... vamos a ver qué onda esto de las redes.
-duration_target: 27
+duration_target: 28
 difficulty: media
 priority: 0
 running_joke: quiero_dejar_de_laburar
@@ -26,7 +26,7 @@ voice_direction: >-
   "dejo de laburar". S2 queja honesta con suspiro en "podrido", después "así que nada" bajando. S3 pide que lo sigan con
   media sonrisa y el remate "todavía no puedo" seco, más bajo, con risa nasal corta.
 continuity_requirements:
-  - Una sola toma continua dividida en 3 segmentos (jump cuts naturales de selfie); mismo encuadre aproximado y misma luz
+  - Una sola toma continua dividida en 4 segmentos (jump cuts naturales de selfie); mismo encuadre aproximado y misma luz
   - Outfit signature en todo el video; gafas puestas siempre
   - Mate (calabaza con bombilla, sin marca) visible en S1 sobre la mesita/brazo del sillón
   - Primer contenido publicado: a partir de acá rige continuity.md (laburo de oficina, quiere dejarlo, madrugar lo mata)
@@ -46,28 +46,40 @@ scenes:
     emphasis: ["redes", "dejo de laburar"]
     sfx: null
   - id: S2
-    duration: 11
+    duration: 6
     location: rulo_living
     outfit: signature
     shot: selfie
     camera_move: same selfie framing, a touch closer (jump cut), slight sway
-    action: still on the sofa talking to the camera, leans back a little on the sigh, glances to the side for a second on "así que nada"
-    expression: honest tired complaint, then shrugging calm
+    action: still on the sofa talking to the camera, leans back a little on the sigh
+    expression: honest tired complaint
     lipsync: true
-    vo: "Porque, sinceramente, levantarme temprano todos los días ya me tiene bastante podrido. [suspiro] Así que nada... voy a ir mostrando un poco de mi vida, a ver qué pasa."
-    emphasis: ["podrido", "mi vida"]
+    vo: "Porque, sinceramente, levantarme temprano todos los días ya me tiene bastante podrido. [suspiro]"
+    emphasis: ["podrido"]
     sfx: null
   - id: S3
-    duration: 7
+    duration: 8
     location: rulo_living
     outfit: signature
     shot: selfie
     camera_move: back to the first framing (jump cut), slight sway
-    action: talking to the camera, small nod on "síganme", a tiny smirk on "ojalá salga bien", dry deadpan on the last line
+    action: glances to the side for a second on "así que nada", then back to the camera, small nod on "síganme"
+    expression: shrugging calm, then a hint of a smile
+    lipsync: true
+    vo: "Así que nada... voy a ir mostrando un poco de mi vida, a ver qué pasa. Síganme, acompáñenme en esta aventura."
+    emphasis: ["mi vida", "Síganme"]
+    sfx: null
+  - id: S4
+    duration: 4
+    location: rulo_living
+    outfit: signature
+    shot: selfie
+    camera_move: slightly closer framing (jump cut), slight sway
+    action: tiny smirk on "ojalá salga bien", dry deadpan on the last line
     expression: half smile, then dry deadpan
     lipsync: true
-    vo: "Síganme, acompáñenme en esta aventura. [pausa] Ojalá salga bien... porque renunciar, todavía no puedo. [risa nasal]"
-    emphasis: ["Síganme", "todavía no puedo"]
+    vo: "Ojalá salga bien... porque renunciar, todavía no puedo. [risa nasal]"
+    emphasis: ["todavía no puedo"]
     sfx: null
 music:
   mood: lo-fi muy sutil, sólo si no compite con la voz (licencia requerida, ver assets/music/README.md)
