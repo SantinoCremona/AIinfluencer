@@ -112,10 +112,10 @@ human hands, human fingers, human arms, human skin, human face, cartoon, 3D rend
 
 ```
 VOICE BASE (constante):
-Young adult Argentine male voice, approximately 24 years old. Naturally medium-low pitch, warm, slightly raspy and textured tone. Authentic Buenos Aires / Rioplatense Argentine accent and vocabulary. Casual, confident, cool, laid-back and slightly ironic personality. Speaks with relaxed pacing, natural pauses, subtle breaths and spontaneous intonation. Sounds like a real young Argentine guy recording an Instagram story or talking to friends, never like a narrator, announcer, voice actor or commercial.
-His voice has a slightly cocky, effortlessly cool attitude, with dry humor and understated sarcasm. He naturally emphasizes certain words, occasionally sighs, laughs under his breath, gets excited about sports, mildly annoyed about everyday situations, or sounds genuinely enthusiastic. His delivery should feel spontaneous, imperfect and conversational.
-Avoid exaggerated Argentine slang, caricature accents, forced comedy, overly deep bass, robotic delivery, excessive energy, artificial dramatic acting and generic Latin American Spanish.
-Consistency is essential: the same recognizable voice, pitch, accent, timbre and personality across every video.
+Young adult Argentine male voice, about 24 years old, from the northern suburbs of Buenos Aires (Zona Norte). Medium-low pitch, warm, slightly raspy, textured. Native Rioplatense / porteño Spanish, not neutral Latin American Spanish: strong "sh" sound for "ll" and "y" (sheísmo: "yo" sounds like "sho", "calle" like "cashe"), soft aspiration of final s in relaxed speech, voseo stress on the last syllable ("tenés", "querés", "sabés", "mirá", "pará"), and the typical porteño melody: long rising-falling contour with the stress stretched on key words, questions that rise and drop at the end, punchlines delivered flat and dry.
+Talks like he is sending a WhatsApp voice note or recording an Instagram story for his friends: casual, cocky but likeable, dry humor, understated irony. Natural pauses, fillers ("bueno", "nada", "igual", "viste", "eh"), sighs, a short laugh through the nose, real breaths. Can get fired up, excited, annoyed or calm depending on the line, and when he is annoyed he gets quieter and slower, never louder.
+Never a narrator, announcer, dubbing actor or commercial. Never a caricature of an Argentine accent, never exaggerated slang, never Spanish from Spain, Mexico, Colombia or "neutral" dubbing Spanish.
+Consistency is essential: the same recognizable voice, pitch, accent, timbre and personality in every video.
 
 DIRECCIÓN DE ESTE VIDEO: Narración tipo bitácora ("minuto uno... minuto veinte...") cada vez más vacía.
 
@@ -128,10 +128,10 @@ LÍNEAS:
 
 ## 14. Subtítulos (preview de chunks; timing final sale de la voz real)
 
-- **S1:** **Minuto** **uno** de la / reunión. Buena onda, / cuaderno, café.
+- **S1:** **Minuto** **uno** de / la reunión. / Buena onda, / cuaderno, café.
 - **S2:** Minuto veinte. / Alguien dijo **«sinergia».** / No puede ser.
-- **S3:** Minuto cuarenta y cinco. / Estoy pensando qué ceno / el **jueves.**
-- **S4:** Conclusión: otra reunión. / Y me la agendaron / **a** **mí.**
+- **S3:** Minuto cuarenta y / cinco. Estoy pensando / qué ceno el **jueves.**
+- **S4:** Conclusión: otra reunión. / Y me la / agendaron **a** **mí.**
 
 ## 15. Caption
 

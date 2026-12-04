@@ -31,7 +31,7 @@ Detalle completo: **`docs/higgsfield_cli.md`**.
 | FFmpeg 6.1 (libass, loudnorm, sidechaincompress, zoompan, xfade) | ✅ Funcionando | Edición, subtítulos, audio |
 | Fuentes Inter (Black/ExtraBold/Bold/SemiBold) | ✅ Instaladas | Plantilla de subtítulos y portadas |
 | SQLite | ✅ Funcionando | `database/studio.db` |
-| Node 22 | ✅ Disponible | Sin uso todavía (dashboard futuro) |
+| Node 22 | ✅ Disponible | Sólo para pruebas e2e del dashboard (Playwright); el dashboard no lo necesita |
 | **Higgsfield API** | ⛔ Pendiente de conexión | Host `api.higgsfield.ai` bloqueado por la política de red del contenedor (403 del proxy) y sin credenciales. Integración **implementada y testeada en dry-run**, nunca ejecutada contra la API |
 | Docs de Higgsfield (`docs.higgsfield.ai`) | ⛔ Bloqueadas | No se pudieron leer IDs de modelos ni argumentos |
 | Conectores MCP (Higgsfield, voz) | ❌ Ninguno instalado | ElevenLabs aparece en el directorio de conectores pero es para agentes de voz, no TTS de producción |
@@ -86,3 +86,11 @@ Todo esto se re-verifica en la doc oficial al conectar.
 No hay acceso a TikTok/Instagram desde el entorno. La investigación de tendencias queda **manual-asistida**: cargar observaciones en
 `content/ideas/trends.md` (fuente, fecha, contexto, caducidad). Claude puede usar búsqueda web cuando esté disponible, sin afirmar
 viralidad sin evidencia.
+
+## Dashboard (2026-12-04)
+| Integración | Estado | Nota |
+|---|---|---|
+| Dashboard local (`python -m studio dashboard`) | ✅ Funcionando | Probado e2e con Playwright sobre copia de la base |
+| API de Claude para ideas (`anthropic` + credencial) | ⏳ No configurada en este entorno | Sin ella, los pedidos van a cola y los resuelve Claude Code |
+| Generación con créditos desde el dashboard | 🟡 Implementada | Exige guion aprobado + confirmar créditos exactos; sin saldo no se ejecutó |
+| Higgsfield MCP | ℹ️ Sólo en el chat | El dashboard usa la CLI |

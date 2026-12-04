@@ -25,6 +25,11 @@ def cmd_sync(_a) -> None:
             print(f"✗ {spec.get('id')}: " + " | ".join(errs))
         db.upsert_video(spec, str(path.relative_to(config.ROOT)), ideation.score(spec.get("scores", {})))
     print(f"Sincronizados {len(specs.spec_files())} specs ({bad} con errores) → {config.path('db').relative_to(config.ROOT)}")
+    from . import backup, ideas  # noqa: PLC0415
+    added = ideas.import_specs()
+    if added:
+        print(f"Ideas nuevas desde specs: {', '.join(added)}")
+    backup.export_all()
 
 
 def cmd_list(a) -> None:
@@ -249,6 +254,114 @@ def cmd_approve_voice(a) -> None:
     print("Voz aprobada. Siguiente: python -m studio generate", spec["id"], "(plan de lip-sync)")
 
 
+def cmd_dashboard(a) -> None:
+    from . import dashboard
+    dashboard.serve(a.host, a.port)
+
+
+def _after_change() -> None:
+    from . import backup, learning
+    learning.refresh()
+    backup.export_all()
+
+
+def cmd_ideas(a) -> None:
+    from . import ideas
+    db.init()
+    for i in ideas.list_ideas(a.status):
+        flag = " ⚠parecida a rechazada" if i["similar"] else ""
+        print(f"{i['id']} [{i['status']:8}] {i['category_label']:22} {i['title']}"
+              + (f"  → {i['video_id']}" if i["video_id"] else "") + flag)
+
+
+def cmd_idea_requests(a) -> None:
+    """Para Claude Code: pedidos de ideas en cola + todo el contexto para resolverlos."""
+    from . import idea_gen, ideas
+    db.init()
+    reqs = ideas.requests_list("queued")
+    if not reqs:
+        print("No hay pedidos de ideas en cola.")
+        return
+    for r in reqs:
+        ctx = idea_gen.context(r["topic"], r["category"], r["count"])
+        print(f"═══ Pedido #{r['id']} · {r['count']} ideas · tema: {r['topic'] or 'libre'} · "
+              f"categoría: {r['category'] or 'cualquiera'} · {r['created_at']}")
+        if a.full:
+            print(ctx["system"])
+        print(idea_gen.prompt_text(ctx))
+    print("\nFormato: JSON con {\"ideas\": [{title, description, category, concept, hook, script, duration_s, "
+          "engagement, theme, tone, format, humor_type}]}\nAlta: python -m studio idea-add ideas.json --request <N>")
+
+
+def cmd_idea_add(a) -> None:
+    from . import idea_gen
+    db.init()
+    data = json.loads(Path(a.file).read_text(encoding="utf-8"))
+    res = idea_gen.fulfill(a.request, data["ideas"] if isinstance(data, dict) else data, a.source)
+    print(f"✓ Creadas: {', '.join(res['created']) or '—'}")
+    for s in res["skipped"]:
+        print(f"  ✗ {s}")
+    _after_change()
+
+
+def cmd_idea_decide(a) -> None:
+    from . import ideas
+    db.init()
+    i = ideas.decide(a.idea_id.upper(), a.status, a.reason, actor=a.by)
+    print(f"{i['id']} → {i['status']}")
+    _after_change()
+
+
+def cmd_tasks(a) -> None:
+    from . import ideas
+    db.init()
+    for t in ideas.tasks(a.status):
+        print(f"#{t['id']} [{t['status']:9}] {t['kind']} · idea {t['idea_id']} «{t['idea_title']}»"
+              + (f" → {t['video_id']}" if t["video_id"] else "") + (f"\n     instrucciones: {t['instructions']}"
+                                                                    if t["instructions"] else ""))
+
+
+def cmd_task_done(a) -> None:
+    from . import ideas
+    db.init()
+    vid = a.video.upper() if a.video else None
+    if vid and not db.get_video(vid):
+        sys.exit(f"{vid} no está en la base: escribí el spec y corré `python -m studio sync` primero")
+    t = ideas.complete_task(a.task_id, vid, a.note)
+    if vid and t.get("idea_id"):
+        with db.connect() as c:   # el spec recién creado no debe duplicarse como idea nueva
+            c.execute("DELETE FROM ideas WHERE video_id=? AND source='spec' AND id != ?", (vid, t["idea_id"]))
+    print(f"✓ Tarea #{a.task_id} terminada" + (f" → {vid}" if vid else ""))
+    _after_change()
+
+
+def cmd_learn(a) -> None:
+    from . import learning
+    db.init()
+    p = learning.refresh()
+    print(learning.brief(p))
+    print("\n→ analytics/PREFERENCES.md · analytics/preferences.json")
+
+
+def cmd_feedback(a) -> None:
+    from . import dashboard
+    db.init()
+    sent = {"+": 1, "-": -1, "=": 0}[a.sentiment]
+    dashboard.add_feedback({"video_id": a.video_id, "aspect": a.aspect, "sentiment": sent, "comment": a.comment})
+    print("✓ Feedback registrado")
+    _after_change()
+
+
+def cmd_backup(a) -> None:
+    from . import backup
+    db.init()
+    print(f"✓ Respaldo JSONL → {backup.export_all().relative_to(config.ROOT)}")
+    if a.zip:
+        out = Path(a.zip)
+        out.write_bytes(backup.zip_bytes())
+        print(f"✓ Exportación completa → {out}")
+
+
 def cmd_hf_status(a) -> None:
     from . import hfcli
     st = hfcli.status()
@@ -331,6 +444,24 @@ def main(argv=None) -> None:
     add("rename-check", cmd_rename_check, "lista textos con el nombre de trabajo")
     p = add("approve-voice", cmd_approve_voice, "HUMANO: aprueba una toma de voz generada (por escena)")
     p.add_argument("video_id"); p.add_argument("--take", type=int, required=True); p.add_argument("--scenes")
+    p = add("dashboard", cmd_dashboard, "abre el dashboard central (servidor local)")
+    p.add_argument("--host", default="127.0.0.1"); p.add_argument("--port", type=int, default=8787)
+    add("ideas", cmd_ideas, "lista ideas del tablero").add_argument("--status", choices=["pending", "approved", "rejected"])
+    p = add("idea-requests", cmd_idea_requests, "CLAUDE: pedidos de ideas en cola + contexto para resolverlos")
+    p.add_argument("--full", action="store_true", help="incluye la biblia completa del personaje")
+    p = add("idea-add", cmd_idea_add, "CLAUDE: da de alta ideas desde un JSON (anti-duplicados)")
+    p.add_argument("file"); p.add_argument("--request", type=int); p.add_argument("--source", default="claude-code")
+    p = add("idea-decide", cmd_idea_decide, "HUMANO: aprueba / rechaza / vuelve a pendiente una idea")
+    p.add_argument("idea_id"); p.add_argument("status", choices=["approved", "rejected", "pending"])
+    p.add_argument("--reason"); p.add_argument("--by", default="human")
+    add("tasks", cmd_tasks, "tareas de producción para Claude Code").add_argument("--status")
+    p = add("task-done", cmd_task_done, "CLAUDE: cierra una tarea (spec escrito → Vxx)")
+    p.add_argument("task_id", type=int); p.add_argument("--video"); p.add_argument("--note")
+    add("learn", cmd_learn, "recalcula preferencias aprendidas (analytics/PREFERENCES.md)")
+    p = add("feedback", cmd_feedback, "HUMANO: feedback sobre un video (voz, lipsync, ritmo…)")
+    p.add_argument("video_id"); p.add_argument("--aspect", required=True)
+    p.add_argument("--sentiment", choices=["+", "-", "="], required=True); p.add_argument("comment", nargs="?")
+    add("backup", cmd_backup, "respaldo JSONL (y zip opcional)").add_argument("--zip")
     add("hf-status", cmd_hf_status, "estado del CLI de Higgsfield: login, workspace, créditos (no gasta)")
     p = add("voice-check", cmd_voice_check, "chequea que guiones/respuestas suenen rioplatenses (voice.yaml)")
     p.add_argument("video_id", nargs="?", default="all"); p.add_argument("--text", help="chequear un texto suelto (ej. respuesta a un comentario)")

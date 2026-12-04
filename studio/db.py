@@ -1,6 +1,9 @@
 """Base SQLite: estado del pipeline, historial, generaciones (con costo), publicaciones y métricas."""
 from __future__ import annotations
 
+import os
+from pathlib import Path
+
 import json
 import sqlite3
 from contextlib import contextmanager
@@ -67,6 +70,49 @@ CREATE TABLE IF NOT EXISTS metrics (
     traffic_source TEXT, source TEXT NOT NULL DEFAULT 'manual',
     UNIQUE(video_id, platform, captured_at)
 );
+CREATE TABLE IF NOT EXISTS ideas (
+    id TEXT PRIMARY KEY,                                         -- I0001…
+    fingerprint TEXT NOT NULL UNIQUE,                            -- título normalizado (anti-duplicados)
+    title TEXT NOT NULL, description TEXT, category TEXT NOT NULL,
+    concept TEXT, hook TEXT, script TEXT,
+    duration_s REAL, engagement TEXT,                            -- bajo | medio | alto (estimado, no métrica)
+    theme TEXT, tone TEXT, format TEXT, humor_type TEXT,
+    status TEXT NOT NULL DEFAULT 'pending',                      -- pending | approved | rejected
+    source TEXT NOT NULL,                                        -- claude-code | claude-api | spec | manual
+    request_id INTEGER, video_id TEXT, lingo_json TEXT, similar_json TEXT,
+    production_status TEXT,                                      -- null | queued | in_production
+    created_at TEXT NOT NULL, decided_at TEXT, decision_reason TEXT, updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS idea_decisions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    idea_id TEXT NOT NULL, from_status TEXT, to_status TEXT NOT NULL,
+    reason TEXT, snapshot_json TEXT NOT NULL, actor TEXT NOT NULL, at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS idea_requests (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    topic TEXT, category TEXT, count INTEGER NOT NULL,
+    status TEXT NOT NULL,                                        -- queued | done | failed
+    mode TEXT NOT NULL,                                          -- claude-code | claude-api
+    result TEXT, error TEXT, created_at TEXT NOT NULL, done_at TEXT
+);
+CREATE TABLE IF NOT EXISTS production_tasks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    idea_id TEXT, video_id TEXT, kind TEXT NOT NULL,             -- write_spec | revise
+    status TEXT NOT NULL,                                        -- queued | in_progress | done | cancelled
+    instructions TEXT, note TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS video_feedback (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    video_id TEXT NOT NULL, export_path TEXT, aspect TEXT NOT NULL,
+    sentiment INTEGER NOT NULL,                                  -- 1 me gusta | 0 neutro | -1 no me gusta
+    comment TEXT, actor TEXT NOT NULL DEFAULT 'human', at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS jobs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    kind TEXT NOT NULL, video_id TEXT, command TEXT NOT NULL,
+    status TEXT NOT NULL,                                        -- running | done | failed
+    log TEXT, started_at TEXT NOT NULL, ended_at TEXT
+);
 CREATE TABLE IF NOT EXISTS experiments (
     id TEXT PRIMARY KEY, hypothesis TEXT NOT NULL, variable TEXT NOT NULL,
     variant_a TEXT, variant_b TEXT, videos_a TEXT, videos_b TEXT,
@@ -80,7 +126,8 @@ def now() -> str:
 
 
 def db_path():
-    return config.path("db")
+    # STUDIO_DB permite correr tests/pruebas end-to-end sobre una copia sin tocar la base real.
+    return Path(os.environ["STUDIO_DB"]) if os.environ.get("STUDIO_DB") else config.path("db")
 
 
 @contextmanager
@@ -100,6 +147,8 @@ def connect():
 def init() -> None:
     with connect() as c:
         c.executescript(SCHEMA)
+    from . import backup  # noqa: PLC0415  (restaura decisiones humanas si la base es nueva)
+    backup.restore_if_empty()
 
 
 def get_video(video_id: str):

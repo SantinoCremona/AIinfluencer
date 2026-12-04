@@ -1,0 +1,3 @@
+{"actor": "human", "aspect": "voz", "at": "2026-12-04T16:06:53+00:00", "comment": "Del chat 2026-12-04: el usuario pidió seguir esta línea de voz ('para que sigas una línea con el lipsync y voz')", "export_path": null, "id": 1, "sentiment": 1, "video_id": "V00"}
+{"actor": "human", "aspect": "lipsync", "at": "2026-12-04T16:06:53+00:00", "comment": "Del chat 2026-12-04: lip-sync de V00 elegido como referencia para las próximas piezas", "export_path": null, "id": 2, "sentiment": 1, "video_id": "V00"}
+{"actor": "human", "aspect": "general", "at": "2026-12-04T16:06:53+00:00", "comment": "Del chat 2026-12-04: 'sí, v0 queda así'", "export_path": null, "id": 3, "sentiment": 1, "video_id": "V00"}

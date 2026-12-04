@@ -8,7 +8,9 @@ from . import config, db, workflow
 
 
 def latest_export(pdir: Path, vid: str) -> Path | None:
-    ex = sorted((pdir / "exports").glob(f"{vid}_v*.mp4"), key=lambda p: int(p.stem.split("_v")[-1]))
+    import re  # noqa: PLC0415
+    ex = [p for p in (pdir / "exports").glob(f"{vid}_*.mp4") if re.search(r"_v\d+$", p.stem)]
+    ex.sort(key=lambda p: (p.stat().st_mtime, int(p.stem.split("_v")[-1])))   # el más reciente (incluye cortes del usuario)
     return ex[-1] if ex else None
 
 

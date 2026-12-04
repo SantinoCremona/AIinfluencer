@@ -13,6 +13,8 @@ pendiente de conexión / requiere aprobación.
 2. `character/character_rules.md` — reglas no negociables.
 3. `character/continuity.md` — hechos ya publicados (no contradecir).
 4. `analytics/LEARNINGS.md` — qué aprendimos (usar en ideación).
+5. `analytics/PREFERENCES.md` — preferencias aprendidas de las decisiones del usuario (leer SIEMPRE antes de proponer ideas;
+   tendencias, no prohibiciones).
 
 ## Reglas duras
 - **Nunca publicar** sin aprobación humana registrada (`python -m studio approve`). No hay auto-publish.
@@ -46,6 +48,12 @@ python -m studio edit V08 --qc        # montaje + QC + REVIEW.md
 python -m studio approve V08          # HUMANO
 python -m studio publish-prep V08     # paquetes de publicación manual
 ```
+
+## Dashboard (`python -m studio dashboard` → http://127.0.0.1:8787) — ver `docs/dashboard.md`
+- «resolvé los pedidos de ideas del dashboard»: `idea-requests --full` → escribir ideas (JSON) → `idea-add archivo --request N`.
+- «resolvé las tareas de producción del dashboard»: `tasks` → escribir `content/videos/Vxx_*.yaml` → `sync` → `task-done N --video Vxx`.
+- Feedback de videos del usuario: registrarlo con `feedback` y leerlo (Aprendizaje) antes de producir.
+- Decisiones del usuario tomadas en el chat: registrarlas (`idea-decide`, `approve-script`, `approve`) para que el dashboard las refleje.
 
 ## Al terminar cada sesión
 Actualizar `docs/roadmap.md` (estado), `character/continuity.md` (si se publicó algo), `analytics/LEARNINGS.md` (si hubo análisis).

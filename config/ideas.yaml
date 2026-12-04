@@ -1,0 +1,63 @@
+# Generador de ideas + aprendizaje (studio/ideas.py, studio/learning.py, dashboard).
+categories:
+  humor: Humor
+  lifestyle: Lifestyle
+  trabajo: Trabajo
+  universidad: Universidad
+  deportes: Deportes
+  moda: Moda
+  comida: Comida
+  salidas: Salidas
+  opiniones: Opiniones
+  cotidianas: Situaciones cotidianas
+  tendencias: Tendencias
+  comentarios: Respuestas a comentarios
+
+# Potencial de interacción (lo estima quien genera la idea; no es una métrica)
+engagement: [bajo, medio, alto]
+
+# Tipos de humor y tonos sugeridos (texto libre permitido; estas listas ordenan el aprendizaje)
+humor_types: [autoironia, observacional, absurdo, contraste_expectativa_realidad, humor_seco, situacional, critica_social_liviana, sin_humor]
+tones: [canchero, seco, honesto, entusiasta, resignado, picante, tierno, reflexivo]
+
+# Mapeo de los specs ya existentes (V00–V15) a categorías del tablero
+spec_category_overrides:
+  V00: humor
+  V11: trabajo
+  V12: trabajo
+  V14: comida
+  V15: salidas
+pillar_to_category:
+  humor: humor
+  lifestyle: lifestyle
+  moda: moda
+  deportes: deportes
+  opiniones: opiniones
+  experiencias: salidas
+  gastronomia: comida
+
+# Aspectos de feedback sobre videos terminados
+feedback_aspects:
+  voz: Voz
+  acento: Acento argentino
+  lipsync: Lip-sync
+  expresion: Expresión / actuación
+  ritmo: Ritmo / edición
+  duracion: Duración
+  formato: Formato
+  guion: Guion / humor
+  imagen: Imagen / consistencia de Rulo
+  subtitulos: Subtítulos
+  musica: Música / audio
+  general: General
+
+learning:
+  min_sample: 3          # decisiones mínimas en un grupo antes de hablar de "tendencia"
+  min_delta: 0.2         # diferencia mínima contra la tasa general de aprobación
+  similar_threshold: 0.55  # similitud (0–1) con una idea rechazada para avisar
+  duplicate_threshold: 0.8 # similitud con cualquier idea existente para bloquear como duplicada
+
+generation:
+  model: claude-opus-5-5   # sólo si hay credenciales de la API de Claude (ANTHROPIC_API_KEY o `ant auth login`)
+  default_count: 5
+  max_count: 10

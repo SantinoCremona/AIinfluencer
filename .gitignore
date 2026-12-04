@@ -16,3 +16,6 @@ assets/character_references/approved/*.png
 assets/character_references/candidates/*
 !assets/character_references/candidates/CANDIDATES.md
 !assets/character_references/candidates/.gitkeep
+
+# Dashboard: miniaturas regenerables
+database/cache/

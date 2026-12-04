@@ -5,7 +5,7 @@
 externa, no la infraestructura. Python + FFmpeg es la combinación más madura para edición reproducible; SQLite alcanza para
 años de este volumen; YAML/Markdown hacen que Claude y vos lean y editen todo sin herramientas.
 
-**Descartado por ahora:** colas (Celery/Redis), Postgres, cloud storage, frameworks de agentes, dashboard SPA, n8n/Zapier.
+**Descartado por ahora:** colas (Celery/Redis), Postgres, cloud storage, frameworks de agentes, n8n/Zapier. (El dashboard es una SPA sin dependencias servida por la stdlib.)
 Se agregan cuando un problema real lo pida (ver roadmap).
 
 ## Módulos (`studio/`)
@@ -25,7 +25,7 @@ Se agregan cuando un problema real lo pida (ver roadmap).
 | Publishing Engine | `review.prepare_publication()` (manual asistido) | Implementado; APIs pendientes |
 | Analytics Engine | `analytics.py` (CSV manual, reportes por grupo con n mínimo) | Implementado |
 | Feedback Engine | candidatos a aprendizaje → `analytics/LEARNINGS.md` (humano decide) | Implementado (básico) |
-| Dashboard | — | Planificado (FASE 5) |
+| Dashboard | stdlib `http.server` + SPA vanilla (`dashboard/`, `studio/dashboard.py`) | Funcionando (ver `docs/dashboard.md`) |
 | Scheduler | — | Planificado (FASE 5): tareas programadas de Claude Code / cron |
 | Budget | `budget.py` + `config/budget.yaml` | Implementado, probado |
 | Workflow | `workflow.py` + `config/workflow.yaml` (17 estados, auditoría) | Implementado, probado |

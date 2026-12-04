@@ -1,0 +1,202 @@
+{
+  "updated_at": "2026-12-04T16:07:57+00:00",
+  "decided": 2,
+  "approved": 2,
+  "rejected": 0,
+  "approval_rate": 0.75,
+  "decision_events": 2,
+  "dimensions": {
+    "category": {
+      "label": "Categoría",
+      "items": [
+        {
+          "value": "humor",
+          "label": "Humor",
+          "approved": 1,
+          "rejected": 0,
+          "n": 1,
+          "rate": 0.67,
+          "lean": "pocos datos"
+        },
+        {
+          "value": "moda",
+          "label": "Moda",
+          "approved": 1,
+          "rejected": 0,
+          "n": 1,
+          "rate": 0.67,
+          "lean": "pocos datos"
+        }
+      ]
+    },
+    "format": {
+      "label": "Formato",
+      "items": [
+        {
+          "value": "confesiones",
+          "label": "confesiones",
+          "approved": 1,
+          "rejected": 0,
+          "n": 1,
+          "rate": 0.67,
+          "lean": "pocos datos"
+        },
+        {
+          "value": "compre_esto",
+          "label": "compre_esto",
+          "approved": 1,
+          "rejected": 0,
+          "n": 1,
+          "rate": 0.67,
+          "lean": "pocos datos"
+        }
+      ]
+    },
+    "humor_type": {
+      "label": "Tipo de humor",
+      "items": []
+    },
+    "tone": {
+      "label": "Tono",
+      "items": []
+    },
+    "theme": {
+      "label": "Temática",
+      "items": [
+        {
+          "value": "quiero_dejar_de_laburar",
+          "label": "quiero_dejar_de_laburar",
+          "approved": 1,
+          "rejected": 0,
+          "n": 1,
+          "rate": 0.67,
+          "lean": "pocos datos"
+        },
+        {
+          "value": "zapatillas_vs_ahorro",
+          "label": "zapatillas_vs_ahorro",
+          "approved": 1,
+          "rejected": 0,
+          "n": 1,
+          "rate": 0.67,
+          "lean": "pocos datos"
+        }
+      ]
+    },
+    "hook_type": {
+      "label": "Tipo de hook",
+      "items": [
+        {
+          "value": "primera_persona",
+          "label": "primera_persona",
+          "approved": 1,
+          "rejected": 0,
+          "n": 1,
+          "rate": 0.67,
+          "lean": "pocos datos"
+        },
+        {
+          "value": "interpelacion",
+          "label": "interpelacion",
+          "approved": 1,
+          "rejected": 0,
+          "n": 1,
+          "rate": 0.67,
+          "lean": "pocos datos"
+        }
+      ]
+    },
+    "engagement": {
+      "label": "Potencial estimado",
+      "items": [
+        {
+          "value": "medio",
+          "label": "medio",
+          "approved": 2,
+          "rejected": 0,
+          "n": 2,
+          "rate": 0.75,
+          "lean": "pocos datos"
+        }
+      ]
+    },
+    "duration_bucket": {
+      "label": "Duración",
+      "items": [
+        {
+          "value": "16–25 s",
+          "label": "16–25 s",
+          "approved": 1,
+          "rejected": 0,
+          "n": 1,
+          "rate": 0.67,
+          "lean": "pocos datos"
+        },
+        {
+          "value": "26–40 s",
+          "label": "26–40 s",
+          "approved": 1,
+          "rejected": 0,
+          "n": 1,
+          "rate": 0.67,
+          "lean": "pocos datos"
+        }
+      ]
+    }
+  },
+  "rejection_terms": [],
+  "rejection_reasons": [],
+  "similar_to_rejected": [],
+  "video_feedback": [
+    {
+      "aspect": "voz",
+      "label": "Voz",
+      "pos": 1,
+      "neu": 0,
+      "neg": 0,
+      "comments": [
+        {
+          "video_id": "V00",
+          "sentiment": 1,
+          "comment": "Del chat 2026-12-04: el usuario pidió seguir esta línea de voz ('para que sigas una línea con el lipsync y voz')",
+          "at": "2026-12-04T16:06:53+00:00"
+        }
+      ]
+    },
+    {
+      "aspect": "lipsync",
+      "label": "Lip-sync",
+      "pos": 1,
+      "neu": 0,
+      "neg": 0,
+      "comments": [
+        {
+          "video_id": "V00",
+          "sentiment": 1,
+          "comment": "Del chat 2026-12-04: lip-sync de V00 elegido como referencia para las próximas piezas",
+          "at": "2026-12-04T16:06:53+00:00"
+        }
+      ]
+    },
+    {
+      "aspect": "general",
+      "label": "General",
+      "pos": 1,
+      "neu": 0,
+      "neg": 0,
+      "comments": [
+        {
+          "video_id": "V00",
+          "sentiment": 1,
+          "comment": "Del chat 2026-12-04: 'sí, v0 queda así'",
+          "at": "2026-12-04T16:06:53+00:00"
+        }
+      ]
+    }
+  ],
+  "metrics_rows": 0,
+  "rules": {
+    "min_sample": 3,
+    "min_delta": 0.2
+  }
+}

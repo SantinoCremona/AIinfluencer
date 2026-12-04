@@ -29,10 +29,10 @@ Leyenda: ✅ hecho · 🟡 en curso · ⏳ bloqueado (motivo) · ⬜ pendiente
 ## FASE 4 — Content engine  🟡
 - ✅ 15 videos de lanzamiento especificados con paquetes completos
 - ✅ Score de ideas y planificador semanal con reglas de mezcla
-- ⬜ Comando de ideación semanal (Claude genera 15 ideas → specs borrador) · ⬜ `content/ideas/trends.md` con fuentes
+- ✅ Generador de ideas (dashboard → API de Claude o cola para Claude Code) e ideas → tareas de producción · ⬜ `content/ideas/trends.md` con fuentes
 
 ## FASE 5 — Automation  ⬜
-- ✅ Estados y auditoría · ⬜ dashboard (HTML estático generado desde la DB → luego app si hace falta)
+- ✅ Estados y auditoría · ✅ **Dashboard central** (2026-12-04, `docs/dashboard.md`): ideas con aprobar/rechazar, producción en 10 pasos, biblioteca, feedback, aprendizaje, respaldo · probado e2e
 - ⬜ Tareas programadas: plan semanal los domingos, recordatorio de carga de métricas a las 48 h / 7 días
 
 ## FASE 6 — Publishing  🟡
@@ -42,13 +42,15 @@ Leyenda: ✅ hecho · 🟡 en curso · ⏳ bloqueado (motivo) · ⬜ pendiente
 - ✅ Esquema de métricas, import CSV, reporte por grupos con muestra mínima · ⬜ APIs de insights
 
 ## FASE 8 — Feedback loop  ⬜
-- ✅ `analytics/LEARNINGS.md` y plantilla de experimentos · ⬜ conectar pesos del score con aprendizajes validados
+- ✅ `analytics/LEARNINGS.md` y plantilla de experimentos · ✅ aprendizaje de decisiones y feedback (`analytics/PREFERENCES.md`) · ⬜ conectar pesos del score con aprendizajes validados
 
 ## FASE 9 — Scale  ⬜
 - Más frecuencia, secundarios, monetización, segundo personaje (la arquitectura ya separa personaje de pipeline:
   `character/` + `content/` serían por personaje).
 
 ## Próximos pasos inmediatos
+- **Dashboard**: correr `python -m studio dashboard` en tu máquina, decidir las 14 ideas pendientes (cada decisión entrena PREFERENCES.md)
+  y usar «Generar ideas»; los pedidos se resuelven pidiéndoselo a Claude Code.
 - **V00 (primer Reel) PRODUCIDO por el usuario** (2026-12-04): QC técnico ✓, receta en `production/projects/V00_presentacion/RECETA.md`;
   su voz + lip-sync quedan como línea aprobada (`character/data/voice_line.yaml`). ✅ aprobado (2026-12-04) · ✅ `rulo_living` = living de día · ⏳ publicación manual (no publicado).
 0. Higgsfield desde Claude Code: cargar créditos (≈80–110 para V00 con reintentos) o generar en el chat; en cada contenedor nuevo `bash scripts/hf_login.sh`. Voz de V00: grabación propia o TTS a aprobar.
