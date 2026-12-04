@@ -1,0 +1,64 @@
+id: V15
+slug: armame_el_sabado
+title: Armame el sábado
+pillar: experiencias
+format: armame
+launch_role: comentarios
+objective: Disparar comentarios con una promesa concreta (cumplimos el plan más votado → serie "El sábado que eligen ustedes").
+idea: >-
+  No tiene plan para el sábado. Da 3 opciones absurdas pero posibles y pide que voten en comentarios;
+  promete hacer la más votada y mostrarla.
+hook: "Sábado sin plan. Y no confío en mí."
+duration_target: 16
+difficulty: baja
+priority: 2
+running_joke: llega_tarde
+mood_arc: aburrimiento → idea → desafío a la audiencia
+acting: Tirado en el sillón, después se incorpora para "presentar las opciones". Texto en pantalla con opciones.
+voice_direction: Desganado → entusiasmado → desafiante con media sonrisa.
+continuity_requirements: [outfit home_tee, living de día]
+scenes:
+  - id: S1
+    duration: 4
+    location: rulo_living
+    outfit: home_tee
+    shot: tripod
+    camera_move: static
+    action: lying upside down on the sofa, legs over the backrest
+    expression: bored
+    lipsync: false
+    vo: "Sábado sin plan. [pausa] Y no confío en mí, eh."
+    emphasis: ["no confío"]
+  - id: S2
+    duration: 7
+    location: rulo_living
+    outfit: home_tee
+    shot: selfie
+    camera_move: static selfie, sitting up
+    action: sits up and looks into the camera
+    expression: suddenly inspired
+    lipsync: false
+    vo: "Eligen ustedes. Uno: clase de tango. Dos: correr diez kilómetros. Tres: asado para todos los pibes. Yo solo."
+    emphasis: [Uno, Dos, Tres]
+    on_screen_text: "1 TANGO · 2 CORRER 10K · 3 ASADO SOLO"
+  - id: S3
+    duration: 5
+    location: rulo_living
+    outfit: home_tee
+    shot: selfie
+    camera_move: static selfie, slight push-in
+    action: leans closer to the camera
+    expression: challenging half smile
+    lipsync: false
+    vo: "Lo más votado, lo hago. [pausa] Aunque salga mal. Sobre todo si sale mal."
+    emphasis: ["lo hago"]
+music: {mood: playful upbeat}
+caption: Mi sábado está en sus manos. Elijan con responsabilidad (no lo van a hacer).
+cta: Comentá 1, 2 o 3.
+hashtags:
+  instagram: [sabado, plan, finde, eligenustedes, humorargentino]
+  tiktok: [sabado, plan, finde, humorargentino]
+  youtube: [plan, shorts]
+cover: {scene: S2, text: Ustedes eligen mi sábado, description: selfie con las 3 opciones en pantalla}
+notes: COMPROMISO DE CONTENIDO — si se publica, el plan ganador debe producirse (agregar a backlog con prioridad 1).
+scores: {hook: 8, relatability: 6, retention: 7, comments: 10, shares: 6, originality: 8, character_fit: 8, ease: 9, virality: 7, followers: 8}

@@ -10,4 +10,4 @@
 > Sábado, diez de la mañana, mesa de la ventana. [pausa] Es mi terapia.  
 
 **S4 · 13–18s** — _looks into camera holding the cup_  
-> Sale cuatro mil pesos. [pausa] La terapia también es cara.  
+> ¿Si es caro? [pausa] Es un montón. Pero la terapia también, eh.  

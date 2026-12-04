@@ -73,4 +73,6 @@ def validate(spec: dict) -> list[str]:
         vo = clean_vo(s.get("vo")).lower()
         if re.search(r"\b(perro|perrito|guau|ladr|hueso|cucha)\w*", vo):
             errs.append(f"{s['id']}: el guion menciona su especie (regla de personaje)")
+    from . import lingo  # identidad rioplatense: tuteo/regionalismos ajenos son error
+    errs += lingo.errors(spec)
     return errs

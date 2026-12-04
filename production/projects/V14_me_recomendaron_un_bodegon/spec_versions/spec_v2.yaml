@@ -1,0 +1,87 @@
+id: V14
+slug: me_recomendaron_un_bodegon
+title: Me recomendaron un bodegón
+pillar: experiencias
+secondary_pillar: gastronomia
+format: probando
+launch_role: experiencia
+objective: Pilar gastronomía/experiencia sin reseñar un lugar real (bodegón genérico, ficción declarada por diseño).
+idea: >-
+  Un amigo le recomendó "el mejor bodegón". Llega escéptico. Llega una milanesa del tamaño de la mesa.
+  Él no habla, solo la mira. Remate: "pedí para llevar el resto. Comí tres días."
+hook: "Me dijeron que es el mejor bodegón de Buenos Aires."
+duration_target: 21
+difficulty: media
+priority: 3
+running_joke: null
+mood_arc: escepticismo → asombro silencioso → devoción
+acting: 'El momento clave es en silencio: mira la milanesa, mira a cámara, mira la milanesa.'
+voice_direction: Escéptico al principio; silencio total en el plato; final con respeto casi religioso.
+continuity_requirements:
+  - outfit asado (casual de juntada)
+  - el bodegón es GENÉRICO, sin nombre, sin cartel legible, sin dirección (regla: no reseñas de lugares reales sin visita real)
+scenes:
+  - id: S1
+    duration: 4
+    location: street_zona_norte
+    outfit: asado
+    shot: selfie
+    camera_move: selfie at night, warm restaurant light behind
+    action: standing outside an old restaurant door with no readable sign
+    expression: skeptical
+    lipsync: false
+    vo: "Me dijeron que es el mejor bodegón de Buenos Aires."
+    emphasis: ["mejor"]
+  - id: S2
+    duration: 4
+    location: bodegon
+    outfit: asado
+    shot: tripod
+    camera_move: static
+    action: sitting at a checkered table, a waiter seen only from the waist down puts down a gigantic milanesa that covers the plate edges
+    expression: eyebrows rise slowly
+    lipsync: false
+    vo: "Todos dicen eso, eh."
+    sfx: plate_down
+  - id: S3
+    duration: 4
+    location: bodegon
+    outfit: asado
+    shot: tripod
+    camera_move: slow push-in on his face
+    action: looks at the milanesa, then at the camera, then back at the milanesa
+    expression: silent awe
+    lipsync: false
+    vo: "[silencio]"
+  - id: S4
+    duration: 5
+    location: bodegon
+    outfit: asado
+    shot: detail
+    camera_move: slow top-down
+    action: the enormous milanesa with fries next to a soda siphon on the checkered tablecloth
+    expression: not visible
+    lipsync: false
+    vo: "Milanesa a caballo del tamaño de mi monoambiente. [pausa] ¿Qué necesidad?"
+    emphasis: ["monoambiente"]
+  - id: S5
+    duration: 4
+    location: bodegon
+    outfit: asado
+    shot: selfie
+    camera_move: static selfie, foil takeaway container next to him
+    action: holding a foil takeaway container
+    expression: respectful, satisfied
+    lipsync: false
+    vo: "Pedí para llevar. [pausa] Comí tres días."
+    emphasis: [tres días]
+music: {mood: tango-inspired lo-fi (licencia requerida)}
+caption: No voy a decir cuál es. No porque sea secreto. Porque no hay lugar para todos.
+cta: Recomiéndenme el próximo (y lo voy a probar de verdad).
+hashtags:
+  instagram: [bodegon, milanesa, buenosaires, comida, gastronomia]
+  tiktok: [bodegon, milanesa, buenosaires, comida]
+  youtube: [milanesa, comida, shorts]
+cover: {scene: S3, text: El mejor bodegón de Buenos Aires, description: mirando la milanesa gigante}
+notes: Si en el futuro hay visita/colaboración real con un bodegón, ese video se rehace con el lugar real y su permiso.
+scores: {hook: 8, relatability: 8, retention: 8, comments: 8, shares: 7, originality: 6, character_fit: 8, ease: 6, virality: 7, followers: 6}

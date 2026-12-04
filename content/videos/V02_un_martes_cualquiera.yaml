@@ -39,8 +39,8 @@ scenes:
     action: sitting behind the steering wheel in stopped highway traffic, slowly turns his head toward the camera
     expression: deadpan, resigned
     lipsync: false
-    vo: "Cuarenta minutos para hacer doce kilómetros."
-    emphasis: [doce]
+    vo: "Cuarenta minutos para doce kilómetros. Doce."
+    emphasis: ["Doce"]
     sfx: traffic_ambience
   - id: S3
     duration: 4
@@ -51,8 +51,8 @@ scenes:
     action: sitting at a white desk in front of a laptop (screen not readable), a coffee cup next to it, he nods slowly as if on a call
     expression: professional-ish, fake attention
     lipsync: false
-    vo: "Trabajo. [pausa] Bah, una reunión sobre la próxima reunión."
-    emphasis: [próxima]
+    vo: "Laburo. [pausa] Bah, una reunión para armar otra reunión."
+    emphasis: ["otra reunión"]
   - id: S4
     duration: 3
     location: office_openspace
@@ -62,8 +62,8 @@ scenes:
     action: his paw pushes a plastic container of milanesa with salad toward the camera on the desk
     expression: not visible
     lipsync: false
-    vo: "Milanesa de ayer. Mejor que la de ayer."
-    emphasis: [Mejor]
+    vo: "Milanesa de ayer. Mejor que ayer, eh."
+    emphasis: ["Mejor"]
   - id: S5
     duration: 4
     location: padel_court
@@ -73,8 +73,8 @@ scenes:
     action: hits a padel ball with a racket held firmly against his paw, ball flying, net in foreground
     expression: competitive focus
     lipsync: false
-    vo: "Pádel con los pibes. Gané. [pausa] No lo pueden comprobar."
-    emphasis: [Gané]
+    vo: "Pádel con los pibes. Gané. [pausa] No hay pruebas."
+    emphasis: ["Gané"]
     sfx: padel_hit
   - id: S6
     duration: 4
@@ -85,8 +85,8 @@ scenes:
     action: collapses face down onto the grey sofa
     expression: exhausted
     lipsync: false
-    vo: "Llego muerto. Me acuesto temprano, hoy sí."
-    emphasis: [temprano]
+    vo: "Llego muerto. Hoy me acuesto temprano, te juro."
+    emphasis: ["temprano"]
   - id: S7
     duration: 5
     location: rulo_bedroom
@@ -96,8 +96,8 @@ scenes:
     action: lying in bed in the dark, face lit only by the phone screen, wide awake, a digital clock on the nightstand shows a soft red glow
     expression: wide awake, eyes fixed on the screen
     lipsync: false
-    vo: "[más bajo] Son las dos y media. Estoy viendo cómo un señor restaura una pala."
-    emphasis: [dos y media]
+    vo: "[más bajo] Dos y media. Mirando cómo un señor restaura una pala."
+    emphasis: ["Dos y media"]
 music: {mood: mellow indie lo-fi, steady beat}
 caption: Mañana me acuesto temprano. Mañana sí.
 cta: null

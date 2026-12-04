@@ -1,0 +1,82 @@
+id: V07
+slug: outfit_oficina
+title: Outfit para la oficina sin parecer de oficina
+pillar: moda
+format: outfit
+launch_role: moda
+objective: Establecer el pilar moda con criterio propio (y opinión), no catálogo.
+idea: Explica sus reglas para ir a la oficina sin "disfrazarse de oficinista". Tres prendas, tres opiniones.
+hook: "Regla uno: camisa adentro del pantalón, ni en pedo."
+duration_target: 21
+difficulty: media
+priority: 2
+running_joke: null
+mood_arc: autoridad de moda → detalle → remate humilde
+acting: Mirada a cámara segura. Planos detalle de prendas. Postura de "yo sé".
+voice_direction: Seguro, un poco sobrador, didáctico sin ser tutorial.
+continuity_requirements: [outfit office_overshirt completo y constante]
+scenes:
+  - id: S1
+    duration: 4
+    location: rulo_bedroom
+    outfit: office_overshirt
+    shot: mirror
+    camera_move: phone in mirror, static
+    action: standing in front of the floor mirror, full outfit visible
+    expression: confident, chin up
+    lipsync: false
+    vo: "Regla uno: camisa adentro del pantalón, ni en pedo."
+    emphasis: ["ni en pedo"]
+  - id: S2
+    duration: 4
+    location: rulo_bedroom
+    outfit: office_overshirt
+    shot: detail
+    camera_move: slow tilt
+    action: close-up of the open olive overshirt over the white tee, his paw adjusts the collar
+    expression: not visible
+    lipsync: false
+    vo: "Sobrecamisa abierta. Formal, pero no tanto."
+    emphasis: ["abierta"]
+  - id: S3
+    duration: 4
+    location: rulo_bedroom
+    outfit: office_overshirt
+    shot: detail
+    camera_move: tilt down to feet
+    action: close-up of relaxed dark jeans and brown suede retro sneakers
+    expression: not visible
+    lipsync: false
+    vo: "Jean relajado, zapatilla de gamuza. Y nadie te dice nada."
+    emphasis: ["nadie"]
+  - id: S4
+    duration: 5
+    location: office_openspace
+    outfit: office_overshirt
+    shot: rear_handheld
+    camera_move: handheld tracking as he walks through the office
+    action: walking past white desks, a coworker seen from behind looks up
+    expression: confident walk
+    lipsync: false
+    vo: "Llegás, saludás... y parecés el que sabe."
+    emphasis: ["el que sabe"]
+  - id: S5
+    duration: 4
+    location: office_openspace
+    outfit: office_overshirt
+    shot: selfie
+    camera_move: static selfie at his desk
+    action: sitting at the desk, looks into camera
+    expression: deadpan
+    lipsync: false
+    vo: "No sé nada, eh. [pausa] Pero parezco."
+    emphasis: ["parezco"]
+music: {mood: confident hip-hop instrumental, light}
+caption: El outfit hace el 80% del trabajo. El otro 20% también lo hace el outfit.
+cta: ¿Cómo van ustedes a trabajar?
+hashtags:
+  instagram: [outfitdeldia, ootd, streetwear, oficina, modahombre, buenosaires]
+  tiktok: [outfit, ootd, modahombre, oficina]
+  youtube: [outfit, shorts]
+cover: {scene: S1, text: Outfit de oficina (sin parecer de oficina), description: espejo plano entero}
+scores: {hook: 8, relatability: 7, retention: 7, comments: 7, shares: 6, originality: 6, character_fit: 9, ease: 7, virality: 6, followers: 7}

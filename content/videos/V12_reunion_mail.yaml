@@ -37,8 +37,8 @@ scenes:
     action: same chair, he is now slumped slightly, chin resting on his paw
     expression: glazed
     lipsync: false
-    vo: "Minuto veinte. Alguien dijo sinergia."
-    emphasis: [sinergia]
+    vo: "Minuto veinte. Alguien dijo «sinergia». No puede ser."
+    emphasis: ["sinergia"]
     on_screen_text: "MIN 20"
   - id: S3
     duration: 4
@@ -49,8 +49,8 @@ scenes:
     action: almost fully slid down the chair, only head and curls above the table
     expression: empty
     lipsync: false
-    vo: "Minuto cuarenta y cinco. Estoy pensando en qué voy a cenar el jueves."
-    emphasis: [jueves]
+    vo: "Minuto cuarenta y cinco. Estoy pensando qué ceno el jueves."
+    emphasis: ["jueves"]
     on_screen_text: "MIN 45"
   - id: S4
     duration: 5
@@ -61,8 +61,8 @@ scenes:
     action: sits up straight, looks into the camera
     expression: deadpan revelation
     lipsync: false
-    vo: "[más bajo] Conclusión de la reunión: hay que hacer otra reunión. [pausa] Me la agendaron a mí."
-    emphasis: [otra reunión]
+    vo: "[más bajo] Conclusión: otra reunión. [pausa] Y me la agendaron a mí."
+    emphasis: ["a mí"]
     on_screen_text: "MIN 60"
 music: {mood: elevator music, quiet}
 caption: Podía ser un mail. Podía ser un audio. Podía no ser.

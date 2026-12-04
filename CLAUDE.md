@@ -17,6 +17,7 @@ pendiente de conexión / requiere aprobación.
 ## Reglas duras
 - **Nunca publicar** sin aprobación humana registrada (`python -m studio approve`). No hay auto-publish.
 - **Nunca gastar créditos** sin mostrar el plan (`python -m studio generate <ID>` = dry-run) y sin `--approve` explícito del usuario.
+- **Habla rioplatense** (porteño, voseo, ritmo de audio de WhatsApp, marcadores dosificados): reglas en `character/voice.md`, léxico en `character/data/voice.yaml`. Todo guion, caption, CTA y respuesta pasa `python -m studio voice-check` (los errores bloquean sync/prompts).
 - No cambiar identidad visual/voz/nombre sin aprobación. `character/data/identity.yaml` es la fuente de verdad visual.
 - No inventar: precios, métricas, IDs de modelos, tendencias, resultados deportivos, reseñas, colaboraciones.
 - No tratar una imagen generada como referencia oficial hasta que el usuario la apruebe (→ `assets/character_references/approved/`).

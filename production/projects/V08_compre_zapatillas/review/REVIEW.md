@@ -1,7 +1,7 @@
 # Revisión — V08 Compré estas zapatillas y no sé por qué
 
-- **Video:** `production/projects/V08_compre_zapatillas/exports/V08_v1.mp4`
-- **Portada:** `production/projects/V08_compre_zapatillas/exports/V08_v1_cover.jpg`
+- **Video:** `production/projects/V08_compre_zapatillas/exports/V08_v2.mp4`
+- **Portada:** `production/projects/V08_compre_zapatillas/exports/V08_v2_cover.jpg`
 - **Pilar / formato:** moda / compre_esto
 - **Plataformas:** Instagram Reels · TikTok · YouTube Shorts (publicación manual asistida)
 
@@ -44,7 +44,7 @@ python -m studio changes V08 --regen S3 --note "rulos deformados"   # pide regen
 
 # QC — V08 Compré estas zapatillas y no sé por qué
 
-Archivo: `production/projects/V08_compre_zapatillas/exports/V08_v1.mp4`
+Archivo: `production/projects/V08_compre_zapatillas/exports/V08_v2.mp4`
 
 ## Automático
 
@@ -53,11 +53,11 @@ Archivo: `production/projects/V08_compre_zapatillas/exports/V08_v1.mp4`
 | Resolución 1080x1920 (9:16) | ✅ | 1080x1920 |
 | Códec H.264 / yuv420p | ✅ | h264 yuv420p |
 | FPS 30 | ✅ | 30.00 |
-| Duración 10–60 s | ✅ | 28.8s |
+| Duración 10–60 s | ✅ | 27.6s |
 | Pista de audio AAC | ✅ | aac |
 | Voz real | ⚠️ | voz PLACEHOLDER (silencio) — falta generar la voz aprobada |
 | Escenas con material generado | ⚠️ | 0 video · 0 imagen · 6 animatic |
-| Hook en el primer segmento | ✅ | No debería haber comprado esto. |
+| Hook en el primer segmento | ✅ | No tendría que haber comprado esto. |
 | Spec válido (reglas de personaje/continuidad) | ✅ | ok |
 
 ## Humano (marcar antes de pedir aprobación)

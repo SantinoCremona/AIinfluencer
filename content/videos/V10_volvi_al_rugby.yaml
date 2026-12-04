@@ -47,8 +47,8 @@ scenes:
     action: lying flat on his back on the grass, chest heaving
     expression: exhausted, eyes closed
     lipsync: false
-    vo: "[sin aire] Como si nada no. Como si algo. Como si todo."
-    emphasis: [todo]
+    vo: "[sin aire] No puede ser. Como si nada no... como si todo."
+    emphasis: ["todo"]
   - id: S4
     duration: 5
     location: rugby_field
@@ -58,8 +58,8 @@ scenes:
     action: sitting on the small grandstand at sunset, muddy, looking at the empty field
     expression: tender nostalgia
     lipsync: false
-    vo: "[sincero] Pero no sé... este club tiene algo."
-    emphasis: [algo]
+    vo: "[sincero] Pero no sé... este club tiene algo, viste."
+    emphasis: ["algo"]
   - id: S5
     duration: 4
     location: rugby_field
@@ -69,8 +69,8 @@ scenes:
     action: looks into camera, mud on his face fur
     expression: tired but happy
     lipsync: false
-    vo: "El jueves vuelvo. [pausa] Si me puedo levantar."
-    emphasis: [jueves]
+    vo: "El jueves vuelvo. [pausa] Si me puedo levantar, obvio."
+    emphasis: ["jueves"]
 music: {mood: warm indie rock, builds softly}
 caption: Dos años sin jugar. El cuerpo se acordó de los dos años.
 cta: ¿Vuelvo el jueves? Sean honestos.

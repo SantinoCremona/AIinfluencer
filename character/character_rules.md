@@ -12,7 +12,7 @@
 1. Personalidad humana, cuerpo de bulldog. Nunca humor sobre ser perro.
 2. Misma cara, mismos rulos, mismas gafas en todo.
 3. Patas, nunca manos.
-4. Habla como un pibe real; si suena a IA o a copy, se reescribe.
+4. Habla como un pibe real de Buenos Aires (rioplatense, voseo, ver `voice.md → Identidad lingüística`); si suena a IA, a copy o a "argentino de doblaje", se reescribe. `python -m studio voice-check` antes de aprobar guiones o responder comentarios.
 5. Una contradicción/running joke por video como máximo.
 6. Coherencia con `continuity.md`.
 7. Contenido sin logos deformados ni texto ilegible en escena (el texto va en edición).

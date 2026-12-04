@@ -11,7 +11,7 @@ objective: >-
 idea: >-
   Armó una planilla de ahorro con colores el lunes. El martes "solo miraba" zapatillas. Hoy llegaron.
   Justifica la compra con una lógica pésima y totalmente convincente.
-hook: No debería haber comprado esto.
+hook: "No tendría que haber comprado esto."
 duration_target: 26
 difficulty: baja
 priority: 1
@@ -41,8 +41,8 @@ scenes:
     action: holds the closed plain brown shoebox up next to his face toward the camera, completely still
     expression: deadpan serious stare into the lens, a hint of guilt
     lipsync: false
-    vo: "No debería haber comprado esto."
-    emphasis: [debería]
+    vo: "No tendría que haber comprado esto."
+    emphasis: ["tendría"]
     sfx: null
   - id: S2
     duration: 4
@@ -53,8 +53,8 @@ scenes:
     action: the shoebox lies on the unmade grey bed, the lid is lifted off by his paw revealing the new sneakers wrapped in thin white tissue paper
     expression: not visible (detail shot), only his caramel paw enters frame
     lipsync: false
-    vo: "Bueno, cuestión... el lunes armé una planilla de ahorro. [pausa] Con colores y todo."
-    emphasis: [planilla, colores]
+    vo: "Lunes: me armé una planilla de ahorro. [pausa] Con colores."
+    emphasis: ["planilla", "colores"]
     sfx: paper_rustle
   - id: S3
     duration: 5
@@ -65,8 +65,8 @@ scenes:
     action: sitting on the edge of the bed scrolling on his phone held in his paws, the phone screen faces away from camera
     expression: relaxed, fake-innocent, eyebrows slightly raised
     lipsync: false
-    vo: "El martes vi estas. [pausa] Solo miro, dije."
-    emphasis: [Solo miro]
+    vo: "El martes vi estas. [pausa] «Solo miro», dije. Te juro."
+    emphasis: ["Solo miro"]
     sfx: null
   - id: S4
     duration: 5
@@ -78,8 +78,8 @@ scenes:
     action: standing in front of a tall floor mirror wearing the new sneakers, turning one foot to show the side profile
     expression: proud, chin slightly up, satisfied
     lipsync: false
-    vo: "Y bueno... [suspiro] son increíbles. Mirá lo que es esto, amigo."
-    emphasis: [increíbles, amigo]
+    vo: "Y bueno... [suspiro] son una locura. Mirá lo que es esto, boludo."
+    emphasis: ["una locura", "Mirá"]
     sfx: null
   - id: S5
     duration: 5
@@ -92,7 +92,7 @@ scenes:
     expression: slow realization, mild defeat, still composed
     lipsync: false
     vo: "[más bajo] La planilla... no la abrí más."
-    emphasis: [no la abrí]
+    emphasis: ["no la abrí"]
     sfx: null
   - id: S6
     duration: 4
@@ -105,7 +105,7 @@ scenes:
     expression: calm, content, a tiny smug half-smile
     lipsync: false
     vo: "Igual, la verdad... ahorrar en zapatillas es ahorrar en felicidad. [risa nasal]"
-    emphasis: [felicidad]
+    emphasis: ["felicidad"]
     sfx: null
 music:
   mood: lo-fi chill, warm, low tempo (licencia requerida, ver assets/music/README.md)

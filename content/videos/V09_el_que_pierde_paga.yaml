@@ -27,8 +27,8 @@ scenes:
     action: standing on the court before the match holding the padel racket against his chest
     expression: very confident, pumped
     lipsync: false
-    vo: "[manija] Hoy pagan ellos. Hoy pagan ellos, amigo."
-    emphasis: [pagan ellos]
+    vo: "[manija] Hoy pagan ellos. Hoy pagan ellos, hermano."
+    emphasis: ["pagan ellos"]
   - id: S2
     duration: 3
     location: padel_court
@@ -59,8 +59,8 @@ scenes:
     action: sitting on the bench next to the court with a towel around his neck, holding the racket up and inspecting it with suspicion
     expression: low simmering indignation
     lipsync: false
-    vo: "[lento, más bajo] Pagué yo. [pausa] Igual, miren esta pala. ¿Ven algo raro? Yo sí."
-    emphasis: [Pagué yo, pala]
+    vo: "[lento, más bajo] Pagué yo. [pausa] Igual, mirá esta pala. ¿Ves algo raro? Yo sí."
+    emphasis: ["Pagué yo", "pala"]
   - id: S5
     duration: 4
     location: padel_court

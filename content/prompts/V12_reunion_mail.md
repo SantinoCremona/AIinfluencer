@@ -1,6 +1,6 @@
 # V12 — Una reunión que podía ser un mail
 
-> Generado por `python -m studio prompts V12` desde `content/videos/V12_reunion_mail.yaml`. No editar a mano: editar el spec y regenerar. Personaje: **Rulo** (nombre de trabajo). Variante visual en uso: **A** (draft).
+> Generado por `python -m studio prompts V12` desde `content/videos/V12_reunion_mail.yaml`. No editar a mano: editar el spec y regenerar. Personaje: **Rulo** (nombre de trabajo). Variante visual en uso: **A** (approved).
 
 | Campo | Valor |
 |---|---|
@@ -24,15 +24,15 @@
 > Texto en pantalla: **MIN 1**  
 
 **S2 · 4–8s** — _same chair, he is now slumped slightly, chin resting on his paw_  
-> Minuto veinte. Alguien dijo sinergia.  
+> Minuto veinte. Alguien dijo «sinergia». No puede ser.  
 > Texto en pantalla: **MIN 20**  
 
 **S3 · 8–12s** — _almost fully slid down the chair, only head and curls above the table_  
-> Minuto cuarenta y cinco. Estoy pensando en qué voy a cenar el jueves.  
+> Minuto cuarenta y cinco. Estoy pensando qué ceno el jueves.  
 > Texto en pantalla: **MIN 45**  
 
 **S4 · 12–17s** — _sits up straight, looks into the camera_  
-> [más bajo] Conclusión de la reunión: hay que hacer otra reunión. [pausa] Me la agendaron a mí.  
+> [más bajo] Conclusión: otra reunión. [pausa] Y me la agendaron a mí.  
 > Texto en pantalla: **MIN 60**  
 
 ## 10–11. Escenas y storyboard
@@ -46,13 +46,13 @@
 
 ## 12. Prompts Higgsfield por escena
 
-Flujo por escena: **(a)** keyframe con `higgsfield-ai/soul/v2/standard` + imagen de referencia maestra (cuando esté aprobada) → **(b)** image-to-video con `MODELO DE VIDEO A DEFINIR` usando el prompt de movimiento. IDs de modelo sin verificar: ver `docs/integrations.md`.
+Flujo por escena: **(a)** keyframe con `nano_banana_pro` + imagen de referencia maestra (cuando esté aprobada) → **(b)** image-to-video con `grok_video_v15_lite` usando el prompt de movimiento. IDs de modelo sin verificar: ver `docs/integrations.md`.
 
 ### S1 (4s · Fijo (trípode))
 
 **Imagen (keyframe):**
 ```
-vertical 9:16 smartphone on a small tripod, locked-off static framing, 26mm equivalent. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are one shade darker than his fur and blend seamlessly into the skin with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized heather grey crewneck sweater over a white t-shirt collar, loose beige chino trousers, clean white leather low-top sneakers with no logos. Action: sitting upright at the meeting table with a notebook and coffee, attentive. Expression: engaged, professional. Location: a small glass-walled meeting room with a long white table, a wall screen showing a blurry abstract slide, chairs, water glasses. Lighting: flat cool fluorescent light. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
+vertical 9:16 smartphone on a small tripod, locked-off static framing, 26mm equivalent. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are a rich dark chocolate brown, clearly darker than his caramel fur, and grow naturally from the scalp with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized heather grey heavyweight hoodie, loose beige carpenter pants, worn white canvas skate shoes with no logos. Action: sitting upright at the meeting table with a notebook and coffee, attentive. Expression: engaged, professional. Location: a small glass-walled meeting room with a long white table, a wall screen showing a blurry abstract slide, chairs, water glasses. Lighting: flat cool fluorescent light. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
 ```
 **Movimiento (image-to-video):**
 ```
@@ -67,7 +67,7 @@ human hands, human fingers, human arms, human skin, human face, cartoon, 3D rend
 
 **Imagen (keyframe):**
 ```
-vertical 9:16 smartphone on a small tripod, locked-off static framing, 26mm equivalent. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are one shade darker than his fur and blend seamlessly into the skin with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized heather grey crewneck sweater over a white t-shirt collar, loose beige chino trousers, clean white leather low-top sneakers with no logos. Action: same chair, he is now slumped slightly, chin resting on his paw. Expression: glazed. Location: a small glass-walled meeting room with a long white table, a wall screen showing a blurry abstract slide, chairs, water glasses. Lighting: flat cool fluorescent light. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses; exactly the same outfit as the previous shot; same location and same lighting as the previous shot. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
+vertical 9:16 smartphone on a small tripod, locked-off static framing, 26mm equivalent. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are a rich dark chocolate brown, clearly darker than his caramel fur, and grow naturally from the scalp with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized heather grey heavyweight hoodie, loose beige carpenter pants, worn white canvas skate shoes with no logos. Action: same chair, he is now slumped slightly, chin resting on his paw. Expression: glazed. Location: a small glass-walled meeting room with a long white table, a wall screen showing a blurry abstract slide, chairs, water glasses. Lighting: flat cool fluorescent light. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses; exactly the same outfit as the previous shot; same location and same lighting as the previous shot. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
 ```
 **Movimiento (image-to-video):**
 ```
@@ -82,7 +82,7 @@ human hands, human fingers, human arms, human skin, human face, cartoon, 3D rend
 
 **Imagen (keyframe):**
 ```
-vertical 9:16 smartphone on a small tripod, locked-off static framing, 26mm equivalent. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are one shade darker than his fur and blend seamlessly into the skin with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized heather grey crewneck sweater over a white t-shirt collar, loose beige chino trousers, clean white leather low-top sneakers with no logos. Action: almost fully slid down the chair, only head and curls above the table. Expression: empty. Location: a small glass-walled meeting room with a long white table, a wall screen showing a blurry abstract slide, chairs, water glasses. Lighting: flat cool fluorescent light. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses; exactly the same outfit as the previous shot; same location and same lighting as the previous shot. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
+vertical 9:16 smartphone on a small tripod, locked-off static framing, 26mm equivalent. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are a rich dark chocolate brown, clearly darker than his caramel fur, and grow naturally from the scalp with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized heather grey heavyweight hoodie, loose beige carpenter pants, worn white canvas skate shoes with no logos. Action: almost fully slid down the chair, only head and curls above the table. Expression: empty. Location: a small glass-walled meeting room with a long white table, a wall screen showing a blurry abstract slide, chairs, water glasses. Lighting: flat cool fluorescent light. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses; exactly the same outfit as the previous shot; same location and same lighting as the previous shot. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
 ```
 **Movimiento (image-to-video):**
 ```
@@ -97,7 +97,7 @@ human hands, human fingers, human arms, human skin, human face, cartoon, 3D rend
 
 **Imagen (keyframe):**
 ```
-vertical 9:16 front-facing smartphone selfie at arm's length, wide front-camera look with slight edge distortion, eye level; the phone itself is not visible and his paw holding it is out of frame. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are one shade darker than his fur and blend seamlessly into the skin with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized heather grey crewneck sweater over a white t-shirt collar, loose beige chino trousers, clean white leather low-top sneakers with no logos. Action: sits up straight, looks into the camera. Expression: deadpan revelation. Location: a small glass-walled meeting room with a long white table, a wall screen showing a blurry abstract slide, chairs, water glasses. Lighting: flat cool fluorescent light. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses; exactly the same outfit as the previous shot; same location and same lighting as the previous shot. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
+vertical 9:16 front-facing smartphone selfie at arm's length, wide front-camera look with slight edge distortion, eye level; the phone itself is not visible and his paw holding it is out of frame. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are a rich dark chocolate brown, clearly darker than his caramel fur, and grow naturally from the scalp with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized heather grey heavyweight hoodie, loose beige carpenter pants, worn white canvas skate shoes with no logos. Action: sits up straight, looks into the camera. Expression: deadpan revelation. Location: a small glass-walled meeting room with a long white table, a wall screen showing a blurry abstract slide, chairs, water glasses. Lighting: flat cool fluorescent light. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses; exactly the same outfit as the previous shot; same location and same lighting as the previous shot. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
 ```
 **Movimiento (image-to-video):**
 ```
@@ -121,17 +121,17 @@ DIRECCIÓN DE ESTE VIDEO: Narración tipo bitácora ("minuto uno... minuto veint
 
 LÍNEAS:
 [S1] Minuto uno de la reunión. Buena onda, cuaderno, café.
-[S2] Minuto veinte. Alguien dijo sinergia.
-[S3] Minuto cuarenta y cinco. Estoy pensando en qué voy a cenar el jueves.
-[S4] [más bajo] Conclusión de la reunión: hay que hacer otra reunión. [pausa] Me la agendaron a mí.
+[S2] Minuto veinte. Alguien dijo «sinergia». No puede ser.
+[S3] Minuto cuarenta y cinco. Estoy pensando qué ceno el jueves.
+[S4] [más bajo] Conclusión: otra reunión. [pausa] Y me la agendaron a mí.
 ```
 
 ## 14. Subtítulos (preview de chunks; timing final sale de la voz real)
 
 - **S1:** **Minuto** **uno** de la / reunión. Buena onda, / cuaderno, café.
-- **S2:** Minuto veinte. / Alguien dijo **sinergia.**
-- **S3:** Minuto cuarenta y cinco. / Estoy pensando en qué / voy a cenar el **jueves.**
-- **S4:** Conclusión de la reunión: / hay que hacer **otra** / **reunión.** Me la agendaron / a mí.
+- **S2:** Minuto veinte. / Alguien dijo **«sinergia».** / No puede ser.
+- **S3:** Minuto cuarenta y cinco. / Estoy pensando qué ceno / el **jueves.**
+- **S4:** Conclusión: otra reunión. / Y me la agendaron / **a** **mí.**
 
 ## 15. Caption
 

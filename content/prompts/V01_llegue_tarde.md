@@ -1,6 +1,6 @@
 # V01 — Llegué tarde (otra vez)
 
-> Generado por `python -m studio prompts V01` desde `content/videos/V01_llegue_tarde.yaml`. No editar a mano: editar el spec y regenerar. Personaje: **Rulo** (nombre de trabajo). Variante visual en uso: **A** (draft).
+> Generado por `python -m studio prompts V01` desde `content/videos/V01_llegue_tarde.yaml`. No editar a mano: editar el spec y regenerar. Personaje: **Rulo** (nombre de trabajo). Variante visual en uso: **A** (approved).
 
 | Campo | Valor |
 |---|---|
@@ -20,19 +20,19 @@
 ## 6. Guion completo
 
 **S1 · 0–3s** — _sitting relaxed on the sofa, holding a mate gourd against his chest_  
-> Yo organicé este asado.  
+> Yo organicé este asado. Yo.  
 
 **S2 · 3–7s** — _standing in front of the clothes-covered chair holding up two t-shirts, comparing them slowly, a phone vibrates on the bed_  
-> Me escriben: ¿dónde estás? [pausa] Ya llego, pongo.  
+> Me escriben: «¿Dónde estás, flaco?» [pausa] «Ya llego», pongo.  
 
 **S3 · 7–11s** — _his paw slowly sets a thin silver chain on the bed next to two folded t-shirts, the phone keeps vibrating_  
-> Seguía eligiendo remera.  
+> Estaba eligiendo remera, obvio. Iba por la cuarta.  
 
 **S4 · 11–16s** — _walking unhurried with a bag of ice under one arm_  
-> Llegué y estaban todos en el postre.  
+> Llego y estaban todos en el postre. [pausa] Una falta de respeto.  
 
 **S5 · 16–21s** — _stops at the gate, faces camera_  
-> [lento] Pero traje hielo. [pausa] Sin mí no hay hielo.  
+> [lento] Pero traje hielo, eh. [pausa] Sin mí no hay hielo.  
 
 ## 10–11. Escenas y storyboard
 
@@ -46,13 +46,13 @@
 
 ## 12. Prompts Higgsfield por escena
 
-Flujo por escena: **(a)** keyframe con `higgsfield-ai/soul/v2/standard` + imagen de referencia maestra (cuando esté aprobada) → **(b)** image-to-video con `MODELO DE VIDEO A DEFINIR` usando el prompt de movimiento. IDs de modelo sin verificar: ver `docs/integrations.md`.
+Flujo por escena: **(a)** keyframe con `nano_banana_pro` + imagen de referencia maestra (cuando esté aprobada) → **(b)** image-to-video con `grok_video_v15_lite` usando el prompt de movimiento. IDs de modelo sin verificar: ver `docs/integrations.md`.
 
 ### S1 (3s · Selfie (cámara frontal))
 
 **Imagen (keyframe):**
 ```
-vertical 9:16 front-facing smartphone selfie at arm's length, wide front-camera look with slight edge distortion, eye level; the phone itself is not visible and his paw holding it is out of frame. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are one shade darker than his fur and blend seamlessly into the skin with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing a faded oversized burgundy hoodie, grey cotton sweatpants, plain black slide sandals. Action: sitting relaxed on the sofa, holding a mate gourd against his chest. Expression: proud, relaxed, organizer energy. Location: a compact modern apartment living room with an open small kitchen, a worn grey fabric sofa, a TV on a low wooden stand, a mate gourd on the counter, a plant by the balcony door. Lighting: warm evening lamp light mixed with TV glow. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
+vertical 9:16 front-facing smartphone selfie at arm's length, wide front-camera look with slight edge distortion, eye level; the phone itself is not visible and his paw holding it is out of frame. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are a rich dark chocolate brown, clearly darker than his caramel fur, and grow naturally from the scalp with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing a faded oversized burgundy hoodie, grey cotton sweatpants, plain black slide sandals. Action: sitting relaxed on the sofa, holding a mate gourd against his chest. Expression: proud, relaxed, organizer energy. Location: a compact modern apartment living room with an open small kitchen, a worn grey fabric sofa, a TV on a low wooden stand, a mate gourd on the counter, a plant by the balcony door. Lighting: warm evening lamp light mixed with TV glow. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
 ```
 **Movimiento (image-to-video):**
 ```
@@ -67,7 +67,7 @@ human hands, human fingers, human arms, human skin, human face, cartoon, 3D rend
 
 **Imagen (keyframe):**
 ```
-vertical 9:16 smartphone on a small tripod, locked-off static framing, 26mm equivalent. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are one shade darker than his fur and blend seamlessly into the skin with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing a faded oversized burgundy hoodie, grey cotton sweatpants, plain black slide sandals. Action: standing in front of the clothes-covered chair holding up two t-shirts, comparing them slowly, a phone vibrates on the bed. Expression: calm concentration, zero rush. Location: a small lived-in rental bedroom in Buenos Aires, unmade bed with grey linen sheets, a wooden chair covered in clothes, sneaker boxes stacked against the wall, a window with white blinds, warm practical lamp. Lighting: soft morning daylight through white blinds. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses; exactly the same outfit as the previous shot. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
+vertical 9:16 smartphone on a small tripod, locked-off static framing, 26mm equivalent. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are a rich dark chocolate brown, clearly darker than his caramel fur, and grow naturally from the scalp with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing a faded oversized burgundy hoodie, grey cotton sweatpants, plain black slide sandals. Action: standing in front of the clothes-covered chair holding up two t-shirts, comparing them slowly, a phone vibrates on the bed. Expression: calm concentration, zero rush. Location: a small lived-in rental bedroom in Buenos Aires, unmade bed with grey linen sheets, a wooden chair covered in clothes, sneaker boxes stacked against the wall, a window with white blinds, warm practical lamp. Lighting: soft morning daylight through white blinds. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses; exactly the same outfit as the previous shot. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
 ```
 **Movimiento (image-to-video):**
 ```
@@ -97,7 +97,7 @@ human hands, human fingers, human arms, human skin, human face, cartoon, 3D rend
 
 **Imagen (keyframe):**
 ```
-vertical 9:16 smartphone rear-camera footage handheld by a friend, 26mm equivalent, natural micro-shake. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are one shade darker than his fur and blend seamlessly into the skin with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized vintage navy t-shirt, loose khaki cargo shorts, plain black slide sandals. Action: walking unhurried with a bag of ice under one arm. Expression: calm, unbothered. Location: a tree-lined residential sidewalk in Buenos Aires northern suburbs, low houses with gates, tipas and jacaranda trees, parked cars, uneven tiles. Lighting: dappled afternoon sunlight. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
+vertical 9:16 smartphone rear-camera footage handheld by a friend, 26mm equivalent, natural micro-shake. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are a rich dark chocolate brown, clearly darker than his caramel fur, and grow naturally from the scalp with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized vintage navy t-shirt, loose khaki cargo shorts, plain black slide sandals. Action: walking unhurried with a bag of ice under one arm. Expression: calm, unbothered. Location: a tree-lined residential sidewalk in Buenos Aires northern suburbs, low houses with gates, tipas and jacaranda trees, parked cars, uneven tiles. Lighting: dappled afternoon sunlight. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
 ```
 **Movimiento (image-to-video):**
 ```
@@ -112,7 +112,7 @@ human hands, human fingers, human arms, human skin, human face, cartoon, 3D rend
 
 **Imagen (keyframe):**
 ```
-vertical 9:16 front-facing smartphone selfie at arm's length, wide front-camera look with slight edge distortion, eye level; the phone itself is not visible and his paw holding it is out of frame. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are one shade darker than his fur and blend seamlessly into the skin with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized vintage navy t-shirt, loose khaki cargo shorts, plain black slide sandals. Action: stops at the gate, faces camera. Expression: completely dignified, deadpan. Location: a tree-lined residential sidewalk in Buenos Aires northern suburbs, low houses with gates, tipas and jacaranda trees, parked cars, uneven tiles. Lighting: dappled afternoon sunlight. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses; exactly the same outfit as the previous shot; same location and same lighting as the previous shot. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
+vertical 9:16 front-facing smartphone selfie at arm's length, wide front-camera look with slight edge distortion, eye level; the phone itself is not visible and his paw holding it is out of frame. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are a rich dark chocolate brown, clearly darker than his caramel fur, and grow naturally from the scalp with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized vintage navy t-shirt, loose khaki cargo shorts, plain black slide sandals. Action: stops at the gate, faces camera. Expression: completely dignified, deadpan. Location: a tree-lined residential sidewalk in Buenos Aires northern suburbs, low houses with gates, tipas and jacaranda trees, parked cars, uneven tiles. Lighting: dappled afternoon sunlight. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses; exactly the same outfit as the previous shot; same location and same lighting as the previous shot. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
 ```
 **Movimiento (image-to-video):**
 ```
@@ -135,20 +135,20 @@ Consistency is essential: the same recognizable voice, pitch, accent, timbre and
 DIRECCIÓN DE ESTE VIDEO: Relajado, sobrador. La excusa final dicha con total convicción y cero culpa.
 
 LÍNEAS:
-[S1] Yo organicé este asado.
-[S2] Me escriben: ¿dónde estás? [pausa] Ya llego, pongo.
-[S3] Seguía eligiendo remera.
-[S4] Llegué y estaban todos en el postre.
-[S5] [lento] Pero traje hielo. [pausa] Sin mí no hay hielo.
+[S1] Yo organicé este asado. Yo.
+[S2] Me escriben: «¿Dónde estás, flaco?» [pausa] «Ya llego», pongo.
+[S3] Estaba eligiendo remera, obvio. Iba por la cuarta.
+[S4] Llego y estaban todos en el postre. [pausa] Una falta de respeto.
+[S5] [lento] Pero traje hielo, eh. [pausa] Sin mí no hay hielo.
 ```
 
 ## 14. Subtítulos (preview de chunks; timing final sale de la voz real)
 
-- **S1:** Yo **organicé** este asado.
-- **S2:** Me escriben: / ¿dónde estás? / **Ya** **llego,** pongo.
-- **S3:** Seguía eligiendo **remera.**
-- **S4:** Llegué y estaban todos / en el **postre.**
-- **S5:** Pero traje **hielo.** / Sin mí no hay **hielo.**
+- **S1:** Yo **organicé** este asado. Yo.
+- **S2:** Me escriben: / «¿Dónde estás, / flaco?» **«Ya** **llego»,** pongo.
+- **S3:** Estaba eligiendo remera, / obvio. Iba por la **cuarta.**
+- **S4:** Llego y estaban todos / en el postre. / Una **falta** **de** **respeto.**
+- **S5:** Pero traje **hielo,** / eh. Sin mí no / hay **hielo.**
 
 ## 15. Caption
 

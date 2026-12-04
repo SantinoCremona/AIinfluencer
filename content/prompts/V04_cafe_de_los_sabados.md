@@ -1,6 +1,6 @@
 # V04 — Mi café de los sábados
 
-> Generado por `python -m studio prompts V04` desde `content/videos/V04_cafe_de_los_sabados.yaml`. No editar a mano: editar el spec y regenerar. Personaje: **Rulo** (nombre de trabajo). Variante visual en uso: **A** (draft).
+> Generado por `python -m studio prompts V04` desde `content/videos/V04_cafe_de_los_sabados.yaml`. No editar a mano: editar el spec y regenerar. Personaje: **Rulo** (nombre de trabajo). Variante visual en uso: **A** (approved).
 
 | Campo | Valor |
 |---|---|
@@ -29,7 +29,7 @@
 > Sábado, diez de la mañana, mesa de la ventana. [pausa] Es mi terapia.  
 
 **S4 · 13–18s** — _looks into camera holding the cup_  
-> Sale cuatro mil pesos. [pausa] La terapia también es cara.  
+> ¿Si es caro? [pausa] Es un montón. Pero la terapia también, eh.  
 
 ## 10–11. Escenas y storyboard
 
@@ -42,7 +42,7 @@
 
 ## 12. Prompts Higgsfield por escena
 
-Flujo por escena: **(a)** keyframe con `higgsfield-ai/soul/v2/standard` + imagen de referencia maestra (cuando esté aprobada) → **(b)** image-to-video con `MODELO DE VIDEO A DEFINIR` usando el prompt de movimiento. IDs de modelo sin verificar: ver `docs/integrations.md`.
+Flujo por escena: **(a)** keyframe con `nano_banana_pro` + imagen de referencia maestra (cuando esté aprobada) → **(b)** image-to-video con `grok_video_v15_lite` usando el prompt de movimiento. IDs de modelo sin verificar: ver `docs/integrations.md`.
 
 ### S1 (4s · Cámara trasera en mano)
 
@@ -78,7 +78,7 @@ human hands, human fingers, human arms, human skin, human face, cartoon, 3D rend
 
 **Imagen (keyframe):**
 ```
-vertical 9:16 smartphone on a small tripod, locked-off static framing, 26mm equivalent. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are one shade darker than his fur and blend seamlessly into the skin with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized cream knit cardigan open over a plain brown t-shirt, baggy light-wash jeans, retro beige suede sneakers with no logos, a thin silver chain. Action: sitting by the window, holding the cup close to his muzzle, looking out the window. Expression: serene, content. Location: a small specialty coffee shop with light wood tables, a big window, exposed brick, ceramic cups, a pastry counter out of focus, no visible brand names. Lighting: soft natural window light. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses; exactly the same outfit as the previous shot; same location and same lighting as the previous shot. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
+vertical 9:16 smartphone on a small tripod, locked-off static framing, 26mm equivalent. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are a rich dark chocolate brown, clearly darker than his caramel fur, and grow naturally from the scalp with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized faded cream t-shirt with a small abstract sun-and-wave graphic and no text, baggy light-wash skate jeans, beige suede skate shoes with no logos, a thin silver chain. Action: sitting by the window, holding the cup close to his muzzle, looking out the window. Expression: serene, content. Location: a small specialty coffee shop with light wood tables, a big window, exposed brick, ceramic cups, a pastry counter out of focus, no visible brand names. Lighting: soft natural window light. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses; exactly the same outfit as the previous shot; same location and same lighting as the previous shot. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
 ```
 **Movimiento (image-to-video):**
 ```
@@ -93,7 +93,7 @@ human hands, human fingers, human arms, human skin, human face, cartoon, 3D rend
 
 **Imagen (keyframe):**
 ```
-vertical 9:16 front-facing smartphone selfie at arm's length, wide front-camera look with slight edge distortion, eye level; the phone itself is not visible and his paw holding it is out of frame. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are one shade darker than his fur and blend seamlessly into the skin with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized cream knit cardigan open over a plain brown t-shirt, baggy light-wash jeans, retro beige suede sneakers with no logos, a thin silver chain. Action: looks into camera holding the cup. Expression: deadpan. Location: a small specialty coffee shop with light wood tables, a big window, exposed brick, ceramic cups, a pastry counter out of focus, no visible brand names. Lighting: soft natural window light. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses; exactly the same outfit as the previous shot; same location and same lighting as the previous shot. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
+vertical 9:16 front-facing smartphone selfie at arm's length, wide front-camera look with slight edge distortion, eye level; the phone itself is not visible and his paw holding it is out of frame. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are a rich dark chocolate brown, clearly darker than his caramel fur, and grow naturally from the scalp with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized faded cream t-shirt with a small abstract sun-and-wave graphic and no text, baggy light-wash skate jeans, beige suede skate shoes with no logos, a thin silver chain. Action: looks into camera holding the cup. Expression: deadpan. Location: a small specialty coffee shop with light wood tables, a big window, exposed brick, ceramic cups, a pastry counter out of focus, no visible brand names. Lighting: soft natural window light. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses; exactly the same outfit as the previous shot; same location and same lighting as the previous shot. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
 ```
 **Movimiento (image-to-video):**
 ```
@@ -119,7 +119,7 @@ LÍNEAS:
 [S1] Esto es lo único que no abandoné nunca.
 [S2] Ni el gimnasio, ni la guitarra, ni la cerámica.
 [S3] Sábado, diez de la mañana, mesa de la ventana. [pausa] Es mi terapia.
-[S4] Sale cuatro mil pesos. [pausa] La terapia también es cara.
+[S4] ¿Si es caro? [pausa] Es un montón. Pero la terapia también, eh.
 ```
 
 ## 14. Subtítulos (preview de chunks; timing final sale de la voz real)
@@ -127,7 +127,7 @@ LÍNEAS:
 - **S1:** Esto es lo único / que no abandoné **nunca.**
 - **S2:** Ni el gimnasio, / ni la guitarra, / ni la **cerámica.**
 - **S3:** Sábado, diez de la / mañana, mesa de la / ventana. Es mi **terapia.**
-- **S4:** Sale cuatro mil pesos. / La terapia también es **cara.**
+- **S4:** ¿Si es caro? / Es un montón. / Pero la terapia **también,** eh.
 
 ## 15. Caption
 

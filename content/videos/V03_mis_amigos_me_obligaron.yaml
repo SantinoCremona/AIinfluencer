@@ -8,7 +8,7 @@ objective: Explicar por qué existe la cuenta sin "presentarse"; humanizar el in
 idea: >-
   Los amigos le dicen que "tiene que hacer contenido". Lo intenta: foto del café (se enfría), toma de paisaje
   (pasa un colectivo), selfie (se ríe). Concluye que va a mostrar lo que hace y listo.
-hook: Mis amigos dicen que tengo que hacer contenido.
+hook: "Los pibes dicen que tengo que hacer contenido."
 duration_target: 19
 difficulty: media
 priority: 2
@@ -28,8 +28,8 @@ scenes:
     action: sitting at a wooden table by the window, a cortado in front of him
     expression: skeptical deadpan
     lipsync: false
-    vo: "Mis amigos dicen que tengo que hacer contenido. [pausa] Que tengo cara de contenido."
-    emphasis: [contenido]
+    vo: "Los pibes dicen que haga contenido. Que tengo cara de contenido."
+    emphasis: ["contenido"]
   - id: S2
     duration: 5
     location: cafe_specialty
@@ -39,8 +39,8 @@ scenes:
     action: carefully arranging a cup, a croissant and a small plant on the table for a flat lay photo, adjusting the cup again and again
     expression: intense concentration
     lipsync: false
-    vo: "Primer intento: foto del café. Me quedó divina. [pausa] El café, helado."
-    emphasis: [helado]
+    vo: "Primer intento: foto del café. Quedó buenísima. [pausa] El café, helado."
+    emphasis: ["helado"]
   - id: S3
     duration: 5
     location: street_zona_norte
@@ -50,7 +50,7 @@ scenes:
     action: trying to film the tree, a bus passes right in front
     expression: not visible
     lipsync: false
-    vo: "Segundo intento: paisaje. [pausa] El 60 tenía otros planes."
+    vo: "Segundo intento: paisaje. [pausa] Pasó el 60 y chau paisaje."
     emphasis: ["60"]
     sfx: bus_pass
   - id: S4
@@ -62,8 +62,8 @@ scenes:
     action: walking, looking at the camera
     expression: relaxed, accepting, slight smirk
     lipsync: false
-    vo: "Así que nada. Les voy a mostrar lo que hago. [pausa] Si les gusta, bien. Si no, también."
-    emphasis: [lo que hago]
+    vo: "Les muestro lo que hago. [pausa] Si les gusta, bien. Si no, también."
+    emphasis: ["lo que hago"]
 music: {mood: soft acoustic guitar loop}
 caption: Primer intento de contenido. Segundo intento de paisaje. Tercer café.
 cta: ¿Qué quieren ver? Escucho propuestas (razonables).

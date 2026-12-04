@@ -25,8 +25,8 @@ scenes:
     action: sitting back in a chair holding a fancy coffee cup like a wine glass, leaning back
     expression: smug millionaire
     lipsync: false
-    vo: "[lento, sobrado] Día uno de cobrar. Yo invito."
-    emphasis: [Yo invito]
+    vo: "[lento, sobrado] Día uno de cobrar. Hoy invito yo."
+    emphasis: ["invito yo"]
     on_screen_text: "DÍA 1"
   - id: S2
     duration: 4
@@ -37,8 +37,8 @@ scenes:
     action: casually picking up a sneaker from the floating shelf and looking at it
     expression: relaxed, untouchable
     lipsync: false
-    vo: "¿Esto? Sí, por qué no."
-    emphasis: [por qué no]
+    vo: "¿Esto? Sí, dale, por qué no."
+    emphasis: ["por qué no"]
   - id: S3
     duration: 4
     location: rulo_living
@@ -48,8 +48,8 @@ scenes:
     action: standing at the small kitchen stove stirring a pot of plain white rice
     expression: empty stare
     lipsync: false
-    vo: "[rápido, bajo] Día doce. Arroz. Arroz con arroz."
-    emphasis: [Arroz]
+    vo: "[rápido, bajo] Día doce. No tengo un peso. Arroz con arroz."
+    emphasis: ["un peso"]
     on_screen_text: "DÍA 12"
   - id: S4
     duration: 5
@@ -60,8 +60,8 @@ scenes:
     action: holds his phone, slowly lowers it
     expression: quiet dread
     lipsync: false
-    vo: "Abro la app del banco con un ojo cerrado. [pausa] Como las películas de terror."
-    emphasis: [terror]
+    vo: "Abro la app del banco con un ojo cerrado. [pausa] Tipo peli de terror."
+    emphasis: ["terror"]
 music: {mood: luxurious lounge then sad lo-fi}
 caption: Del día 1 al día 12 pasa una vida entera.
 cta: ¿En qué día del mes están ustedes?

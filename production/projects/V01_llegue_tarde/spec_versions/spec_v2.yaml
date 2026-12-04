@@ -1,0 +1,90 @@
+id: V01
+slug: llegue_tarde
+title: Llegué tarde (otra vez)
+pillar: humor
+format: pov
+launch_role: presentacion_indirecta
+objective: Presentar al personaje por su contradicción más simpática (organiza y llega último) sin presentarse.
+idea: >-
+  Él organizó el asado. Los mensajes del grupo se acumulan ("¿dónde estás?"). Él dice "ya llego" mientras todavía
+  se está bañando / eligiendo remera. Llega, todos comiendo, y dice la excusa con total dignidad.
+hook: "Yo organicé este asado."
+duration_target: 21
+difficulty: media
+priority: 2
+running_joke: llega_tarde
+mood_arc: orgullo → negación → apuro sin apuro → dignidad absoluta
+acting: Nunca se apura de verdad. Elige remera con calma mientras el teléfono vibra. Llega como si nada.
+voice_direction: Relajado, sobrador. La excusa final dicha con total convicción y cero culpa.
+continuity_requirements:
+  - Outfit cambia de home_lazy (casa) a asado (llegada) — corte narrativo explícito
+  - Amigos solo de espaldas / fuera de foco, sin caras (no hay secundarios aprobados)
+props:
+  phone: a black smartphone face down vibrating on a wooden surface, screen not readable
+scenes:
+  - id: S1
+    duration: 3
+    location: rulo_living
+    outfit: home_lazy
+    shot: selfie
+    camera_move: static selfie, slight sway
+    action: sitting relaxed on the sofa, holding a mate gourd against his chest
+    expression: proud, relaxed, organizer energy
+    lipsync: false
+    vo: "Yo organicé este asado. Yo."
+    emphasis: ["organicé"]
+  - id: S2
+    duration: 4
+    location: rulo_bedroom
+    outfit: home_lazy
+    shot: tripod
+    camera_move: static
+    action: standing in front of the clothes-covered chair holding up two t-shirts, comparing them slowly, a phone vibrates on the bed
+    expression: calm concentration, zero rush
+    lipsync: false
+    vo: "Me escriben: «¿Dónde estás, flaco?» [pausa] «Ya llego», pongo."
+    emphasis: ["Ya llego"]
+    sfx: phone_vibrate
+  - id: S3
+    duration: 4
+    location: rulo_bedroom
+    outfit: home_lazy
+    shot: detail
+    camera_move: static macro
+    action: his paw slowly sets a thin silver chain on the bed next to two folded t-shirts, the phone keeps vibrating
+    expression: not visible
+    lipsync: false
+    vo: "Estaba eligiendo remera, obvio. Iba por la cuarta."
+    emphasis: ["cuarta"]
+    sfx: phone_vibrate
+  - id: S4
+    duration: 5
+    location: street_zona_norte
+    outfit: asado
+    shot: rear_handheld
+    camera_move: tracking shot following him from behind as he walks calmly toward a house gate at dusk, smoke rising from a backyard
+    action: walking unhurried with a bag of ice under one arm
+    expression: calm, unbothered
+    lipsync: false
+    vo: "Llego y estaban todos en el postre. [pausa] Una falta de respeto."
+    emphasis: ["falta de respeto"]
+  - id: S5
+    duration: 5
+    location: street_zona_norte
+    outfit: asado
+    shot: selfie
+    camera_move: static selfie at a backyard gate, warm string lights behind, friends blurred in the background
+    action: stops at the gate, faces camera
+    expression: completely dignified, deadpan
+    lipsync: false
+    vo: "[lento] Pero traje hielo, eh. [pausa] Sin mí no hay hielo."
+    emphasis: ["hielo"]
+music: {mood: groovy funk lo-fi, light}
+caption: Sin mí no hay hielo. Pensalo.
+cta: Etiquetá al que siempre llega tarde.
+hashtags:
+  instagram: [asado, amigos, humorargentino, llegotarde, finde, zonanorte]
+  tiktok: [asado, amigos, humorargentino, llegotarde]
+  youtube: [humor, amigos, shorts]
+cover: {scene: S5, text: Yo organicé este asado, description: selfie en la puerta, amigos desenfocados atrás}
+scores: {hook: 8, relatability: 9, retention: 7, comments: 8, shares: 9, originality: 7, character_fit: 9, ease: 6, virality: 7, followers: 7}

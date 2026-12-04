@@ -1,0 +1,109 @@
+id: V02
+slug: un_martes_cualquiera
+title: Un martes cualquiera
+pillar: lifestyle
+format: un_dia
+launch_role: presentacion_indirecta
+objective: Mostrar toda su vida (trabajo, tránsito, pádel, noche) en 30 s. Primer post sugerido de la cuenta.
+idea: Un día normal en 8 momentos, voz en off seca. El chiste está en el contraste entre lo que dice y lo que se ve.
+hook: Un martes cualquiera. Nada especial.
+duration_target: 26
+difficulty: alta
+priority: 1
+running_joke: cansancio_selectivo
+mood_arc: rutina resignada → pequeña victoria → cansancio → contradicción final
+acting: Ritmo de vlog. En cada escena hace una sola cosa simple. Final en la cama con la cara iluminada por el celular.
+voice_direction: Voz en off tranquila, tipo audio. Cada frase corta, pausas entre escenas. Final más bajo.
+continuity_requirements:
+  - home_lazy en S1; office_overshirt en S2–S4; padel en S5; home_lazy en S6–S7
+  - Mismo día: luz progresa de mañana a noche
+scenes:
+  - id: S1
+    duration: 3
+    location: rulo_bedroom
+    outfit: home_lazy
+    shot: tripod
+    camera_move: static
+    action: lying face down on the bed under the grey sheets, an alarm light glows on the nightstand
+    expression: face half buried in the pillow, sunglasses slightly crooked, refusing to wake up
+    lipsync: false
+    vo: "Un martes cualquiera. [pausa] Nada especial."
+    emphasis: [martes]
+    sfx: alarm_soft
+  - id: S2
+    duration: 3
+    location: car_traffic
+    outfit: office_overshirt
+    shot: dashcam
+    camera_move: static from the dashboard
+    action: sitting behind the steering wheel in stopped highway traffic, slowly turns his head toward the camera
+    expression: deadpan, resigned
+    lipsync: false
+    vo: "Cuarenta minutos para doce kilómetros. Doce."
+    emphasis: ["Doce"]
+    sfx: traffic_ambience
+  - id: S3
+    duration: 4
+    location: office_openspace
+    outfit: office_overshirt
+    shot: over_shoulder
+    camera_move: slight handheld
+    action: sitting at a white desk in front of a laptop (screen not readable), a coffee cup next to it, he nods slowly as if on a call
+    expression: professional-ish, fake attention
+    lipsync: false
+    vo: "Laburo. [pausa] Bah, una reunión para armar otra reunión."
+    emphasis: ["otra reunión"]
+  - id: S4
+    duration: 3
+    location: office_openspace
+    outfit: office_overshirt
+    shot: detail
+    camera_move: static
+    action: his paw pushes a plastic container of milanesa with salad toward the camera on the desk
+    expression: not visible
+    lipsync: false
+    vo: "Milanesa de ayer. Mejor que ayer, eh."
+    emphasis: ["Mejor"]
+  - id: S5
+    duration: 4
+    location: padel_court
+    outfit: padel
+    shot: rear_handheld
+    camera_move: handheld from behind the glass wall
+    action: hits a padel ball with a racket held firmly against his paw, ball flying, net in foreground
+    expression: competitive focus
+    lipsync: false
+    vo: "Pádel con los pibes. Gané. [pausa] No hay pruebas."
+    emphasis: ["Gané"]
+    sfx: padel_hit
+  - id: S6
+    duration: 4
+    location: rulo_living
+    outfit: home_lazy
+    shot: tripod
+    camera_move: static
+    action: collapses face down onto the grey sofa
+    expression: exhausted
+    lipsync: false
+    vo: "Llego muerto. Hoy me acuesto temprano, te juro."
+    emphasis: ["temprano"]
+  - id: S7
+    duration: 5
+    location: rulo_bedroom
+    outfit: home_lazy
+    shot: tripod
+    camera_move: very slow push-in
+    action: lying in bed in the dark, face lit only by the phone screen, wide awake, a digital clock on the nightstand shows a soft red glow
+    expression: wide awake, eyes fixed on the screen
+    lipsync: false
+    vo: "[más bajo] Dos y media. Mirando cómo un señor restaura una pala."
+    emphasis: ["Dos y media"]
+music: {mood: mellow indie lo-fi, steady beat}
+caption: Mañana me acuesto temprano. Mañana sí.
+cta: null
+hashtags:
+  instagram: [undiaconmigo, rutina, vidaadulta, oficina, padel, humorargentino, buenosaires]
+  tiktok: [undiaconmigo, rutina, humorargentino, padel]
+  youtube: [undiaconmigo, shorts, humor]
+cover: {scene: S2, text: Un martes cualquiera, description: en el auto, mirando a cámara en el tránsito}
+scores: {hook: 7, relatability: 9, retention: 8, comments: 6, shares: 8, originality: 7, character_fit: 10, ease: 4, virality: 7, followers: 9}

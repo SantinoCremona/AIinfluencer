@@ -1,0 +1,75 @@
+id: V12
+slug: reunion_mail
+title: Una reunión que podía ser un mail
+pillar: humor
+format: vida_adulta
+launch_role: humor
+objective: Humor laboral universal; el público que trabaja comparte con compañeros.
+idea: Reunión de una hora para decidir... que hay que hacer otra reunión. Él narra el descenso a la locura con calma.
+hook: Minuto uno de la reunión.
+duration_target: 17
+difficulty: baja
+priority: 1
+running_joke: null
+mood_arc: buena predisposición → aburrimiento → iluminación absurda
+acting: En la sala de reuniones; cada salto de tiempo la postura se hunde más en la silla.
+voice_direction: Narración tipo bitácora ("minuto uno... minuto veinte...") cada vez más vacía.
+continuity_requirements: [outfit office_casual, misma sala, la taza de café baja de nivel entre escenas]
+scenes:
+  - id: S1
+    duration: 4
+    location: office_meeting
+    outfit: office_casual
+    shot: tripod
+    camera_move: static
+    action: sitting upright at the meeting table with a notebook and coffee, attentive
+    expression: engaged, professional
+    lipsync: false
+    vo: "Minuto uno de la reunión. Buena onda, cuaderno, café."
+    emphasis: [Minuto uno]
+    on_screen_text: "MIN 1"
+  - id: S2
+    duration: 4
+    location: office_meeting
+    outfit: office_casual
+    shot: tripod
+    camera_move: static, same framing
+    action: same chair, he is now slumped slightly, chin resting on his paw
+    expression: glazed
+    lipsync: false
+    vo: "Minuto veinte. Alguien dijo «sinergia». No puede ser."
+    emphasis: ["sinergia"]
+    on_screen_text: "MIN 20"
+  - id: S3
+    duration: 4
+    location: office_meeting
+    outfit: office_casual
+    shot: tripod
+    camera_move: static, same framing
+    action: almost fully slid down the chair, only head and curls above the table
+    expression: empty
+    lipsync: false
+    vo: "Minuto cuarenta y cinco. Estoy pensando qué ceno el jueves."
+    emphasis: ["jueves"]
+    on_screen_text: "MIN 45"
+  - id: S4
+    duration: 5
+    location: office_meeting
+    outfit: office_casual
+    shot: selfie
+    camera_move: static selfie, people blurred in background
+    action: sits up straight, looks into the camera
+    expression: deadpan revelation
+    lipsync: false
+    vo: "[más bajo] Conclusión: otra reunión. [pausa] Y me la agendaron a mí."
+    emphasis: ["a mí"]
+    on_screen_text: "MIN 60"
+music: {mood: elevator music, quiet}
+caption: Podía ser un mail. Podía ser un audio. Podía no ser.
+cta: Mandáselo al que agenda reuniones.
+hashtags:
+  instagram: [trabajo, oficina, reuniones, vidaadulta, humorargentino, godines]
+  tiktok: [trabajo, oficina, reuniones, humorargentino]
+  youtube: [trabajo, oficina, shorts]
+cover: {scene: S3, text: Una reunión que podía ser un mail, description: hundido en la silla, solo rulos y gafas}
+scores: {hook: 7, relatability: 10, retention: 8, comments: 8, shares: 10, originality: 6, character_fit: 8, ease: 9, virality: 8, followers: 7}

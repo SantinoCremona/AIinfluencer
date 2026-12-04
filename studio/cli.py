@@ -7,7 +7,7 @@ import re
 import sys
 from pathlib import Path
 
-from . import (analytics, budget, config, db, editing, higgsfield, ideation, prompts, qc, review, specs,
+from . import (analytics, budget, config, db, editing, higgsfield, ideation, lingo, prompts, qc, review, specs,
                workflow)
 
 
@@ -221,6 +221,17 @@ def cmd_rename_check(_a) -> None:
                 print(f"{f.relative_to(config.ROOT)}:{i}: {ln.strip()[:110]}")
 
 
+def cmd_voice_check(a) -> None:
+    if a.text:
+        res = lingo.check_text(a.text, "texto")
+        print("\n".join(f"[{l}] {m}" for l, m in res) or "✓ rioplatense, sin problemas")
+        print("Marcadores: " + (", ".join(lingo.markers_in(a.text)) or "—"))
+        return
+    todos = [s for s, _ in specs.load_all()]
+    sel = todos if a.video_id in (None, "all") else [_spec(a.video_id)]
+    print(lingo.report(sel))
+
+
 def cmd_status(a) -> None:
     vid = a.video_id.upper()
     row = db.get_video(vid)
@@ -274,6 +285,8 @@ def main(argv=None) -> None:
     add("status", cmd_status, "historial de un video").add_argument("video_id")
     add("continuity-check", cmd_continuity_check, "lista hechos de continuidad relacionados").add_argument("video_id")
     add("rename-check", cmd_rename_check, "lista textos con el nombre de trabajo")
+    p = add("voice-check", cmd_voice_check, "chequea que guiones/respuestas suenen rioplatenses (voice.yaml)")
+    p.add_argument("video_id", nargs="?", default="all"); p.add_argument("--text", help="chequear un texto suelto (ej. respuesta a un comentario)")
 
     a = ap.parse_args(argv)
     a.fn(a)

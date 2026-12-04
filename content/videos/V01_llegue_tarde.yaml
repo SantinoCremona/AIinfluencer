@@ -8,7 +8,7 @@ objective: Presentar al personaje por su contradicción más simpática (organiz
 idea: >-
   Él organizó el asado. Los mensajes del grupo se acumulan ("¿dónde estás?"). Él dice "ya llego" mientras todavía
   se está bañando / eligiendo remera. Llega, todos comiendo, y dice la excusa con total dignidad.
-hook: Yo organicé este asado.
+hook: "Yo organicé este asado."
 duration_target: 21
 difficulty: media
 priority: 2
@@ -31,8 +31,8 @@ scenes:
     action: sitting relaxed on the sofa, holding a mate gourd against his chest
     expression: proud, relaxed, organizer energy
     lipsync: false
-    vo: "Yo organicé este asado."
-    emphasis: [organicé]
+    vo: "Yo organicé este asado. Yo."
+    emphasis: ["organicé"]
   - id: S2
     duration: 4
     location: rulo_bedroom
@@ -42,8 +42,8 @@ scenes:
     action: standing in front of the clothes-covered chair holding up two t-shirts, comparing them slowly, a phone vibrates on the bed
     expression: calm concentration, zero rush
     lipsync: false
-    vo: "Me escriben: ¿dónde estás? [pausa] Ya llego, pongo."
-    emphasis: [Ya llego]
+    vo: "Me escriben: «¿Dónde estás, flaco?» [pausa] «Ya llego», pongo."
+    emphasis: ["Ya llego"]
     sfx: phone_vibrate
   - id: S3
     duration: 4
@@ -54,8 +54,8 @@ scenes:
     action: his paw slowly sets a thin silver chain on the bed next to two folded t-shirts, the phone keeps vibrating
     expression: not visible
     lipsync: false
-    vo: "Seguía eligiendo remera."
-    emphasis: [remera]
+    vo: "Estaba eligiendo remera, obvio. Iba por la cuarta."
+    emphasis: ["cuarta"]
     sfx: phone_vibrate
   - id: S4
     duration: 5
@@ -66,8 +66,8 @@ scenes:
     action: walking unhurried with a bag of ice under one arm
     expression: calm, unbothered
     lipsync: false
-    vo: "Llegué y estaban todos en el postre."
-    emphasis: [postre]
+    vo: "Llego y estaban todos en el postre. [pausa] Una falta de respeto."
+    emphasis: ["falta de respeto"]
   - id: S5
     duration: 5
     location: street_zona_norte
@@ -77,8 +77,8 @@ scenes:
     action: stops at the gate, faces camera
     expression: completely dignified, deadpan
     lipsync: false
-    vo: "[lento] Pero traje hielo. [pausa] Sin mí no hay hielo."
-    emphasis: [hielo]
+    vo: "[lento] Pero traje hielo, eh. [pausa] Sin mí no hay hielo."
+    emphasis: ["hielo"]
 music: {mood: groovy funk lo-fi, light}
 caption: Sin mí no hay hielo. Pensalo.
 cta: Etiquetá al que siempre llega tarde.

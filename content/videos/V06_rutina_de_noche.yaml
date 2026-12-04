@@ -25,8 +25,8 @@ scenes:
     action: placing a cup of tea on the coffee table, a candle lit, very tidy
     expression: serene, committed
     lipsync: false
-    vo: "Vi una rutina de noche en internet. Paso uno: té."
-    emphasis: [rutina]
+    vo: "Vi una rutina de noche en internet. Paso uno: un tecito."
+    emphasis: ["rutina"]
   - id: S2
     duration: 4
     location: rulo_living
@@ -36,8 +36,8 @@ scenes:
     action: holding an open book, looking at it for a second, then glancing at a phone on the table
     expression: trying hard to focus
     lipsync: false
-    vo: "Paso dos: leer, sin pantallas. [pausa] Leí una página."
-    emphasis: [una página]
+    vo: "Paso dos: leer, sin pantallas. [pausa] Leí una página. Una."
+    emphasis: ["una página"]
   - id: S3
     duration: 4
     location: rulo_living
@@ -58,8 +58,8 @@ scenes:
     action: in bed in the dark, phone light on face, the cup of tea forgotten on the nightstand
     expression: wide awake, absorbed
     lipsync: false
-    vo: "[más bajo] Paso cuatro: no lo dice el video, pero es este. [pausa] Y el té ya está frío."
-    emphasis: [frío]
+    vo: "[más bajo] Paso cuatro: este. [pausa] El té se enfrió. Qué paja."
+    emphasis: ["se enfrió"]
 music: {mood: soft piano then lo-fi}
 caption: El té ya está frío. Como mis ganas de cambiar.
 cta: null

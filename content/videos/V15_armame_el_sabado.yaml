@@ -8,7 +8,7 @@ objective: Disparar comentarios con una promesa concreta (cumplimos el plan más
 idea: >-
   No tiene plan para el sábado. Da 3 opciones absurdas pero posibles y pide que voten en comentarios;
   promete hacer la más votada y mostrarla.
-hook: No tengo plan para el sábado y no confío en mí.
+hook: "Sábado sin plan. Y no confío en mí."
 duration_target: 16
 difficulty: baja
 priority: 2
@@ -27,8 +27,8 @@ scenes:
     action: lying upside down on the sofa, legs over the backrest
     expression: bored
     lipsync: false
-    vo: "No tengo plan para el sábado. [pausa] Y no confío en mí."
-    emphasis: [no confío]
+    vo: "Sábado sin plan. [pausa] Y no confío en mí, eh."
+    emphasis: ["no confío"]
   - id: S2
     duration: 7
     location: rulo_living
@@ -38,7 +38,7 @@ scenes:
     action: sits up and looks into the camera
     expression: suddenly inspired
     lipsync: false
-    vo: "Así que eligen ustedes. Uno: clase de tango. Dos: correr diez kilómetros. Tres: cocinar un asado para todos los pibes. Yo solo."
+    vo: "Eligen ustedes. Uno: clase de tango. Dos: correr diez kilómetros. Tres: asado para todos los pibes. Yo solo."
     emphasis: [Uno, Dos, Tres]
     on_screen_text: "1 TANGO · 2 CORRER 10K · 3 ASADO SOLO"
   - id: S3
@@ -50,8 +50,8 @@ scenes:
     action: leans closer to the camera
     expression: challenging half smile
     lipsync: false
-    vo: "Lo más votado lo hago. [pausa] Y lo muestro. Aunque salga mal. [pausa] Sobre todo si sale mal."
-    emphasis: [lo hago]
+    vo: "Lo más votado, lo hago. [pausa] Aunque salga mal. Sobre todo si sale mal."
+    emphasis: ["lo hago"]
 music: {mood: playful upbeat}
 caption: Mi sábado está en sus manos. Elijan con responsabilidad (no lo van a hacer).
 cta: Comentá 1, 2 o 3.

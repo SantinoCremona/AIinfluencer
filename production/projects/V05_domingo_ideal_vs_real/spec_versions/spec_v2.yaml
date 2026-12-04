@@ -1,0 +1,84 @@
+id: V05
+slug: domingo_ideal_vs_real
+title: Domingo ideal vs domingo real
+pillar: lifestyle
+format: expectativa
+launch_role: lifestyle
+objective: Formato expectativa/realidad muy compartible; muestra contradicciones en un golpe.
+idea: Plan del domingo (correr, cocinar sano, leer, ordenar) vs lo que pasa (sillón, delivery, partido, angustia de las 20 h).
+hook: Mi plan para el domingo.
+duration_target: 19
+difficulty: media
+priority: 2
+running_joke: gimnasio
+mood_arc: optimismo → realidad → angustia dominguera irónica
+acting: '"Ideal": energía, luz linda. "Real": mismo encuadre, todo desordenado, cara de nada.'
+voice_direction: Lista entusiasta primero; después la misma lista leída en voz monótona.
+continuity_requirements:
+  - Ideal con gym (S1) y skate_day (S2); real con home_lazy (S3–S5)
+  - Pares de escenas con MISMO encuadre (ideal/real) para que el corte funcione
+scenes:
+  - id: S1
+    duration: 3
+    location: street_zona_norte
+    outfit: gym
+    shot: rear_handheld
+    camera_move: tracking, morning light
+    action: jogging energetically on the tree-lined sidewalk
+    expression: motivated
+    lipsync: false
+    vo: "Domingo ideal: salgo a correr temprano."
+    emphasis: ["ideal"]
+  - id: S2
+    duration: 3
+    location: rulo_living
+    outfit: skate_day
+    shot: tripod
+    camera_move: static
+    action: chopping vegetables in the small kitchen, a bright salad bowl on the counter
+    expression: focused, proud
+    lipsync: false
+    vo: "Cocino sano. Ordeno todo."
+    emphasis: ["sano"]
+  - id: S3
+    duration: 4
+    location: rulo_living
+    outfit: home_lazy
+    shot: tripod
+    camera_move: static, same framing as S2
+    action: the same kitchen now messy, he eats from a delivery paper bag standing up
+    expression: blank
+    lipsync: false
+    vo: "[monótono] Domingo real: me desperté a la una."
+    emphasis: [real]
+  - id: S4
+    duration: 4
+    location: rulo_living
+    outfit: home_lazy
+    shot: tripod
+    camera_move: static
+    action: lying on the sofa watching football on TV, the TV screen is blurred
+    expression: tense, fully absorbed
+    lipsync: false
+    vo: "Partido. Otro partido. Uno de una liga que ni conozco."
+    emphasis: ["ni conozco"]
+  - id: S5
+    duration: 5
+    location: rulo_balcony
+    outfit: home_lazy
+    shot: tripod
+    camera_move: slow push-in, blue hour light
+    action: sitting on the balcony staring into the distance, mate in paw
+    expression: melancholic, dramatic stillness
+    lipsync: false
+    vo: "[lento] Ocho de la noche. Angustia de domingo. [pausa] Mañana arranco, posta."
+    emphasis: ["Angustia"]
+music: {mood: upbeat then same track slowed down}
+caption: Mañana arranco. Lo dije el domingo pasado también.
+cta: ¿A qué hora les pega la angustia del domingo?
+hashtags:
+  instagram: [domingo, expectativavsrealidad, vidaadulta, humorargentino, lunes]
+  tiktok: [domingo, expectativavsrealidad, humorargentino]
+  youtube: [domingo, humor, shorts]
+cover: {scene: S5, text: Domingo ideal vs domingo real, description: balcón al atardecer}
+scores: {hook: 7, relatability: 10, retention: 7, comments: 8, shares: 8, originality: 5, character_fit: 9, ease: 6, virality: 7, followers: 7}

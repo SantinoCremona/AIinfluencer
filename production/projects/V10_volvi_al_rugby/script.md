@@ -7,10 +7,10 @@
 > Primer ejercicio. Pique. [respira] Segundo pique...  
 
 **S3 · 8–12s** — _lying flat on his back on the grass, chest heaving_  
-> [sin aire] Como si nada no. Como si algo. Como si todo.  
+> [sin aire] No puede ser. Como si nada no... como si todo.  
 
 **S4 · 12–17s** — _sitting on the small grandstand at sunset, muddy, looking at the empty field_  
-> [sincero] Pero no sé... este club tiene algo.  
+> [sincero] Pero no sé... este club tiene algo, viste.  
 
 **S5 · 17–21s** — _looks into camera, mud on his face fur_  
-> El jueves vuelvo. [pausa] Si me puedo levantar.  
+> El jueves vuelvo. [pausa] Si me puedo levantar, obvio.  

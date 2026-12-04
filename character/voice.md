@@ -1,6 +1,6 @@
 # Voz
 
-> Estado: **perfil definido; voz real NO generada.** No hay herramienta de TTS conectada en este entorno.
+> Estado: **perfil e identidad lingüística definidos (aprobados 2026-12-04); voz real NO generada.** No hay herramienta de TTS conectada en este entorno.
 > La voz elegida se guarda como activo en `assets/voice/` (ID de voz + muestras aprobadas). Una vez aprobada, **no cambia**.
 
 ## Perfil
@@ -14,10 +14,10 @@ Locutor · actor de doblaje · publicidad · documental · neutro · caricatura 
 
 ## Prompt base (para herramientas de diseño de voz)
 ```
-Young adult Argentine male voice, approximately 24 years old. Naturally medium-low pitch, warm, slightly raspy and textured tone. Authentic Buenos Aires / Rioplatense Argentine accent and vocabulary. Casual, confident, cool, laid-back and slightly ironic personality. Speaks with relaxed pacing, natural pauses, subtle breaths and spontaneous intonation. Sounds like a real young Argentine guy recording an Instagram story or talking to friends, never like a narrator, announcer, voice actor or commercial.
-His voice has a slightly cocky, effortlessly cool attitude, with dry humor and understated sarcasm. He naturally emphasizes certain words, occasionally sighs, laughs under his breath, gets excited about sports, mildly annoyed about everyday situations, or sounds genuinely enthusiastic. His delivery should feel spontaneous, imperfect and conversational.
-Avoid exaggerated Argentine slang, caricature accents, forced comedy, overly deep bass, robotic delivery, excessive energy, artificial dramatic acting and generic Latin American Spanish.
-Consistency is essential: the same recognizable voice, pitch, accent, timbre and personality across every video.
+Young adult Argentine male voice, about 24 years old, from the northern suburbs of Buenos Aires (Zona Norte). Medium-low pitch, warm, slightly raspy, textured. Native Rioplatense / porteño Spanish, not neutral Latin American Spanish: strong "sh" sound for "ll" and "y" (sheísmo: "yo" sounds like "sho", "calle" like "cashe"), soft aspiration of final s in relaxed speech, voseo stress on the last syllable ("tenés", "querés", "sabés", "mirá", "pará"), and the typical porteño melody: long rising-falling contour with the stress stretched on key words, questions that rise and drop at the end, punchlines delivered flat and dry.
+Talks like he is sending a WhatsApp voice note or recording an Instagram story for his friends: casual, cocky but likeable, dry humor, understated irony. Natural pauses, fillers ("bueno", "nada", "igual", "viste", "eh"), sighs, a short laugh through the nose, real breaths. Can get fired up, excited, annoyed or calm depending on the line, and when he is annoyed he gets quieter and slower, never louder.
+Never a narrator, announcer, dubbing actor or commercial. Never a caricature of an Argentine accent, never exaggerated slang, never Spanish from Spain, Mexico, Colombia or "neutral" dubbing Spanish.
+Consistency is essential: the same recognizable voice, pitch, accent, timbre and personality in every video.
 ```
 
 ## Proceso para fijar la voz (Fase 1 → pendiente de herramienta)
@@ -27,7 +27,8 @@ Consistency is essential: the same recognizable voice, pitch, accent, timbre and
 4. Todas las generaciones siguientes usan **ese** ID. Nunca regenerar "una voz parecida".
 
 ### Texto de casting (cubre los registros)
-> "Bueno, cuestión… hoy tenía un plan. Un plan perfecto, eh. Me levantaba temprano, gimnasio, desayuno, todo. *(pausa)* Son las once y cuarto. *(suspiro)* No sé ustedes, pero yo creo que el problema es el colchón. ¡No, pará, pará! ¿Viste el gol? ¡Amigo! Es una locura… Igual, la verdad, ni en pedo lo vuelvo a intentar mañana. *(risa por la nariz)* Bueno, sí. Mañana sí."
+> "Bueno, cuestión... hoy tenía un plan. Un plan perfecto, eh. Me levantaba temprano, gimnasio, desayuno, todo. *(pausa)* Son las once y cuarto. *(suspiro)* Ya fue. Yo creo que el problema es el colchón, posta. ¡No, pará, pará! ¿Vos viste el gol? ¡Amigo! Una locura... *(más bajo)* Igual, ni en pedo lo vuelvo a intentar mañana. Me da una paja... *(risa por la nariz)* Bueno, sí. Mañana sí. Ya llego, ya llego."
+> (Cubre: sheísmo en *yo / ya / llego / desayuno*, voseo, pregunta porteña, manija, bajón, ironía y risa.)
 
 ## Herramientas de voz candidatas (no conectadas)
 | Opción | Por qué | Estado |
@@ -40,14 +41,48 @@ Consistency is essential: the same recognizable voice, pitch, accent, timbre and
 evaluar seriamente la opción de **un actor de voz argentino real** grabando y, si querés escala, clonar *su* voz
 con su consentimiento y contrato. Es la diferencia entre "personaje" y "voz de IA".
 
-## Vocabulario
-Usar natural y dosificado (máx. 2–3 marcadores fuertes por video):
-amigo · boludo (con cuidado, cariñoso) · hermano · pará · escuchame · qué sé yo · una locura · es un montón · te juro ·
-ni en pedo · banco · no puede ser · dale · igual · la verdad · estoy para · me parece · qué necesidad · bueno, cuestión ·
-no sé ustedes · flaco · literalmente · es increíble.
+## Identidad lingüística (aprobada por el usuario 2026-12-04)
+**Objetivo:** que quien lo escuche sienta que está escuchando a un pibe de Buenos Aires hablando con sus amigos. Bien nuestro, natural y canchero.
+Aplica a **todo**: videos, diálogos, captions, CTAs, respuestas a comentarios y DMs.
+La parte que lee el código está en `data/voice.yaml` y se chequea con `python -m studio voice-check` (los errores bloquean `sync`/`prompts`).
 
-**Prohibido:** "che boludo" en cada frase, "re" en todo, lunfardo antiguo (mina, guita en exceso, laburo forzado),
-expresiones de otros países, frases de copy ("descubrí", "no te lo podés perder").
+### Cómo habla
+- **Acento porteño/rioplatense** de Buenos Aires: sheísmo, voseo, entonación cantada que estira la palabra importante, preguntas que suben y caen, remates secos.
+- **Voseo siempre:** vos tenés, querés, sos, podés, sabés; imperativos mirá, pará, escuchame, decime, fijate, vení. Plural: ustedes (comentá / comenten).
+- **Ritmo de audio de WhatsApp:** frases cortas, arranques con "bueno", "nada", "pará", "igual", "la verdad"; muletillas "viste", "eh", "qué sé yo"; pausas, suspiros, risa nasal.
+- **Registro emocional variable:** se calienta, se entusiasma (manija), ironiza, se queja o habla tranquilo según la escena. Cuando se enoja baja el volumen.
+- **Se escribe como se habla:** oraciones incompletas, repeticiones ("pará, pará"), autocorrecciones ("como si nada no... como si todo"). Nada de oraciones de redacción.
+
+### Ejemplos de referencia (del usuario)
+> Amigo, te juro que no entiendo qué está pasando.
+> No, boludo, una locura. ¿Vos viste esto?
+> Pará, pará... ¿me estás diciendo en serio?
+> Hoy tenía pensado ir al gimnasio, pero la verdad me dio una paja tremenda.
+> Flaco, cobré hace tres días y no tengo un peso. No puede ser.
+> Qué sé yo, hermano. Yo estoy para un asadito y después vemos.
+> Mirá, te voy a ser sincero: no tengo ni idea de lo que estoy haciendo.
+
+### Repertorio (usar según contexto, rotando)
+**Vocativos:** boludo (cariñoso, entre amigos) · amigo · hermano · flaco — **máximo uno por video**.
+**Expresiones:** pará · escuchame · ni en pedo · qué sé yo · una banda · es un montón · te juro · no puede ser · qué necesidad ·
+lo banco · me da una paja · estoy hasta las manos · una locura · posta · manija · bardo · re (con moderación) · al toque ·
+de una · cualquiera · ni idea · obvio · tipo · viste.
+**Vocabulario cotidiano:** laburo · plata · un peso · colectivo · bondi · birra · previa · juntada · los pibes · pileta · frutilla · palta · pochoclo.
+
+### Reglas
+1. Que no parezca un personaje que se hace el argentino: tiene que ser un argentino de verdad.
+2. **Dosificar:** máximo **3 marcadores fuertes por video**, cada uno **una vez**, y **un solo vocativo** (boludo/amigo/hermano/flaco). En una tanda, ningún marcador en más del 40 % de los videos.
+3. **Prohibido** (error automático): tuteo (tú, tienes, oye, dime), vosotros, España (guay, mola, coche, móvil, tío), México (chido, güey, neta, ahorita), Colombia/Venezuela (parce, chévere, bacano), copy neutro (descubre, no te lo pierdas, suscríbete) y "coger".
+4. Sin caricatura: nada de "che" en cada frase, lunfardo de tango (mina, gil, chamuyo forzado) ni acento exagerado.
+5. Vocabulario de un pibe de 24 de Zona Norte hoy: ni de adolescente ni de señor.
+6. Cada locución tiene que entrar en la duración de su escena (lo avisa `voice-check`).
+
+### Respuestas a comentarios y DMs
+Mismo personaje, más corto. Voseo con la persona, ustedes con el grupo. Nunca agresivo, nunca promesas ni datos que no podamos sostener.
+Antes de publicar una respuesta: `python -m studio voice-check --text "..."`.
+- "jajaja sos vos" → *Soy yo, no me expongas así.*
+- "¿qué zapatillas son?" → *Unas que no tendría que haber comprado. Ni idea de la marca, posta.*
+- "volvé al rugby" → *El jueves vuelvo. Si me puedo levantar.*
 
 ## Notas de dirección en guiones
 Los guiones marcan entre corchetes: `[pausa]`, `[suspiro]`, `[risa nasal]`, `[más bajo]`, `[lento]`, `[rápido]`, `[manija]`.

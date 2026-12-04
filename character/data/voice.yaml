@@ -1,0 +1,76 @@
+# Identidad lingüística de Rulo — fuente de verdad para el código (studio/lingo.py).
+# La explicación para humanos vive en character/voice.md. Cambiar esto cambia el chequeo de TODOS los guiones.
+# Aprobado por el usuario 2026-12-04 ("Argentinidad en la forma de hablar").
+
+dialect: rioplatense_porteño
+person: voseo            # vos tenés / querés / sos / podés; plural = ustedes
+
+# Marcadores fuertes: suman al tope por video. Regex sobre el texto hablado en minúsculas.
+strong_markers:
+  boludo: '\bbolud[oa]s?\b'
+  amigo: '\bamigo\b'
+  hermano: '\bhermano\b'
+  flaco: '\bflaco\b'
+  pará: '\bpará\b(?!,? pará)'      # "pará, pará" cuenta como una
+  escuchame: '\bescuchame\b'
+  ni en pedo: '\bni en pedo\b'
+  qué sé yo: '\bqué sé yo\b'
+  una banda: '\buna banda\b'
+  es un montón: '\bun montón\b'
+  te juro: '\bte juro\b'
+  no puede ser: '\bno puede ser\b'
+  qué necesidad: '\bqué necesidad\b'
+  banco: '\b(lo|la|te|me|yo) banco\b'   # "lo banco" (apoyar), no "el banco"
+  paja: '\b(qué|una|me da) paja\b|\bpaja tremenda\b'
+  hasta las manos: '\bhasta las manos\b'
+  una locura: '\buna locura\b'
+  posta: '\bposta\b'
+  che: '\bche\b'
+
+limits:
+  strong_markers_per_video: 3      # más de 3 suena a "personaje que se hace el argentino"
+  same_marker_per_video: 1         # boludo/amigo/hermano/etc. una vez por video
+  vocatives_per_video: 1           # boludo + amigo + hermano + flaco juntos: máximo 1 por video
+  marker_share_in_batch: 0.4       # un marcador en más del 40% de los videos de una tanda = muletilla del personaje
+  re_per_video: 2                  # "re" como intensificador
+  duration_tolerance_s: 0.5        # la locución estimada puede pasarse de la escena como mucho esto
+
+vocatives: [boludo, amigo, hermano, flaco]
+
+# ERRORES: rompen la identidad (bloquean sync/prompts). Regex sobre texto hablado en minúsculas.
+forbidden:
+  tuteo:
+    - '\btú\b'
+    - '\b(para|a|de|con|por) ti\b'
+    - '\bcontigo\b'
+    - '\b(tienes|quieres|puedes|eres|sabes|vienes|dices|haces|sientes|piensas|crees|necesitas|estás seguro de que tú)\b'
+    - '\b(oye|dime|ven aquí|siéntate|cállate|fíjate|mírame|escúchame|espera un momento)\b'
+  vosotros:
+    - '\b(vosotros|vosotras|vuestr[oa]s?|os lo|habéis|tenéis|queréis|podéis|sabéis|sois|estáis)\b'
+  españa:
+    - '\b(guay|mola|molar|flipar|flipo|currar|curro|coche|ordenador|móvil|gilipollas|hostia|joder|vale tío|tío,|zumo|patata|chaval|mogollón)\b'
+  mexico:
+    - '\b(chido|güey|wey|neta|ahorita|chamba|platicar|padrísimo|órale|no manches)\b'
+  colombia_venezuela_caribe:
+    - '\b(parce|parcero|bacano|chévere|marica|vaina|chamo|jevo)\b'
+  neutro_copy:
+    - '\b(descubre|no te lo pierdas|no te lo podés perder|haz clic|dale like|suscríbete|increíble oferta|estimados)\b'
+  tabu_rioplatense:
+    - '\bcoger\b'     # en Argentina tiene otro significado: usar "agarrar"
+
+# AVISOS: palabra neutra/extranjera con su versión rioplatense.
+prefer:
+  dinero: plata
+  autobús: colectivo
+  piscina: pileta
+  palomitas: pochoclo
+  fresa: frutilla
+  aguacate: palta
+  bonito: lindo
+  frijoles: porotos
+  pastel: torta
+  enojado: caliente / calentito (según tono)
+  genial: buenísimo / una locura
+  trabajo duro: estoy hasta las manos
+  emocionado: manija
+  aburrido: me da una paja

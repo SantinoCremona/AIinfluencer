@@ -1,0 +1,72 @@
+id: V13
+slug: juntadas_espontaneas
+title: ¿Qué pasó con las juntadas espontáneas?
+pillar: opiniones
+format: rulo_opina
+launch_role: opinion
+objective: 'Estrenar "Rulo opina": opinión cotidiana con nostalgia y humor. Genera comentarios.'
+idea: 'Antes, un "¿estás?" y en 20 minutos estaban todos. Ahora: encuesta, calendario compartido, fecha en tres semanas, se cancela.'
+hook: "Pará, pará. ¿Alguien me explica qué pasó con las juntadas espontáneas?"
+duration_target: 23
+difficulty: media
+priority: 2
+running_joke: null
+mood_arc: indignación irónica → nostalgia → resignación cómplice
+acting: Talking-to-camera idealmente con lip-sync; versión segura con voz en off + reacciones (ver formats.md).
+voice_direction: Indignación baja y lenta; nostalgia sincera en el medio; remate seco.
+continuity_requirements: [outfit skate_day, balcón de tarde]
+scenes:
+  - id: S1
+    duration: 5
+    location: rulo_balcony
+    outfit: skate_day
+    shot: selfie
+    camera_move: static selfie
+    action: leaning on the balcony railing, looking at camera
+    expression: mildly outraged, calm
+    lipsync: true
+    vo: "Pará, pará. ¿Alguien me explica qué pasó con las juntadas espontáneas?"
+    emphasis: ["espontáneas"]
+  - id: S2
+    duration: 6
+    location: street_zona_norte
+    outfit: skate_day
+    shot: rear_handheld
+    camera_move: warm nostalgic handheld, slight golden haze
+    action: walking toward a group of friends seen from behind sitting on a sidewalk curb with a football
+    expression: happy
+    lipsync: false
+    vo: "Antes mandabas ¿estás? y en veinte minutos estábamos todos en la plaza."
+    emphasis: [veinte minutos]
+  - id: S3
+    duration: 6
+    location: rulo_living
+    outfit: skate_day
+    shot: over_shoulder
+    camera_move: over shoulder to phone (screen blurred) on the sofa
+    action: scrolling slowly on a phone
+    expression: tired
+    lipsync: false
+    vo: "Ahora: encuesta. Doce fechas. [pausa] Gana un jueves dentro de tres semanas, amigo."
+    emphasis: ["tres semanas"]
+  - id: S4
+    duration: 6
+    location: rulo_balcony
+    outfit: skate_day
+    shot: selfie
+    camera_move: static selfie
+    action: back at the railing, looks at camera
+    expression: deadpan
+    lipsync: true
+    vo: "[pausa] Y el jueves se cancela. [pausa] Igual yo tampoco iba a ir, eh."
+    emphasis: ["cancela"]
+music: {mood: nostalgic soft synth}
+caption: 'Rulo opina. Hoy: el fin de la juntada espontánea.'
+cta: ¿Cuándo fue la última juntada que salió en el día?
+hashtags:
+  instagram: [amigos, juntada, opinion, rulopina, humorargentino]
+  tiktok: [amigos, juntada, opinion, humorargentino]
+  youtube: [opinion, amigos, shorts]
+cover: {scene: S1, text: "¿Qué pasó con las juntadas espontáneas?", description: selfie en el balcón}
+notes: El hashtag y el título del formato usan el nombre de trabajo; se actualizan con el nombre aprobado.
+scores: {hook: 9, relatability: 9, retention: 7, comments: 9, shares: 8, originality: 7, character_fit: 9, ease: 5, virality: 7, followers: 8}

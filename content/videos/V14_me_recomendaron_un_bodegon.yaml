@@ -9,7 +9,7 @@ objective: Pilar gastronomía/experiencia sin reseñar un lugar real (bodegón g
 idea: >-
   Un amigo le recomendó "el mejor bodegón". Llega escéptico. Llega una milanesa del tamaño de la mesa.
   Él no habla, solo la mira. Remate: "pedí para llevar el resto. Comí tres días."
-hook: Me dijeron que este es el mejor bodegón de Buenos Aires.
+hook: "Me dijeron que es el mejor bodegón de Buenos Aires."
 duration_target: 21
 difficulty: media
 priority: 3
@@ -30,8 +30,8 @@ scenes:
     action: standing outside an old restaurant door with no readable sign
     expression: skeptical
     lipsync: false
-    vo: "Me dijeron que este es el mejor bodegón de Buenos Aires. [pausa] Todos dicen eso."
-    emphasis: [mejor]
+    vo: "Me dijeron que es el mejor bodegón de Buenos Aires."
+    emphasis: ["mejor"]
   - id: S2
     duration: 4
     location: bodegon
@@ -41,7 +41,7 @@ scenes:
     action: sitting at a checkered table, a waiter seen only from the waist down puts down a gigantic milanesa that covers the plate edges
     expression: eyebrows rise slowly
     lipsync: false
-    vo: null
+    vo: "Todos dicen eso, eh."
     sfx: plate_down
   - id: S3
     duration: 4
@@ -62,8 +62,8 @@ scenes:
     action: the enormous milanesa with fries next to a soda siphon on the checkered tablecloth
     expression: not visible
     lipsync: false
-    vo: "Milanesa a caballo. Del tamaño de mi monoambiente."
-    emphasis: [monoambiente]
+    vo: "Milanesa a caballo del tamaño de mi monoambiente. [pausa] ¿Qué necesidad?"
+    emphasis: ["monoambiente"]
   - id: S5
     duration: 4
     location: bodegon

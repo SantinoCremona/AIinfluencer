@@ -7,6 +7,7 @@ Leyenda: ✅ hecho · 🟡 en curso · ⏳ bloqueado (motivo) · ⬜ pendiente
 - ✅ Evaluación de nombres → **Rulo** aprobado
 - ✅ 3 variantes visuales → **A** elegida
 - ✅ Perfil de voz y texto de casting · ⏳ herramienta de voz
+- ✅ Identidad lingüística rioplatense (2026-12-04): reglas en `voice.md`, léxico `data/voice.yaml`, chequeo `voice-check` (errores bloquean sync) · 15 guiones reescritos
 - ✅ 13 outfits canon y 13 locaciones
 - ✅ Estrategia (marca, audiencia, pilares, formatos, lanzamiento, crecimiento)
 
@@ -20,7 +21,7 @@ Leyenda: ✅ hecho · 🟡 en curso · ⏳ bloqueado (motivo) · ⬜ pendiente
 - ⬜ Prueba aislada de lip-sync (decide si los formatos talking-head son viables)
 
 ## FASE 3 — Video MVP (V08)  🟡
-- ✅ Spec, guion, storyboard, prompts · ✅ guion aprobado (2026-12-03)
+- ✅ Spec, guion, storyboard, prompts · 🟡 locuciones reescritas en rioplatense (spec_v2) → ⏳ re-aprobación del guion
 - ✅ Pipeline de edición, subtítulos, QC, revisión — probado con animatic
 - 🟡 Generación de escenas: paquete listo para Claude chat (`CLAUDE_CHAT_PACKAGE.md`); el ilimitado no funciona desde Claude Code · ⏳ voz · ⬜ música licenciada · ⬜ revisión final
 
@@ -47,5 +48,6 @@ Leyenda: ✅ hecho · 🟡 en curso · ⏳ bloqueado (motivo) · ⬜ pendiente
   `character/` + `content/` serían por personaje).
 
 ## Próximos pasos inmediatos
-1. Decidir créditos para producir V08 (≈42 créditos con Grok Lite; o prueba gratis de 3 días cancelando la renovación antes del cobro).
-2. Con créditos: escenas V08 → voz → edición → tu aprobación final.
+1. Re-aprobar el guion de V08 (locuciones nuevas).
+2. Decidir créditos para producir V08 (≈42 créditos con Grok Lite; o prueba gratis de 3 días cancelando la renovación antes del cobro).
+3. Con créditos: escenas V08 → voz → edición → tu aprobación final.

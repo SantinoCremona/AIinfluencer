@@ -6,7 +6,7 @@ format: rulo_opina
 launch_role: opinion
 objective: 'Estrenar "Rulo opina": opinión cotidiana con nostalgia y humor. Genera comentarios.'
 idea: 'Antes, un "¿estás?" y en 20 minutos estaban todos. Ahora: encuesta, calendario compartido, fecha en tres semanas, se cancela.'
-hook: Necesito que alguien me explique qué pasó con las juntadas espontáneas.
+hook: "Pará, pará. ¿Alguien me explica qué pasó con las juntadas espontáneas?"
 duration_target: 23
 difficulty: media
 priority: 2
@@ -25,8 +25,8 @@ scenes:
     action: leaning on the balcony railing, looking at camera
     expression: mildly outraged, calm
     lipsync: true
-    vo: "Necesito que alguien me explique qué pasó con las juntadas espontáneas."
-    emphasis: [espontáneas]
+    vo: "Pará, pará. ¿Alguien me explica qué pasó con las juntadas espontáneas?"
+    emphasis: ["espontáneas"]
   - id: S2
     duration: 6
     location: street_zona_norte
@@ -47,8 +47,8 @@ scenes:
     action: scrolling slowly on a phone
     expression: tired
     lipsync: false
-    vo: "Ahora: encuesta. Doce opciones de fecha. Gana un jueves dentro de tres semanas."
-    emphasis: [tres semanas]
+    vo: "Ahora: encuesta. Doce fechas. [pausa] Gana un jueves dentro de tres semanas, amigo."
+    emphasis: ["tres semanas"]
   - id: S4
     duration: 6
     location: rulo_balcony
@@ -58,8 +58,8 @@ scenes:
     action: back at the railing, looks at camera
     expression: deadpan
     lipsync: true
-    vo: "[pausa] Y el jueves se cancela. [pausa] Igual yo tampoco iba a ir."
-    emphasis: [cancela]
+    vo: "[pausa] Y el jueves se cancela. [pausa] Igual yo tampoco iba a ir, eh."
+    emphasis: ["cancela"]
 music: {mood: nostalgic soft synth}
 caption: 'Rulo opina. Hoy: el fin de la juntada espontánea.'
 cta: ¿Cuándo fue la última juntada que salió en el día?

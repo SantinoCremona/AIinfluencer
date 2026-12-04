@@ -148,3 +148,48 @@ class TestHiggsfieldParsing(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestLingo(unittest.TestCase):
+    """Identidad lingüística rioplatense (character/data/voice.yaml)."""
+
+    def setUp(self):
+        from studio import lingo
+        self.lingo = lingo
+
+    def _levels(self, text):
+        return [lvl for lvl, _ in self.lingo.check_text(text, "t")]
+
+    def test_rioplatense_ok(self):
+        for t in ["Pará, pará... ¿me estás diciendo en serio?", "Flaco, cobré hace tres días y no tengo un peso.",
+                  "Mirá, te voy a ser sincero: no tengo ni idea.", "Abro la app del banco con un ojo cerrado."]:
+            self.assertEqual(self._levels(t), [], t)
+
+    def test_foreign_spanish_is_error(self):
+        for t in ["Oye, ¿tú qué piensas?", "¿Tienes plata?", "Vosotros sois geniales", "Qué guay el coche",
+                  "Está bien chido, güey", "Qué chévere, parce", "Descubre mi rutina"]:
+            self.assertIn("error", self._levels(t), t)
+
+    def test_neutral_word_warns(self):
+        self.assertEqual(self._levels("No tengo dinero"), ["aviso"])
+
+    def test_marker_overuse_warns(self):
+        spec, _ = specs.load("V08")
+        s0 = {**spec["scenes"][0], "vo": "Boludo, amigo, te juro, posta, una locura."}
+        msgs = [m for _, m in self.lingo.check({**spec, "scenes": [s0] + spec["scenes"][1:]})]
+        self.assertTrue(any("marcadores fuertes" in m for m in msgs))
+        self.assertTrue(any("vocativos" in m for m in msgs))
+
+    def test_para_para_counts_once(self):
+        self.assertEqual(self.lingo.markers_in("Pará, pará. ¿Qué pasó?")["pará"], 1)
+
+    def test_tuteo_blocks_spec_validation(self):
+        spec, _ = specs.load("V08")
+        bad = {**spec, "scenes": [{**spec["scenes"][0], "vo": "Oye, ¿tú viste esto?"}] + spec["scenes"][1:]}
+        self.assertTrue(any("tuteo" in e for e in specs.validate(bad)))
+
+    def test_launch_batch_has_no_lingo_warnings(self):
+        all_specs = [s for s, _ in specs.load_all()]
+        for s in all_specs:
+            self.assertEqual(self.lingo.check(s), [], s["id"])
+        self.assertEqual(self.lingo.batch_check(all_specs), [])

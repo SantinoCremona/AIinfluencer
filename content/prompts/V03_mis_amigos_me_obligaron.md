@@ -1,6 +1,6 @@
 # V03 — Mis amigos me dijeron que haga contenido
 
-> Generado por `python -m studio prompts V03` desde `content/videos/V03_mis_amigos_me_obligaron.yaml`. No editar a mano: editar el spec y regenerar. Personaje: **Rulo** (nombre de trabajo). Variante visual en uso: **A** (draft).
+> Generado por `python -m studio prompts V03` desde `content/videos/V03_mis_amigos_me_obligaron.yaml`. No editar a mano: editar el spec y regenerar. Personaje: **Rulo** (nombre de trabajo). Variante visual en uso: **A** (approved).
 
 | Campo | Valor |
 |---|---|
@@ -8,7 +8,7 @@
 | 2. Pilar | lifestyle · formato `confesiones` |
 | 3. Objetivo | Explicar por qué existe la cuenta sin "presentarse"; humanizar el inicio con torpeza simpática. |
 | 4. Idea | Los amigos le dicen que "tiene que hacer contenido". Lo intenta: foto del café (se enfría), toma de paisaje (pasa un colectivo), selfie (se ríe). Concluye que va a mostrar lo que hace y listo. |
-| 5. Hook | **Mis amigos dicen que tengo que hacer contenido.** |
+| 5. Hook | **Los pibes dicen que tengo que hacer contenido.** |
 | 7. Duración | 19 s (4 escenas) |
 | 8. Actuación | Intentos de "creador" muy serios que fallan; él no se ríe, el fail es visual. |
 | 9. Voz | Escéptico, irónico. Última línea con una sonrisa en la voz. |
@@ -20,16 +20,16 @@
 ## 6. Guion completo
 
 **S1 · 0–4s** — _sitting at a wooden table by the window, a cortado in front of him_  
-> Mis amigos dicen que tengo que hacer contenido. [pausa] Que tengo cara de contenido.  
+> Los pibes dicen que haga contenido. Que tengo cara de contenido.  
 
 **S2 · 4–9s** — _carefully arranging a cup, a croissant and a small plant on the table for a flat lay photo, adjusting the cup again and again_  
-> Primer intento: foto del café. Me quedó divina. [pausa] El café, helado.  
+> Primer intento: foto del café. Quedó buenísima. [pausa] El café, helado.  
 
 **S3 · 9–14s** — _trying to film the tree, a bus passes right in front_  
-> Segundo intento: paisaje. [pausa] El 60 tenía otros planes.  
+> Segundo intento: paisaje. [pausa] Pasó el 60 y chau paisaje.  
 
 **S4 · 14–19s** — _walking, looking at the camera_  
-> Así que nada. Les voy a mostrar lo que hago. [pausa] Si les gusta, bien. Si no, también.  
+> Les muestro lo que hago. [pausa] Si les gusta, bien. Si no, también.  
 
 ## 10–11. Escenas y storyboard
 
@@ -42,13 +42,13 @@
 
 ## 12. Prompts Higgsfield por escena
 
-Flujo por escena: **(a)** keyframe con `higgsfield-ai/soul/v2/standard` + imagen de referencia maestra (cuando esté aprobada) → **(b)** image-to-video con `MODELO DE VIDEO A DEFINIR` usando el prompt de movimiento. IDs de modelo sin verificar: ver `docs/integrations.md`.
+Flujo por escena: **(a)** keyframe con `nano_banana_pro` + imagen de referencia maestra (cuando esté aprobada) → **(b)** image-to-video con `grok_video_v15_lite` usando el prompt de movimiento. IDs de modelo sin verificar: ver `docs/integrations.md`.
 
 ### S1 (4s · Selfie (cámara frontal))
 
 **Imagen (keyframe):**
 ```
-vertical 9:16 front-facing smartphone selfie at arm's length, wide front-camera look with slight edge distortion, eye level; the phone itself is not visible and his paw holding it is out of frame. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are one shade darker than his fur and blend seamlessly into the skin with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized cream knit cardigan open over a plain brown t-shirt, baggy light-wash jeans, retro beige suede sneakers with no logos, a thin silver chain. Action: sitting at a wooden table by the window, a cortado in front of him. Expression: skeptical deadpan. Location: a small specialty coffee shop with light wood tables, a big window, exposed brick, ceramic cups, a pastry counter out of focus, no visible brand names. Lighting: soft natural window light. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
+vertical 9:16 front-facing smartphone selfie at arm's length, wide front-camera look with slight edge distortion, eye level; the phone itself is not visible and his paw holding it is out of frame. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are a rich dark chocolate brown, clearly darker than his caramel fur, and grow naturally from the scalp with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized faded cream t-shirt with a small abstract sun-and-wave graphic and no text, baggy light-wash skate jeans, beige suede skate shoes with no logos, a thin silver chain. Action: sitting at a wooden table by the window, a cortado in front of him. Expression: skeptical deadpan. Location: a small specialty coffee shop with light wood tables, a big window, exposed brick, ceramic cups, a pastry counter out of focus, no visible brand names. Lighting: soft natural window light. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
 ```
 **Movimiento (image-to-video):**
 ```
@@ -63,7 +63,7 @@ human hands, human fingers, human arms, human skin, human face, cartoon, 3D rend
 
 **Imagen (keyframe):**
 ```
-vertical 9:16 over-the-shoulder shot from just behind his shoulder, smartphone, shallow depth of field. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are one shade darker than his fur and blend seamlessly into the skin with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized cream knit cardigan open over a plain brown t-shirt, baggy light-wash jeans, retro beige suede sneakers with no logos, a thin silver chain. Action: carefully arranging a cup, a croissant and a small plant on the table for a flat lay photo, adjusting the cup again and again. Expression: intense concentration. Location: a small specialty coffee shop with light wood tables, a big window, exposed brick, ceramic cups, a pastry counter out of focus, no visible brand names. Lighting: soft natural window light. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses; exactly the same outfit as the previous shot; same location and same lighting as the previous shot. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
+vertical 9:16 over-the-shoulder shot from just behind his shoulder, smartphone, shallow depth of field. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are a rich dark chocolate brown, clearly darker than his caramel fur, and grow naturally from the scalp with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized faded cream t-shirt with a small abstract sun-and-wave graphic and no text, baggy light-wash skate jeans, beige suede skate shoes with no logos, a thin silver chain. Action: carefully arranging a cup, a croissant and a small plant on the table for a flat lay photo, adjusting the cup again and again. Expression: intense concentration. Location: a small specialty coffee shop with light wood tables, a big window, exposed brick, ceramic cups, a pastry counter out of focus, no visible brand names. Lighting: soft natural window light. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses; exactly the same outfit as the previous shot; same location and same lighting as the previous shot. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
 ```
 **Movimiento (image-to-video):**
 ```
@@ -93,7 +93,7 @@ human hands, human fingers, human arms, human skin, human face, cartoon, 3D rend
 
 **Imagen (keyframe):**
 ```
-vertical 9:16 front-facing smartphone selfie at arm's length, wide front-camera look with slight edge distortion, eye level; the phone itself is not visible and his paw holding it is out of frame. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are one shade darker than his fur and blend seamlessly into the skin with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized cream knit cardigan open over a plain brown t-shirt, baggy light-wash jeans, retro beige suede sneakers with no logos, a thin silver chain. Action: walking, looking at the camera. Expression: relaxed, accepting, slight smirk. Location: a tree-lined residential sidewalk in Buenos Aires northern suburbs, low houses with gates, tipas and jacaranda trees, parked cars, uneven tiles. Lighting: dappled afternoon sunlight. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses; exactly the same outfit as the previous shot; same location and same lighting as the previous shot. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
+vertical 9:16 front-facing smartphone selfie at arm's length, wide front-camera look with slight edge distortion, eye level; the phone itself is not visible and his paw holding it is out of frame. a photorealistic young adult English bulldog with a stocky, broad-chested body and short sturdy legs, classic bulldog head with a flat pushed-in muzzle, heavy jowls, deep natural facial wrinkles on the forehead and muzzle, dark expressive eyes, realistic short fur texture, a naturally serious resting face, uniform warm caramel fawn fur with a slightly darker brown muzzle mask. A dense short afro of small tight defined curls growing naturally from the fur on the top of his head between the ears, about 4 cm tall, the curls are a rich dark chocolate brown, clearly darker than his caramel fur, and grow naturally from the scalp with no wig edge. He wears black matte rectangular sunglasses with thick frames and a slight wraparound shape, opaque black lenses, sized to fit a bulldog head. He is wearing an oversized faded cream t-shirt with a small abstract sun-and-wave graphic and no text, baggy light-wash skate jeans, beige suede skate shoes with no logos, a thin silver chain. Action: walking, looking at the camera. Expression: relaxed, accepting, slight smirk. Location: a tree-lined residential sidewalk in Buenos Aires northern suburbs, low houses with gates, tipas and jacaranda trees, parked cars, uneven tiles. Lighting: dappled afternoon sunlight. he behaves like a laid-back 24-year-old Argentine guy, but keeps real bulldog anatomy: canine paws, no human hands, no fingers. Continuity: identical character design to the reference image: same face, same curls, same sunglasses; exactly the same outfit as the previous shot; same location and same lighting as the previous shot. Style: photorealistic, shot on a modern smartphone, natural light, natural skin and fur texture, subtle handheld imperfection, lifestyle social media content, true-to-life colors, no filters.
 ```
 **Movimiento (image-to-video):**
 ```
@@ -116,18 +116,18 @@ Consistency is essential: the same recognizable voice, pitch, accent, timbre and
 DIRECCIÓN DE ESTE VIDEO: Escéptico, irónico. Última línea con una sonrisa en la voz.
 
 LÍNEAS:
-[S1] Mis amigos dicen que tengo que hacer contenido. [pausa] Que tengo cara de contenido.
-[S2] Primer intento: foto del café. Me quedó divina. [pausa] El café, helado.
-[S3] Segundo intento: paisaje. [pausa] El 60 tenía otros planes.
-[S4] Así que nada. Les voy a mostrar lo que hago. [pausa] Si les gusta, bien. Si no, también.
+[S1] Los pibes dicen que haga contenido. Que tengo cara de contenido.
+[S2] Primer intento: foto del café. Quedó buenísima. [pausa] El café, helado.
+[S3] Segundo intento: paisaje. [pausa] Pasó el 60 y chau paisaje.
+[S4] Les muestro lo que hago. [pausa] Si les gusta, bien. Si no, también.
 ```
 
 ## 14. Subtítulos (preview de chunks; timing final sale de la voz real)
 
-- **S1:** Mis amigos dicen que / tengo que hacer **contenido.** / Que tengo cara de **contenido.**
-- **S2:** Primer intento: / foto del café. / Me quedó divina. / El café, **helado.**
-- **S3:** Segundo intento: / paisaje. El **60** tenía / otros planes.
-- **S4:** Así que nada. / Les voy a mostrar / **lo** **que** **hago.** / Si les gusta, / bien. Si no, también.
+- **S1:** Los pibes dicen que / haga **contenido.** / Que tengo cara de **contenido.**
+- **S2:** Primer intento: / foto del café. / Quedó buenísima. / El café, **helado.**
+- **S3:** Segundo intento: / paisaje. Pasó el **60** / y chau paisaje.
+- **S4:** Les muestro **lo** **que** / **hago.** Si les gusta, / bien. Si no, también.
 
 ## 15. Caption
 

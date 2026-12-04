@@ -58,8 +58,8 @@ scenes:
     action: looks into camera holding the cup
     expression: deadpan
     lipsync: false
-    vo: "Sale cuatro mil pesos. [pausa] La terapia también es cara."
-    emphasis: [cara]
+    vo: "¿Si es caro? [pausa] Es un montón. Pero la terapia también, eh."
+    emphasis: ["también"]
 music: {mood: warm jazz lo-fi}
 caption: Terapia de los sábados. Sin obra social.
 cta: null
