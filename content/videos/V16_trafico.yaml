@@ -1,0 +1,94 @@
+id: V16
+slug: trafico
+title: ¿Qué onda esto del tráfico?
+pillar: humor
+secondary_pillar: trabajo
+format: confesiones
+launch_role: trabajo
+objective: >-
+  Pieza de "vida adulta / ir a laburar" con el mismo formato que V00 (habla a cámara con lip-sync): queja cotidiana
+  ultra relatable del tránsito en hora pico, con una lógica absurda pero que todos pensamos alguna vez.
+idea: >-
+  Mañana de día laboral. Rulo, de camisa, maneja hacia la oficina y está frenado en el tráfico de la Panamericana.
+  El celular está fijo en el soporte del tablero (no lo tiene en la mano: auto parado, manos en el volante).
+  Se queja de que a esta hora siempre es un quilombo y tira su teoría: ¿no es más fácil que el que está adelante de
+  todo avance y listo? Remate: sigue quieto, de camisa, la oficina ni se ve — por cosas así quiere dejar de laburar.
+hook: Bueno, ¿qué onda esto del tráfico?
+duration_target: 24
+difficulty: media
+priority: 1
+running_joke: quiero_dejar_de_laburar
+mood_arc: fastidio canchero → teoría "brillante" convencido → resignación seca → "chau" corto
+acting: >-
+  Sentado al volante con el auto detenido, celular en el soporte del tablero a la altura de la cara, mirando a cámara
+  como quien graba una historia. Patas apoyadas en el volante. Gestos chicos: mira por el parabrisas a la fila de autos
+  y vuelve a cámara; en la teoría abre una pata como explicando lo obvio; en el remate, tamborilea el volante y sonrisa
+  resignada. Que parezca improvisado, no leído.
+voice_direction: >-
+  Línea de voz aprobada (character/voice.md → "Línea aprobada de voz y lip-sync"): timbre ebb82822, de corrido, como
+  audio de WhatsApp a un amigo. La pregunta de la teoría sube y cae al final (melodía porteña); "quilombo" con fastidio;
+  cierre con entonación descendente y "chau" corto y canchero.
+continuity_requirements:
+  - Una sola toma de tablero en 3 clips (jump cuts); mismo keyframe de arranque en las 3 escenas
+  - Outfit office_shirt (camisa celeste, NUEVO, a aprobar); gafas puestas siempre
+  - Auto parado todo el tiempo (nunca manejando en movimiento mientras habla a cámara)
+  - Running joke quiero_dejar_de_laburar (planteado en V00) — una sola contradicción por video
+props:
+  phone_mount: a small black smartphone holder clipped to the car dashboard air vent, the phone itself is the camera and is not visible
+scenes:
+  - id: S1
+    duration: 7
+    location: car_traffic
+    outfit: office_shirt
+    shot: dashcam
+    camera_move: static from the dashboard phone mount, tiny engine vibration
+    action: >-
+      sits behind the steering wheel of the stopped car with both front paws resting on the wheel, glances at the line of
+      cars through the windshield, then turns to the camera and talks fluently and casually
+    expression: annoyed but cool, a small exasperated head shake on 'quilombo'
+    lipsync: true
+    vo: "Bueno, ¿qué onda esto del tráfico? Todos los días lo mismo. A esta hora siempre es un quilombo, eh."
+    emphasis: ["tráfico", "quilombo"]
+    sfx: traffic_ambience
+  - id: S2
+    duration: 8
+    location: car_traffic
+    outfit: office_shirt
+    shot: dashcam
+    camera_move: static from the dashboard phone mount, tiny engine vibration
+    action: >-
+      talks to the camera explaining his theory, lifts one front paw off the wheel in an open 'it's obvious' gesture,
+      nods toward the cars ahead
+    expression: convinced, as if it were the most obvious idea in the world
+    lipsync: true
+    vo: "Digo yo, ¿no es más fácil que el que está adelante de todo avance? Avanza él, avanzamos todos, y listo."
+    emphasis: ["adelante de todo", "listo"]
+    sfx: traffic_ambience
+  - id: S3
+    duration: 9
+    location: car_traffic
+    outfit: office_shirt
+    shot: dashcam
+    camera_move: static from the dashboard phone mount, tiny engine vibration
+    action: >-
+      taps the steering wheel with one paw, looks out at the motionless traffic, back to the camera with a dry resigned
+      half-smile, then a short cool 'Chau' with a quick chin-up nod, then stays still with mouth closed
+    expression: dry resignation, then cool goodbye
+    lipsync: true
+    vo: "Pero no. Diez minutos quieto, de camisa, y la oficina ni se ve. Después preguntan por qué quiero dejar de laburar. Chau."
+    emphasis: ["camisa", "laburar", "chau"]
+    sfx: horn_far
+music:
+  mood: sin música o lo-fi muy bajo; manda el ambiente de tránsito (licencia requerida, ver assets/music/README.md)
+caption: >-
+  Tengo una teoría para el tránsito: que avance el de adelante. Nadie me escucha.
+cta: ¿Vos cuánto tardás en llegar al laburo? Contame 👇
+hashtags:
+  instagram: [humorargentino, transito, panamericana, laburo, vidaadulta, buenosaires, horapico, reels]
+  tiktok: [humorargentino, transito, laburo, vidaadulta]
+  youtube: [humor, argentina, shorts]
+cover:
+  scene: S2
+  text: ¿Y si avanza el de adelante?
+  description: Rulo al volante, de camisa, pata abierta explicando su teoría, fila de autos detrás del parabrisas
+scores: {hook: 8, relatability: 10, retention: 7, comments: 9, shares: 8, originality: 6, character_fit: 9, ease: 6, virality: 7, followers: 7}

@@ -57,3 +57,4 @@
 {"actor": "system", "at": "2026-12-04T14:58:14+00:00", "from_status": "qc", "id": 57, "note": "producido por el usuario en el chat de Higgsfield (2026-12-04), fuera del pipeline", "to_status": "editing", "video_id": "V00"}
 {"actor": "system", "at": "2026-12-04T14:58:14+00:00", "from_status": "editing", "id": 58, "note": "QC técnico OK: qc/V00_final_usuario_v1_qc.md", "to_status": "ready_for_review", "video_id": "V00"}
 {"actor": "human", "at": "2026-12-04T14:58:14+00:00", "from_status": "ready_for_review", "id": 59, "note": "Aprobado por el usuario en el chat 2026-12-04: 'sí, v0 queda así'. Export: exports/V00_final_usuario_v1.mp4", "to_status": "approved", "video_id": "V00"}
+{"actor": "system", "at": "2026-12-04T17:32:22+00:00", "from_status": null, "id": 60, "note": "importado desde spec", "to_status": "idea", "video_id": "V16"}
