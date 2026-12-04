@@ -20,7 +20,7 @@ outfits:
     description: an open oversized olive green corduroy overshirt over a plain white boxy oversized t-shirt, baggy dark navy skate jeans, brown suede skate shoes with no logos
   office_shirt:
     context: trabajo
-    # Nuevo (2026-12-04) para V16 «de camisa yendo a laburar» — pendiente de aprobación del usuario junto con el guion.
+    # Nuevo (2026-12-04) para V16 «de camisa yendo a laburar» — aprobado por el usuario el 2026-12-04.
     description: an oversized light-blue oxford button-up shirt, untucked, sleeves rolled up to the elbows, top button open, baggy dark navy skate jeans, white canvas skate shoes with no logos, a thin silver chain
   home_lazy:
     context: casa

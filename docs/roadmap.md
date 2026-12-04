@@ -49,6 +49,7 @@ Leyenda: ✅ hecho · 🟡 en curso · ⏳ bloqueado (motivo) · ⬜ pendiente
   `character/` + `content/` serían por personaje).
 
 ## Próximos pasos inmediatos
+- **V16 tráfico** (2026-12-04): guion + outfit office_shirt ✅ aprobados · ⏳ créditos (≈200) o producción en el chat de Higgsfield.
 - **Dashboard**: correr `python -m studio dashboard` en tu máquina, decidir las 14 ideas pendientes (cada decisión entrena PREFERENCES.md)
   y usar «Generar ideas»; los pedidos se resuelven pidiéndoselo a Claude Code.
 - **V00 (primer Reel) PRODUCIDO por el usuario** (2026-12-04): QC técnico ✓, receta en `production/projects/V00_presentacion/RECETA.md`;
